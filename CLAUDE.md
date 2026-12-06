@@ -6,6 +6,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 - Publicado con **GitHub Pages** desde la rama `main`, carpeta raíz: https://moritajoyeria.github.io/morita/
 - Cada push a `main` se publica solo en unos minutos. No hace falta otro paso de despliegue.
 - El sitio vive bajo la ruta `/morita/`: usa siempre rutas relativas (`assets/...`), nunca absolutas (`/assets/...`).
+- GitHub Pages deja los archivos en caché del navegador 10 minutos: al cambiar `styles.css`, actualizar el `?v=` del enlace en `index.html` para que se vea de inmediato.
 - `.nojekyll` evita que GitHub procese el sitio con Jekyll; no borrarlo.
 
 ## Forma de trabajo
