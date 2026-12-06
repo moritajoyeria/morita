@@ -14,6 +14,9 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 - Para cambios grandes o de diseño, trabajar en una rama y abrir un pull request; para ajustes pequeños se puede subir directo a `main`.
 - Antes de subir, revisar la página en escritorio y celular (`python3 -m http.server` + capturas).
 
+## Agentes
+- `.claude/agents/director-creativo.md`: Director Creativo Senior. Úsalo para propuestas visuales, rediseños, mockups y dirección de arte; entrega tres propuestas en `propuestas/` con capturas.
+
 ## Estructura
 - `index.html`: página de inicio (logo, misión, sobre mí, materiales, banda "Explorar", servicios con agenda y galería de talleres, contacto).
 - `galeria.html`: galería infinita para explorar las piezas (arrastrable, filtros, ficha por pieza). Las piezas se editan en su arreglo `piezas`.
