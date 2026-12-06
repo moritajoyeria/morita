@@ -21,6 +21,7 @@
       <a href="#mision">Nosotros</a>
       <a href="#catalogo">Catálogo</a>
       <a href="#materiales">Materiales</a>
+      <a href="#talleres">Talleres</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -69,19 +70,54 @@
       <header class="section__head">
         <h2 class="label">Materiales</h2>
       </header>
-      <div class="materials">
-        <figure class="materials__item materials__item--framed">
-          <img src="assets/img/textura-lino.jpg" alt="Textura de lino natural" loading="lazy">
-          <figcaption>Lino</figcaption>
-        </figure>
-        <figure class="materials__item materials__item--tall">
-          <img src="assets/img/textura-seda.jpg" alt="Seda color marfil" loading="lazy">
-          <figcaption>Seda</figcaption>
-        </figure>
-        <figure class="materials__item materials__item--framed">
-          <img src="assets/img/textura-hojas.jpg" alt="Hojas tropicales" loading="lazy">
-          <figcaption>Naturaleza</figcaption>
-        </figure>
+      <div class="metals">
+        <article class="metal">
+          <figure class="metal__img">
+            <img src="assets/img/catalogo/vida/11.jpg" alt="Arete Listón de plata sobre una hoja de agave" loading="lazy">
+          </figure>
+          <div class="metal__text">
+            <h3>Plata 925</h3>
+            <p>Plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</p>
+            <p class="metal__care"><strong>Cuidado:</strong> guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</p>
+          </div>
+        </article>
+        <article class="metal metal--reverse">
+          <figure class="metal__img">
+            <img src="assets/img/catalogo/vida/10.jpg" alt="Anillo Junco de latón en un tallo verde" loading="lazy">
+          </figure>
+          <div class="metal__text">
+            <h3>Latón</h3>
+            <p>Aleación de cobre y zinc de tono dorado cálido. Con el tiempo desarrolla una pátina natural que se puede pulir para recuperar su brillo.</p>
+            <p class="metal__care"><strong>Cuidado:</strong> evita el contacto con agua, perfumes y cremas, y guárdalo seco.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Talleres y piezas personalizadas -->
+    <section id="talleres" class="section section--sand">
+      <header class="section__head">
+        <h2 class="label">Talleres y piezas personalizadas</h2>
+      </header>
+      <div class="offers">
+        <article class="offer">
+          <h3>Pieza personalizada</h3>
+          <p>Diseñamos contigo una joya a partir de tu historia: una idea, un recuerdo o una piedra especial.</p>
+        </article>
+        <article class="offer">
+          <h3>Crea tu propia joya</h3>
+          <p>Ven a un taller y haz tu pieza con tus propias manos. Te acompañamos en cada paso, desde el diseño hasta el pulido.</p>
+        </article>
+      </div>
+
+      <div class="agenda">
+        <h3 class="agenda__title">Agenda una reunión</h3>
+        <div id="agenda"></div>
+      </div>
+
+      <div class="gallery-wrap">
+        <h3 class="gallery__title">Hecho en taller</h3>
+        <div class="gallery" id="galeria"></div>
       </div>
     </section>
   </main>
@@ -93,9 +129,70 @@
     <p class="site-footer__text">Cuéntanos tu historia. Escríbenos y sé parte de la conversación.</p>
     <a href="mailto:morita.joyeria@gmail.com" class="btn btn--light">Escríbenos</a>
     <p class="site-footer__mail">morita.joyeria@gmail.com</p>
+    <a href="https://www.instagram.com/morita.joyeria/" class="social" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+      <span>@morita.joyeria</span>
+    </a>
     <img src="assets/img/logo-claro.svg" alt="Morita" class="site-footer__logo">
     <p class="site-footer__legal">&copy; 2026 Morita. Todos los derechos reservados.</p>
   </footer>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lightbox__close" aria-label="Cerrar">×</button></form>
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-cap"></p>
+</dialog>
+
+<script>
+{
+  /* ===== Agenda =====
+     Pega aquí el enlace de tu página de citas de Google Calendar
+     (Calendario > Crear > Agenda de citas > Abrir página de reservas > copiar enlace).
+     Mientras esté vacío, se muestran botones para escribir por correo o Instagram. */
+  const AGENDA_URL = '';
+
+  /* ===== Galería de talleres =====
+     Sube las fotos a assets/img/talleres/ y agrega una línea por foto, por ejemplo:
+     { src: 'assets/img/talleres/01.jpg', texto: 'Anillo hecho por Ana en el taller de plata' }, */
+  const taller = [
+  ];
+
+  const MAIL_AG = 'morita.joyeria@gmail.com';
+  const IG = 'https://www.instagram.com/morita.joyeria/';
+  const agenda = document.getElementById('agenda');
+  if (AGENDA_URL) {
+    const url = AGENDA_URL + (AGENDA_URL.includes('?') ? '&' : '?') + 'gv=true';
+    agenda.innerHTML = `<iframe class="agenda__frame" src="${url}" title="Agenda una reunión con Morita" loading="lazy"></iframe>`;
+  } else {
+    const asunto = encodeURIComponent('Quiero agendar una reunión');
+    agenda.innerHTML = `<p class="agenda__text">Cuéntanos qué te gustaría crear y te proponemos fechas para reunirnos.</p>
+      <div class="agenda__btns">
+        <a class="btn" href="mailto:${MAIL_AG}?subject=${asunto}">Escribir por correo</a>
+        <a class="btn" href="${IG}" target="_blank" rel="noopener">Mensaje por Instagram</a>
+      </div>
+      <p class="agenda__mail">${MAIL_AG}</p>`;
+  }
+
+  const gal = document.getElementById('galeria');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (taller.length) {
+    gal.innerHTML = taller.map((f, i) => `<button type="button" class="gallery__item" data-i="${i}">
+      <img src="${esc(f.src)}" alt="${esc(f.texto || 'Pieza hecha en taller')}" loading="lazy"></button>`).join('');
+    const lb = document.getElementById('lightbox');
+    gal.addEventListener('click', e => {
+      const b = e.target.closest('.gallery__item'); if (!b) return;
+      const f = taller[b.dataset.i];
+      document.getElementById('lightbox-img').src = f.src;
+      document.getElementById('lightbox-img').alt = f.texto || '';
+      document.getElementById('lightbox-cap').textContent = f.texto || '';
+      lb.showModal();
+    });
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  } else {
+    gal.innerHTML = '<p class="gallery__empty">Muy pronto compartiremos aquí las piezas creadas en nuestros talleres.</p>';
+  }
+}
+</script>
 
 <script>
 {

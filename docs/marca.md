@@ -16,8 +16,8 @@
 | `--salvia` | #7F9183 |
 | `--bosque` | #586F6B |
 
-## Materiales / inspiración
-Lino, seda y hojas tropicales (`assets/img/textura-*.jpg`).
+## Materiales
+Las piezas se hacen en **plata 925** y **latón**.
 
 El PDF original está en `docs/brand-book.pdf`.
 
