@@ -14,16 +14,19 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 - Antes de subir, revisar la página en escritorio y celular (`python3 -m http.server` + capturas).
 
 ## Estructura
-- `index.html`: página única (portada, misión, catálogo, materiales, contacto).
+- `index.html`: página de inicio (logo, misión, sobre mí, materiales, banda "Explorar", servicios con agenda y galería de talleres, contacto).
+- `galeria.html`: galería infinita para explorar las piezas (arrastrable, filtros, ficha por pieza). Las piezas se editan en su arreglo `piezas`.
+- Agenda: constante `AGENDA_URL` en `index.html` (enlace de la agenda de citas de Google Calendar). Vacía = botones de correo/Instagram.
+- Galería de talleres: arreglo `taller` en `index.html`; fotos en `assets/img/talleres/`. Vacío = mensaje "muy pronto".
 - `assets/css/styles.css`: estilos; colores y tipografías como variables en `:root`.
-- `assets/img/`: logo y monograma en SVG (versiones oscura y `-claro`), texturas de materiales.
+- `assets/img/`: logo y monograma en SVG (versiones oscura y `-claro`).
 - `assets/img/catalogo/estudio/NN.jpg`: fotos de producto sobre fondo de estudio (1200×1500).
 - `assets/img/catalogo/vida/NN.jpg`: fotos originales / en uso (960×1200).
-- Las piezas del catálogo se editan en el arreglo `piezas` al final de `index.html`.
 - `docs/`: brand book en PDF y resumen de marca (`docs/marca.md`).
 
 ## Marca
 - Paleta: #DDD5D0, #EFEEE7, #B8B8AA, #7F9183, #586F6B; texto #2A2A2A.
 - Tipografías: logo en Dream Avenue (solo como SVG), texto en Playfair Display, etiquetas en sans serif con mucho espaciado (Inter).
-- Contacto: morita.joyeria@gmail.com
+- Contacto: morita.joyeria@gmail.com · Instagram: https://www.instagram.com/morita.joyeria/
+- Materiales: plata 925 y latón.
 - Nombres y descripciones de las piezas son provisionales hasta que la dueña los confirme; no inventar materiales, piedras ni precios.

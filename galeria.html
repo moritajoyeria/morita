@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morita · Explorar piezas</title>
+  <meta name="description" content="Explora las piezas de Morita: arrastra en cualquier dirección.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/monograma.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   Galería de joyería: calma, materia, detalle.
+  IDEA    Una mesa de trabajo infinita cubierta de fotos de piezas; se recorre arrastrando.
+  PICTURE Mosaicos grandes de foto que se curvan hacia los bordes como vistos a través de una lupa.
+  COLOUR  Marco marfil #EFEEE7, lienzo bosque profundo (derivado de #586F6B), texto marfil, acento salvia.
+  TYPE    Playfair Display para nombres; Inter espaciada en mayúsculas para etiquetas.
+*/
+:root {
+  --rosa-arena: #DDD5D0; --marfil: #EFEEE7; --piedra: #B8B8AA;
+  --salvia: #7F9183; --bosque: #586F6B; --tinta: #2A2A2A;
+  --lienzo: #2E3836;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { height: 100%; }
+body { background: var(--marfil); color: var(--marfil); font: 16px/1.5 var(--serif); overflow: hidden; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+
+/* Marco */
+.frame { position: fixed; inset: 8px; border-radius: 20px; overflow: hidden; background: var(--lienzo); }
+.wall { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wall.dragging { cursor: grabbing; }
+.wall::after { /* viñeta tipo lente */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(20,26,25,.55) 100%);
+}
+
+/* Mosaicos */
+.tile {
+  position: absolute; left: 0; top: 0; border-radius: 14px; overflow: hidden;
+  background: #3a4644; will-change: transform; transform-origin: center;
+  outline: none;
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: transform .8s ease; }
+.tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(30,38,36,.72) 0%, rgba(30,38,36,0) 38%);
+}
+.tile .shade { position: absolute; inset: 0; background: #1f2725; pointer-events: none; opacity: 0; }
+.tile:hover img { transform: scale(1.04); }
+.tile:focus-visible { box-shadow: 0 0 0 3px var(--marfil); }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: clamp(14px, 2vw, 24px); z-index: 1; pointer-events: none; }
+.cap h2 { font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 2.2rem); line-height: 1.05; text-wrap: balance; }
+.cap p { font: 600 .62rem/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; text-align: right; opacity: .85; white-space: nowrap; }
+
+/* Controles flotantes */
+.ui { position: absolute; z-index: 5; }
+.brand { top: 18px; left: 20px; }
+.brand img { width: 104px; height: auto; display: block; }
+.tools { top: 14px; right: 14px; display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: rgba(46,56,54,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.tool {
+  height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(239,238,231,.1); text-decoration: none;
+  font: 600 .66rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+  transition: background .2s;
+}
+.tool:hover { background: rgba(239,238,231,.22); }
+.tool--accent { background: var(--marfil); color: var(--tinta); }
+.tool--accent:hover { background: #fff; }
+.tool svg { width: 18px; height: 18px; }
+.tool:focus-visible, .chip:focus-visible, .sheet button:focus-visible, .sheet a:focus-visible { outline: 2px solid var(--marfil); outline-offset: 2px; }
+
+.filters { bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 14px; background: rgba(46,56,54,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); max-width: calc(100% - 28px); overflow-x: auto; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 40px; padding: 0 14px; border-radius: 9px; border: 0; background: transparent; cursor: pointer; font: 600 .62rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+.chip:hover { opacity: 1; }
+.chip.on { background: var(--marfil); color: var(--tinta); opacity: 1; }
+
+.tagline { bottom: 22px; left: 22px; font: 600 .6rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; opacity: .75; display: flex; gap: 8px; align-items: center; }
+.count { bottom: 22px; right: 22px; font: 600 .6rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; opacity: .75; }
+
+.hint {
+  top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 999px;
+  background: rgba(239,238,231,.92); color: var(--tinta);
+  font: 600 .66rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+  transition: opacity .6s ease;
+}
+.hint.gone { opacity: 0; }
+.hint svg { width: 22px; height: 22px; }
+
+/* Ficha de pieza */
+.sheet { position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(30,38,36,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.sheet.open { opacity: 1; pointer-events: auto; }
+.card { width: min(920px, 100%); max-height: 100%; overflow: auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: var(--marfil); color: var(--tinta); border-radius: 16px; transform: translateY(14px) scale(.98); transition: transform .35s ease; }
+.sheet.open .card { transform: none; }
+.card__img { position: relative; aspect-ratio: 4 / 5; background: var(--rosa-arena); }
+.card__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card__body { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 14px; }
+.card__tipo { font: 600 .64rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--bosque); }
+.card h3 { font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.05; }
+.card__desc { font-size: 1.05rem; }
+.views { display: flex; gap: 6px; margin-top: 4px; }
+.views button { height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(42,42,42,.25); background: transparent; cursor: pointer; font: 600 .6rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+.views button.on { background: var(--tinta); color: var(--marfil); border-color: var(--tinta); }
+.views button[hidden] { display: none; }
+.card__cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--tinta); text-decoration: none; font: 600 .68rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; transition: background .2s, color .2s; }
+.card__cta:hover { background: var(--tinta); color: var(--marfil); }
+.card__mail { font: 400 .8rem/1.4 var(--sans); letter-spacing: .06em; opacity: .7; text-align: center; }
+.close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 10px; border: 0; cursor: pointer; background: rgba(239,238,231,.92); color: var(--tinta); font-size: 1.6rem; line-height: 1; z-index: 2; }
+
+@media (max-width: 700px) {
+  .frame { inset: 0; border-radius: 0; }
+  .brand img { width: 88px; }
+  .tool--label span { display: none; }
+  .tool--label { padding: 0 12px; }
+  .tagline, .count { display: none; }
+  .filters { bottom: 12px; }
+  .card { grid-template-columns: 1fr; }
+  .card__img { aspect-ratio: 1 / 1; }
+  .cap p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile img, .card, .sheet, .hint { transition: none; }
+}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="wall" id="wall" tabindex="0" aria-label="Galería de piezas. Arrastra o usa las flechas para explorar."></div>
+
+    <a href="index.html" class="ui brand" aria-label="Morita, volver al inicio">
+      <img src="assets/img/logo-claro.svg" alt="Morita">
+    </a>
+
+    <nav class="ui tools" aria-label="Accesos">
+      <a class="tool tool--label" href="index.html" title="Volver al inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a class="tool" href="https://www.instagram.com/morita.joyeria/" target="_blank" rel="noopener" title="Instagram @morita.joyeria" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+      </a>
+      <a class="tool tool--accent" href="mailto:morita.joyeria@gmail.com" title="morita.joyeria@gmail.com" aria-label="Escribir por correo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+      </a>
+    </nav>
+
+    <div class="ui filters" role="group" aria-label="Filtrar piezas" id="filters">
+      <button class="chip on" data-f="todos">Todo</button>
+      <button class="chip" data-f="collares">Collares</button>
+      <button class="chip" data-f="aretes">Aretes</button>
+      <button class="chip" data-f="anillos">Anillos</button>
+      <button class="chip" data-f="accesorios">Accesorios</button>
+    </div>
+
+    <p class="ui tagline"><img src="assets/img/monograma-claro.svg" alt="" width="12" height="12"> Joyería actual sin importar el año</p>
+    <p class="ui count" id="count"></p>
+
+    <div class="ui hint" id="hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+      Arrastra para explorar
+    </div>
+
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-name">
+      <article class="card">
+        <div class="card__img">
+          <button class="close" id="close" aria-label="Cerrar">×</button>
+          <img id="s-img" alt="">
+        </div>
+        <div class="card__body">
+          <p class="card__tipo" id="s-tipo"></p>
+          <h3 id="s-name"></h3>
+          <p class="card__desc" id="s-desc"></p>
+          <div class="views" id="s-views">
+            <button data-v="e">Estudio</button>
+            <button data-v="v">En uso</button>
+          </div>
+          <a class="card__cta" id="s-cta" href="#">Consultar precio</a>
+          <p class="card__mail">morita.joyeria@gmail.com</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+<script>
+{
+  const MAIL = 'morita.joyeria@gmail.com';
+  const base = 'assets/img/catalogo/';
+  // Piezas del catálogo (nombres provisionales). Fotos en assets/img/catalogo/
+  const piezas = [
+    { id:'01', nombre:'Collar Pez Abisal',      tipo:'collares',   desc:'Pez abisal dorado con una perla como luz.', e:true },
+    { id:'02', nombre:'Set Ondas',              tipo:'aretes',     desc:'Aretes y anillo de lámina ondulada y martillada.', e:true },
+    { id:'03', nombre:'Collar Violeta',         tipo:'collares',   desc:'Cadena fina con piedra violeta de corte rectangular.', e:true },
+    { id:'04', nombre:'Anillo Bruma',           tipo:'anillos',    desc:'Piedra oval translúcida montada en cuatro garras.', e:true },
+    { id:'05', nombre:'Dije Ojo',               tipo:'collares',   desc:'Silueta de hoja abierta con piedra roja al centro.', e:true },
+    { id:'06', nombre:'Collar Gota',            tipo:'collares',   desc:'Piedra ahumada con caída de eslabones y una gota.', e:true },
+    { id:'08', nombre:'Collar Estrella de Mar', tipo:'collares',   desc:'Estrella de mar texturizada con piedra naranja.', e:true },
+    { id:'11', nombre:'Arete Listón',           tipo:'aretes',     desc:'Lámina plegada como un listón en movimiento.', e:true },
+    { id:'07', nombre:'Botonier Rocío',         tipo:'accesorios', desc:'Esfera texturizada para acompañar flores en la solapa.', e:false },
+    { id:'09', nombre:'Anillo Onda',            tipo:'anillos',    desc:'Una sola ola de metal que abraza el dedo.', e:false },
+    { id:'10', nombre:'Anillo Junco',           tipo:'anillos',    desc:'Forma orgánica dorada, suave como una piedra de río.', e:false },
+  ];
+  const tipos = { collares:'Collar', aretes:'Aretes', anillos:'Anillo', accesorios:'Accesorio' };
+
+  // Cada pieza aporta su foto en uso y, si existe, su foto de estudio
+  const allTiles = [];
+  piezas.forEach(p => allTiles.push({ p, v:'v' }));
+  piezas.forEach(p => { if (p.e) allTiles.push({ p, v:'e' }); });
+  const src = t => `${base}${t.v === 'e' ? 'estudio' : 'vida'}/${t.p.id}.jpg`;
+
+  const wall = document.getElementById('wall');
+  const hint = document.getElementById('hint');
+  const countEl = document.getElementById('count');
+  let tiles = allTiles;
+
+  // Geometría
+  let TW, TH, GAP, W, H, cols, rows, pool = [];
+  let ox = 0, oy = 0, vx = 0, vy = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function layout() {
+    W = wall.clientWidth; H = wall.clientHeight;
+    const narrow = W < 700;
+    TW = narrow ? Math.round(W * 0.74) : Math.round(Math.min(Math.max(W / 2.9, 300), 520));
+    TH = Math.round(TW * 1.12);
+    GAP = narrow ? 8 : 10;
+    cols = Math.ceil(W / (TW + GAP)) + 2;
+    rows = Math.ceil(H / (TH + GAP)) + 2;
+    const need = cols * rows;
+    while (pool.length < need) {
+      const el = document.createElement('div');
+      el.className = 'tile'; el.tabIndex = -1;
+      el.innerHTML = '<img alt="" draggable="false"><div class="shade"></div><div class="cap"><h2></h2><p></p></div>';
+      el._img = el.querySelector('img'); el._h = el.querySelector('h2'); el._p = el.querySelector('p'); el._s = el.querySelector('.shade');
+      wall.appendChild(el); pool.push(el);
+    }
+    pool.forEach((el, i) => { el.style.display = i < need ? '' : 'none'; });
+    pool.forEach(el => { el.style.width = TW + 'px'; el.style.height = TH + 'px'; });
+    render();
+  }
+
+  const mod = (a, n) => ((a % n) + n) % n;
+  function itemAt(c, r) {
+    const n = tiles.length;
+    const step = n > 3 ? Math.max(2, Math.round(n / 2.6)) : 1;
+    return tiles[mod(c + r * step, n)];
+  }
+
+  function render() {
+    const cw = TW + GAP, ch = TH + GAP;
+    // desplazar filas alternas medio paso para un muro más orgánico
+    const c0 = Math.floor(-ox / cw) - 1, r0 = Math.floor(-oy / ch) - 1;
+    const cx = W / 2, cy = H / 2, R = Math.hypot(cx, cy);
+    let k = 0;
+    for (let r = r0; r < r0 + rows; r++) {
+      const shift = mod(r, 2) ? cw * 0.5 : 0;
+      for (let c = c0; c < c0 + cols; c++) {
+        const el = pool[k++]; if (!el) continue;
+        const t = itemAt(c, r);
+        const x = c * cw + ox + shift - cw * 0.5, y = r * ch + oy;
+        // efecto lente: los mosaicos lejos del centro se encogen y se acercan
+        const mx = x + TW / 2 - cx, my = y + TH / 2 - cy;
+        const d = Math.min(Math.hypot(mx, my) / R, 1.3);
+        const s = reduce ? 1 : 1 - 0.13 * d * d;
+        const pull = reduce ? 0 : 0.035 * d;
+        const tx = x - mx * pull, ty = y - my * pull;
+        el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${s})`;
+        el._s.style.opacity = (0.5 * d * d).toFixed(3);
+        if (el._t !== t) {
+          el._t = t;
+          el._img.src = src(t);
+          el._img.alt = t.p.nombre;
+          el._h.textContent = t.p.nombre;
+          el._p.innerHTML = `${tipos[t.p.tipo]}<br>${t.v === 'e' ? 'Estudio' : 'En uso'}`;
+        }
+      }
+    }
+  }
+
+  // Arrastre con inercia
+  let dragging = false, moved = 0, lx = 0, ly = 0, lt = 0, raf = 0, downTile = null;
+  function loop() {
+    if (!dragging && (Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05)) {
+      ox += vx; oy += vy; vx *= 0.94; vy *= 0.94; render(); raf = requestAnimationFrame(loop);
+    } else raf = 0;
+  }
+  function hideHint() { hint.classList.add('gone'); }
+
+  wall.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; lt = performance.now(); vx = vy = 0;
+    downTile = e.target.closest('.tile');
+    wall.setPointerCapture(e.pointerId); wall.classList.add('dragging');
+  });
+  wall.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly, now = performance.now(), dt = Math.max(now - lt, 1);
+    ox += dx; oy += dy; moved += Math.abs(dx) + Math.abs(dy);
+    vx = dx / dt * 16; vy = dy / dt * 16;
+    lx = e.clientX; ly = e.clientY; lt = now;
+    if (moved > 6) hideHint();
+    render();
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false; wall.classList.remove('dragging');
+    if (moved < 6 && downTile) { vx = vy = 0; open(downTile._t); }
+    else if (!reduce && !raf) raf = requestAnimationFrame(loop);
+  }
+  wall.addEventListener('pointerup', endDrag);
+  wall.addEventListener('pointercancel', () => { dragging = false; wall.classList.remove('dragging'); });
+
+  wall.addEventListener('wheel', e => {
+    e.preventDefault();
+    ox -= e.shiftKey ? e.deltaY : e.deltaX; oy -= e.shiftKey ? 0 : e.deltaY;
+    hideHint(); render();
+  }, { passive: false });
+
+  wall.addEventListener('keydown', e => {
+    const step = 120, map = { ArrowLeft:[step,0], ArrowRight:[-step,0], ArrowUp:[0,step], ArrowDown:[0,-step] };
+    if (map[e.key]) { e.preventDefault(); vx = map[e.key][0] / 8; vy = map[e.key][1] / 8; hideHint(); if (!raf) raf = requestAnimationFrame(loop); }
+    if (e.key === 'Enter') {
+      // abre la pieza más cercana al centro
+      let best = null, bd = Infinity;
+      pool.forEach(el => { if (el.style.display === 'none') return; const b = el.getBoundingClientRect(); const d = Math.hypot(b.left + b.width/2 - innerWidth/2, b.top + b.height/2 - innerHeight/2); if (d < bd) { bd = d; best = el; } });
+      if (best) open(best._t);
+    }
+  });
+
+  // Filtros
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(b => b.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    tiles = f === 'todos' ? allTiles : allTiles.filter(t => t.p.tipo === f);
+    pool.forEach(el => { el._t = null; });
+    setCount(); render();
+  }));
+  function setCount() {
+    const n = new Set(tiles.map(t => t.p.id)).size;
+    countEl.textContent = `${n} ${n === 1 ? 'pieza' : 'piezas'}`;
+  }
+
+  // Ficha
+  const sheet = document.getElementById('sheet');
+  const sImg = document.getElementById('s-img');
+  const views = document.querySelectorAll('#s-views button');
+  let cur = null;
+  function show(v) {
+    sImg.src = `${base}${v === 'e' ? 'estudio' : 'vida'}/${cur.id}.jpg`;
+    sImg.alt = cur.nombre;
+    views.forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  }
+  function open(t) {
+    cur = t.p;
+    document.getElementById('s-tipo').textContent = tipos[cur.tipo];
+    document.getElementById('s-name').textContent = cur.nombre;
+    document.getElementById('s-desc').textContent = cur.desc;
+    document.getElementById('s-cta').href = `mailto:${MAIL}?subject=${encodeURIComponent('Consulta: ' + cur.nombre)}`;
+    views[0].hidden = !cur.e; views[1].hidden = !cur.e;
+    show(cur.e ? t.v : 'v');
+    sheet.classList.add('open'); hideHint();
+    document.getElementById('close').focus();
+  }
+  function close() { sheet.classList.remove('open'); wall.focus(); }
+  views.forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+  document.getElementById('close').addEventListener('click', close);
+  sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) close(); });
+
+  // Inicio: centrar la cuadrícula
+  const ro = new ResizeObserver(() => layout());
+  ro.observe(wall);
+  layout();
+  ox = Math.round(W / 2 - TW / 2 - (TW + GAP) * 0.5); oy = Math.round(H / 2 - TH / 2);
+  setCount(); render();
+  setTimeout(hideHint, 6000);
+}
+</script>
+</body>
+</html>
