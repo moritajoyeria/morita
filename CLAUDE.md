@@ -1,0 +1,29 @@
+# Morita · Página web
+
+Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente de la página: todas las mejoras se hacen aquí.
+
+## Publicación
+- Publicado con **GitHub Pages** desde la rama `main`, carpeta raíz: https://moritajoyeria.github.io/morita/
+- Cada push a `main` se publica solo en unos minutos. No hace falta otro paso de despliegue.
+- El sitio vive bajo la ruta `/morita/`: usa siempre rutas relativas (`assets/...`), nunca absolutas (`/assets/...`).
+- `.nojekyll` evita que GitHub procese el sitio con Jekyll; no borrarlo.
+
+## Forma de trabajo
+- Comunicación y textos del sitio en **español**.
+- Para cambios grandes o de diseño, trabajar en una rama y abrir un pull request; para ajustes pequeños se puede subir directo a `main`.
+- Antes de subir, revisar la página en escritorio y celular (`python3 -m http.server` + capturas).
+
+## Estructura
+- `index.html`: página única (portada, misión, catálogo, materiales, contacto).
+- `assets/css/styles.css`: estilos; colores y tipografías como variables en `:root`.
+- `assets/img/`: logo y monograma en SVG (versiones oscura y `-claro`), texturas de materiales.
+- `assets/img/catalogo/estudio/NN.jpg`: fotos de producto sobre fondo de estudio (1200×1500).
+- `assets/img/catalogo/vida/NN.jpg`: fotos originales / en uso (960×1200).
+- Las piezas del catálogo se editan en el arreglo `piezas` al final de `index.html`.
+- `docs/`: brand book en PDF y resumen de marca (`docs/marca.md`).
+
+## Marca
+- Paleta: #DDD5D0, #EFEEE7, #B8B8AA, #7F9183, #586F6B; texto #2A2A2A.
+- Tipografías: logo en Dream Avenue (solo como SVG), texto en Playfair Display, etiquetas en sans serif con mucho espaciado (Inter).
+- Contacto: morita.joyeria@gmail.com
+- Nombres y descripciones de las piezas son provisionales hasta que la dueña los confirme; no inventar materiales, piedras ni precios.
