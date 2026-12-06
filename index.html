@@ -19,7 +19,7 @@
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#mision">Nosotros</a>
-      <a href="#colecciones">Colecciones</a>
+      <a href="#catalogo">Catálogo</a>
       <a href="#materiales">Materiales</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -31,11 +31,11 @@
       <div class="hero__text">
         <p class="label">Joyería</p>
         <h1>Una marca de joyería actual sin importar el año.</h1>
-        <a href="#colecciones" class="btn">Descubrir la colección</a>
+        <a href="#catalogo" class="btn">Descubrir la colección</a>
       </div>
-      <div class="hero__mark">
-        <img src="assets/img/logo.svg" alt="" class="hero__logo">
-      </div>
+      <figure class="hero__photo">
+        <img src="assets/img/catalogo/estudio/01.jpg" alt="Collar Pez Abisal, pieza dorada con perla">
+      </figure>
     </section>
 
     <!-- Misión -->
@@ -49,28 +49,19 @@
       </p>
     </section>
 
-    <!-- Colecciones -->
-    <section id="colecciones" class="section section--sand">
-      <header class="section__head">
-        <h2 class="label">Colecciones</h2>
+    <!-- Catálogo -->
+    <section id="catalogo" class="section section--sand">
+      <header class="section__head section__head--row">
+        <h2 class="label">Catálogo</h2>
+        <div class="filters" role="group" aria-label="Filtrar por tipo de pieza">
+          <button type="button" class="filter is-active" data-f="todos">Todos</button>
+          <button type="button" class="filter" data-f="collares">Collares</button>
+          <button type="button" class="filter" data-f="aretes">Aretes</button>
+          <button type="button" class="filter" data-f="anillos">Anillos</button>
+          <button type="button" class="filter" data-f="accesorios">Accesorios</button>
+        </div>
       </header>
-      <div class="cards">
-        <article class="card">
-          <div class="card__img card__img--sage"><img src="assets/img/monograma-claro.svg" alt=""></div>
-          <h3>Collares</h3>
-          <p>Próximamente</p>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--stone"><img src="assets/img/monograma.svg" alt=""></div>
-          <h3>Aretes</h3>
-          <p>Próximamente</p>
-        </article>
-        <article class="card">
-          <div class="card__img card__img--forest"><img src="assets/img/monograma-claro.svg" alt=""></div>
-          <h3>Anillos</h3>
-          <p>Próximamente</p>
-        </article>
-      </div>
+      <div class="grid" id="grid"></div>
     </section>
 
     <!-- Materiales -->
@@ -100,10 +91,53 @@
     <img src="assets/img/monograma-claro.svg" alt="" class="site-footer__mono">
     <h2 class="label label--light">Contacto</h2>
     <p class="site-footer__text">Cuéntanos tu historia. Escríbenos y sé parte de la conversación.</p>
-    <a href="mailto:hola@morita.com" class="btn btn--light">Escríbenos</a>
+    <a href="mailto:morita.joyeria@gmail.com" class="btn btn--light">Escríbenos</a>
+    <p class="site-footer__mail">morita.joyeria@gmail.com</p>
     <img src="assets/img/logo-claro.svg" alt="Morita" class="site-footer__logo">
     <p class="site-footer__legal">&copy; 2026 Morita. Todos los derechos reservados.</p>
   </footer>
 
+<script>
+{
+  const MAIL = 'morita.joyeria@gmail.com';
+  // e: foto de estudio (fondo limpio); v: foto en uso / ambiente
+  const piezas = [
+    { id:'01', nombre:'Collar Pez Abisal',     tipo:'collares',   desc:'Pez abisal dorado con una perla como luz.', e:true },
+    { id:'02', nombre:'Set Ondas',             tipo:'aretes',     desc:'Aretes y anillo de lámina ondulada y martillada.', e:true },
+    { id:'03', nombre:'Collar Violeta',        tipo:'collares',   desc:'Cadena fina con piedra violeta de corte rectangular.', e:true },
+    { id:'04', nombre:'Anillo Bruma',          tipo:'anillos',    desc:'Piedra oval translúcida montada en cuatro garras.', e:true },
+    { id:'05', nombre:'Dije Ojo',              tipo:'collares',   desc:'Silueta de hoja abierta con piedra roja al centro.', e:true },
+    { id:'06', nombre:'Collar Gota',           tipo:'collares',   desc:'Piedra ahumada con caída de eslabones y una gota.', e:true },
+    { id:'08', nombre:'Collar Estrella de Mar', tipo:'collares',  desc:'Estrella de mar texturizada con piedra naranja.', e:true },
+    { id:'11', nombre:'Arete Listón',          tipo:'aretes',     desc:'Lámina plegada como un listón en movimiento.', e:true },
+    { id:'07', nombre:'Botonier Rocío',        tipo:'accesorios', desc:'Esfera texturizada para acompañar flores en la solapa.', e:false },
+    { id:'09', nombre:'Anillo Onda',           tipo:'anillos',    desc:'Una sola ola de metal que abraza el dedo.', e:false },
+    { id:'10', nombre:'Anillo Junco',          tipo:'anillos',    desc:'Forma orgánica dorada, suave como una piedra de río.', e:false },
+  ];
+  const tipos = { collares:'Collar', aretes:'Aretes', anillos:'Anillo', accesorios:'Accesorio' };
+  const base = 'assets/img/catalogo/';
+  const grid = document.getElementById('grid');
+  grid.innerHTML = piezas.map(p => {
+    const main = p.e ? `${base}estudio/${p.id}.jpg` : `${base}vida/${p.id}.jpg`;
+    const alt2 = p.e ? `<img class="pieza__alt" src="${base}vida/${p.id}.jpg" alt="" loading="lazy">` : '';
+    const asunto = encodeURIComponent('Consulta: ' + p.nombre);
+    return `<article class="pieza" data-tipo="${p.tipo}">
+      <div class="pieza__img${p.e ? ' has-alt' : ''}">
+        <img src="${main}" alt="${p.nombre}" loading="lazy">${alt2}
+      </div>
+      <p class="pieza__tipo">${tipos[p.tipo]}</p>
+      <h3>${p.nombre}</h3>
+      <p class="pieza__desc">${p.desc}</p>
+      <a class="pieza__cta" href="mailto:${MAIL}?subject=${asunto}">Consultar precio</a>
+    </article>`;
+  }).join('');
+  const btns = document.querySelectorAll('.filter');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('is-active', x === b));
+    const f = b.dataset.f;
+    grid.querySelectorAll('.pieza').forEach(el => { el.hidden = f !== 'todos' && el.dataset.tipo !== f; });
+  }));
+}
+</script>
 </body>
 </html>
