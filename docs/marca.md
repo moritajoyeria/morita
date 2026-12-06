@@ -24,6 +24,6 @@ El PDF original está en `docs/brand-book.pdf`.
 ## Catálogo
 - Fotos de estudio (fondo limpio): `assets/img/catalogo/estudio/NN.jpg`
 - Fotos en uso / ambiente: `assets/img/catalogo/vida/NN.jpg`
-- Las piezas se editan en el arreglo `piezas` al final de `index.html` (nombre, tipo, descripción).
+- Las piezas se editan en el arreglo `piezas` de `galeria.html` (nombre, tipo, descripción).
 - Nombres y descripciones actuales son provisionales.
 - Contacto: morita.joyeria@gmail.com
