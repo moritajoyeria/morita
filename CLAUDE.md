@@ -18,7 +18,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 - `.claude/agents/director-creativo.md`: Director Creativo Senior. Úsalo para propuestas visuales, rediseños, mockups y dirección de arte; entrega tres propuestas en `propuestas/` con capturas.
 
 ## Estructura
-- `index.html`: página de inicio (logo, misión, sobre mí, materiales, banda "Explorar", servicios con agenda y galería de talleres, contacto).
+- `index.html`: página de inicio con diseño "Lámina" (propuesta 1 del director creativo, elegida por Andrea): portada con logo, misión, sobre mí, materiales, banda "Explora la colección" en gris claro #E2E2DE (poco saturado para que no robe protagonismo), servicios con agenda y galería de talleres, contacto. Menú desplegable en celular.
 - `galeria.html`: galería infinita para explorar las piezas (arrastrable, filtros, ficha por pieza). Las piezas se editan en su arreglo `piezas`.
 - Agenda: constante `AGENDA_URL` en `index.html`, con la URL larga de la agenda de citas "experiencia creativa" de Google Calendar (enlace corto: https://calendar.app.google/5h8nJ4DSRCCmVwcq9). Se inserta con `?gv=true`. Vacía = botones de correo/Instagram.
 - Galería de talleres: arreglo `taller` en `index.html`; fotos en `assets/img/talleres/`. Vacío = mensaje "muy pronto".
@@ -30,7 +30,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 
 ## Marca
 - Paleta: #DDD5D0, #EFEEE7, #B8B8AA, #7F9183, #586F6B; texto #2A2A2A.
-- Fondos alternos de sección en verde oliva claro #D6D8C4 (`--oliva-claro`). A Andrea no le gusta el rosa claro #DDD5D0 como fondo: no usarlo en fondos.
+- Fondos alternos de sección en verde oliva claro #D6D8C4 (`--oliva`). A Andrea no le gusta el rosa claro #DDD5D0 como fondo: no usarlo en fondos.
 - Tipografías: logo en Dream Avenue (solo como SVG), texto en Playfair Display, etiquetas en sans serif con mucho espaciado (Inter).
 - Contacto: morita.joyeria@gmail.com · Instagram: https://www.instagram.com/morita.joyeria/
 - Materiales: plata 925 y latón.
