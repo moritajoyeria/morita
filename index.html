@@ -3,18 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Morita</title>
+  <title>Morita · Joyería</title>
+  <meta name="description" content="Morita: una marca de joyería actual sin importar el año. Historias compartidas que se vuelven personales.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/monograma.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <header>
-    <h1>Morita</h1>
+
+  <header class="site-header">
+    <a href="#inicio" class="brand" aria-label="Morita, inicio">
+      <img src="assets/img/logo.svg" alt="Morita" width="132" height="56">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#mision">Nosotros</a>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#materiales">Materiales</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </header>
+
   <main>
-    <p>Página en construcción.</p>
+    <!-- Portada -->
+    <section id="inicio" class="hero">
+      <div class="hero__text">
+        <p class="label">Joyería</p>
+        <h1>Una marca de joyería actual sin importar el año.</h1>
+        <a href="#colecciones" class="btn">Descubrir la colección</a>
+      </div>
+      <div class="hero__mark">
+        <img src="assets/img/logo.svg" alt="" class="hero__logo">
+      </div>
+    </section>
+
+    <!-- Misión -->
+    <section id="mision" class="section">
+      <header class="section__head">
+        <h2 class="label">Misión</h2>
+      </header>
+      <p class="statement">
+        Busca ser un <em>iniciador de conversaciones</em> contando historias
+        compartidas como personales.
+      </p>
+    </section>
+
+    <!-- Colecciones -->
+    <section id="colecciones" class="section section--sand">
+      <header class="section__head">
+        <h2 class="label">Colecciones</h2>
+      </header>
+      <div class="cards">
+        <article class="card">
+          <div class="card__img card__img--sage"><img src="assets/img/monograma-claro.svg" alt=""></div>
+          <h3>Collares</h3>
+          <p>Próximamente</p>
+        </article>
+        <article class="card">
+          <div class="card__img card__img--stone"><img src="assets/img/monograma.svg" alt=""></div>
+          <h3>Aretes</h3>
+          <p>Próximamente</p>
+        </article>
+        <article class="card">
+          <div class="card__img card__img--forest"><img src="assets/img/monograma-claro.svg" alt=""></div>
+          <h3>Anillos</h3>
+          <p>Próximamente</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Materiales -->
+    <section id="materiales" class="section">
+      <header class="section__head">
+        <h2 class="label">Materiales</h2>
+      </header>
+      <div class="materials">
+        <figure class="materials__item materials__item--framed">
+          <img src="assets/img/textura-lino.jpg" alt="Textura de lino natural" loading="lazy">
+          <figcaption>Lino</figcaption>
+        </figure>
+        <figure class="materials__item materials__item--tall">
+          <img src="assets/img/textura-seda.jpg" alt="Seda color marfil" loading="lazy">
+          <figcaption>Seda</figcaption>
+        </figure>
+        <figure class="materials__item materials__item--framed">
+          <img src="assets/img/textura-hojas.jpg" alt="Hojas tropicales" loading="lazy">
+          <figcaption>Naturaleza</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
-  <footer>
-    <p>&copy; 2026 Morita</p>
+
+  <!-- Contacto / pie -->
+  <footer id="contacto" class="site-footer">
+    <img src="assets/img/monograma-claro.svg" alt="" class="site-footer__mono">
+    <h2 class="label label--light">Contacto</h2>
+    <p class="site-footer__text">Cuéntanos tu historia. Escríbenos y sé parte de la conversación.</p>
+    <a href="mailto:hola@morita.com" class="btn btn--light">Escríbenos</a>
+    <img src="assets/img/logo-claro.svg" alt="Morita" class="site-footer__logo">
+    <p class="site-footer__legal">&copy; 2026 Morita. Todos los derechos reservados.</p>
   </footer>
+
 </body>
 </html>
