@@ -10,7 +10,8 @@
 ## Paleta
 | Nombre en CSS | Hex |
 |---|---|
-| `--rosa-arena` | #DDD5D0 |
+| `--rosa-arena` | #DDD5D0 (no se usa en fondos) |
+| `--oliva-claro` | #D6D8C4 (fondo alterno de secciones) |
 | `--marfil` | #EFEEE7 |
 | `--piedra` | #B8B8AA |
 | `--salvia` | #7F9183 |

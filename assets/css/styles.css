@@ -6,6 +6,7 @@
 :root {
   /* Paleta de colores */
   --rosa-arena: #DDD5D0;
+  --oliva-claro: #D6D8C4;
   --marfil:     #EFEEE7;
   --piedra:     #B8B8AA;
   --salvia:     #7F9183;
@@ -103,7 +104,7 @@ a { color: inherit; }
 
 /* ---------- Secciones ---------- */
 .section { padding: clamp(4rem, 10vw, 8rem) var(--pad); }
-.section--sand { background: var(--rosa-arena); }
+.section--sand { background: var(--oliva-claro); }
 .section__head {
   border-bottom: 1px solid var(--tinta);
   padding-bottom: 1.2rem;

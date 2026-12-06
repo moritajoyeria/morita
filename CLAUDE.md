@@ -26,6 +26,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 
 ## Marca
 - Paleta: #DDD5D0, #EFEEE7, #B8B8AA, #7F9183, #586F6B; texto #2A2A2A.
+- Fondos alternos de sección en verde oliva claro #D6D8C4 (`--oliva-claro`). A Andrea no le gusta el rosa claro #DDD5D0 como fondo: no usarlo en fondos.
 - Tipografías: logo en Dream Avenue (solo como SVG), texto en Playfair Display, etiquetas en sans serif con mucho espaciado (Inter).
 - Contacto: morita.joyeria@gmail.com · Instagram: https://www.instagram.com/morita.joyeria/
 - Materiales: plata 925 y latón.
