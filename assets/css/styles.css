@@ -22,7 +22,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (max-width: 860px) { html { scroll-padding-top: 9.5rem; } }
 body {
   font-family: var(--serif);
   color: var(--tinta);
@@ -166,7 +167,7 @@ a { color: inherit; }
 .agenda__text { max-width: 36rem; margin: 0 auto 1.5rem; }
 .agenda__btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 .agenda__mail { font-family: var(--sans); font-size: .85rem; letter-spacing: .08em; margin-top: 1rem; opacity: .8; }
-.agenda__frame { width: 100%; height: 640px; border: 0; background: var(--marfil); }
+.agenda__frame { width: 100%; height: 720px; max-width: 64rem; display: block; margin: 0 auto; border: 0; background: var(--marfil); }
 .gallery-wrap { margin-top: clamp(4rem, 8vw, 6rem); text-align: center; }
 .gallery { columns: 3 260px; column-gap: 1rem; text-align: left; }
 .gallery__item { display: block; width: 100%; margin: 0 0 1rem; padding: 0; border: 0; background: none; cursor: zoom-in; break-inside: avoid; }

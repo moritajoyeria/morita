@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-06-oliva">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-06-agenda">
 </head>
 <body>
 
@@ -183,7 +183,7 @@
      Pega aquí el enlace de tu página de citas de Google Calendar
      (Calendario > Crear > Agenda de citas > Abrir página de reservas > copiar enlace).
      Mientras esté vacío, se muestran botones para escribir por correo o Instagram. */
-  const AGENDA_URL = '';
+  const AGENDA_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0lBbnM9NJbNcm096LVGG4EZ6emuX4UbN_-v_WnDzetuEgHZoRRbk6o0SeyddknS_7udLvsd6Wo';
 
   /* ===== Galería de talleres =====
      Sube las fotos a assets/img/talleres/ y agrega una línea por foto, por ejemplo:
@@ -196,7 +196,9 @@
   const agenda = document.getElementById('agenda');
   if (AGENDA_URL) {
     const url = AGENDA_URL + (AGENDA_URL.includes('?') ? '&' : '?') + 'gv=true';
-    agenda.innerHTML = `<iframe class="agenda__frame" src="${url}" title="Agenda una reunión con Morita" loading="lazy"></iframe>`;
+    agenda.innerHTML = `<p class="agenda__text">Elige el día y la hora para tu experiencia creativa: un taller para crear tu propia joya o una reunión para diseñar tu pieza personalizada.</p>
+      <iframe class="agenda__frame" src="${url}" title="Agenda una reunión con Morita" loading="lazy"></iframe>
+      <p class="agenda__mail"><a href="${AGENDA_URL}" target="_blank" rel="noopener">Abrir la agenda en otra pestaña</a> · ${MAIL_AG}</p>`;
   } else {
     const asunto = encodeURIComponent('Quiero agendar una reunión');
     agenda.innerHTML = `<p class="agenda__text">Cuéntanos qué te gustaría crear y te proponemos fechas para reunirnos.</p>
