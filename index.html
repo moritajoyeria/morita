@@ -9,10 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-07">
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-07-portada">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Portada a pantalla completa: solo el logo -->
+<section id="portada" class="portada" aria-label="Morita">
+  <h1 class="portada__logo"><img src="assets/img/logo-claro.svg" alt="Morita" width="660" height="280"></h1>
+  <a href="#inicio" class="portada__bajar" aria-label="Bajar al contenido"><span></span></a>
+</section>
 
 <header class="top">
   <div class="wrap">
@@ -34,13 +41,12 @@
   <!-- Portada -->
   <section id="inicio" class="hero">
     <div class="wrap grid">
-      <h1 class="hero__logo"><img src="assets/img/logo.svg" alt="Morita" width="660" height="280"></h1>
       <div class="hero__fig">
-        <figure class="fig">
+        <figure class="fig rv-img">
           <img src="assets/img/catalogo/estudio/11.jpg" alt="Arete Listón: lámina de metal plegada como un listón" width="1200" height="1500">
           <figcaption><span>Arete Listón</span></figcaption>
         </figure>
-        <figure class="fig fig2" style="display:none">
+        <figure class="fig fig2 rv-img" style="display:none">
           <img src="assets/img/catalogo/estudio/01.jpg" alt="Collar Pez Abisal" width="1200" height="1500" loading="lazy">
           <figcaption><span>Pez Abisal</span></figcaption>
         </figure>
@@ -48,8 +54,8 @@
       <div class="hero__text">
         <span class="hero__rule" aria-hidden="true"></span>
         <div>
-          <p class="hero__lead">Una marca de joyería actual <em>sin importar el año.</em></p>
-          <div class="btns">
+          <p class="hero__lead rv">Una marca de joyería actual <em>sin importar el año.</em></p>
+          <div class="btns rv" style="--d:.25s">
             <a href="galeria.html" class="btn btn--dark">Explora la colección
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a href="#servicios" class="btn">Talleres y piezas personalizadas</a>
@@ -62,22 +68,22 @@
   <!-- Misión -->
   <section id="mision" class="sec sec--oliva" aria-label="Misión">
     <div class="wrap grid">
-      <p class="mision__lead">Una marca de joyería actual sin importar el año.</p>
-      <p class="mision__text"><span class="mision__q" aria-hidden="true">“</span>Busca ser un <em>iniciador de conversaciones</em> contando historias compartidas como personales.<span class="mision__q" aria-hidden="true">”</span></p>
+      <p class="mision__lead rv">Una marca de joyería actual sin importar el año.</p>
+      <p class="mision__text" data-split><span class="mision__q" aria-hidden="true">“</span>Busca ser un <em>iniciador de conversaciones</em> contando historias compartidas como personales.<span class="mision__q" aria-hidden="true">”</span></p>
     </div>
   </section>
 
   <!-- Sobre mí -->
   <section id="sobre-mi" class="sec" aria-labelledby="t-sobre">
     <div class="wrap grid">
-      <header class="sec__head"><h2 class="sec__title" id="t-sobre">¿Quién es Morita?</h2></header>
-      <figure class="fig about__fig">
+      <header class="sec__head"><h2 class="sec__title" id="t-sobre" data-split>¿Quién es Morita?</h2></header>
+      <figure class="fig about__fig rv-img">
         <img src="assets/img/sobre-mi-medio.jpg" alt="Andrea de la Peña, fundadora de Morita, junto a un nopal, con vestido amarillo y collar de piedra verde" width="864" height="1080" loading="lazy">
       </figure>
       <div class="about__body">
-        <p class="about__name">Andrea de la Peña <span>Fundadora de Morita</span></p>
-        <p class="about__lead">Me gusta observar.</p>
-        <div class="about__cols">
+        <p class="about__name rv">Andrea de la Peña <span>Fundadora de Morita</span></p>
+        <p class="about__lead" data-split>Me gusta observar.</p>
+        <div class="about__cols rv" style="--d:.2s">
           <p>Detenerme en los detalles y mirar las cosas desde otro ángulo: ahí encuentro formas que otros pasan de largo. Esa visión diferente es el punto de partida de cada pieza de Morita.</p>
           <p>Me gusta probar hasta dónde puedo llegar con el metal, y siempre estoy aprendiendo algo nuevo en el taller. Cada joya es también una prueba, una pregunta y una historia por contar.</p>
         </div>
@@ -90,12 +96,12 @@
   <section id="materiales" class="sec sec--oliva" aria-label="Materiales">
     <div class="wrap grid">
       <article class="metal">
-        <figure class="fig">
+        <figure class="fig rv-img">
           <img src="assets/img/catalogo/vida/11.jpg" alt="Arete Listón de plata sobre una hoja de agave" width="960" height="1200" loading="lazy">
           <figcaption><span>Plata 925</span></figcaption>
         </figure>
         <div class="metal__body">
-          <h3>Plata 925</h3>
+          <h3 data-split>Plata 925</h3>
           <div class="comp" role="img" aria-label="Composición: 92.5 % plata pura y 7.5 % de otros metales">
             <div class="comp__bar"><span></span><span></span></div>
             <div class="comp__legend" aria-hidden="true"><span>92.5&nbsp;% plata pura</span><span>7.5&nbsp;% otros metales</span></div>
@@ -105,12 +111,12 @@
         </div>
       </article>
       <article class="metal">
-        <figure class="fig">
+        <figure class="fig rv-img">
           <img src="assets/img/catalogo/vida/10.jpg" alt="Anillo Junco de latón en un tallo verde" width="960" height="1200" loading="lazy">
           <figcaption><span>Latón</span></figcaption>
         </figure>
         <div class="metal__body">
-          <h3>Latón</h3>
+          <h3 data-split>Latón</h3>
           <p class="comp comp--laton" aria-hidden="true">cobre <i></i> zinc</p>
           <p class="metal__desc">Aleación de cobre y zinc de tono dorado cálido. Con el tiempo desarrolla una pátina natural que se puede pulir para recuperar su brillo.</p>
           <p class="care"><span class="label">Cuidado</span><span>Evita el contacto con agua, perfumes y cremas, y guárdalo seco.</span></p>
@@ -124,11 +130,11 @@
     <a href="galeria.html" class="explore__link">
       <div class="wrap grid explore__inner">
         <div class="explore__text">
-          <h2 class="explore__title" id="t-exp">Explora <em>la colección</em></h2>
+          <h2 class="explore__title" id="t-exp" data-split>Explora <em>la colección</em></h2>
           <span class="btn">Abrir galería
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
         </div>
-        <div class="sheet" aria-hidden="true">
+        <div class="sheet rv-sheet" aria-hidden="true">
           <img src="assets/img/catalogo/estudio/01.jpg" alt="" width="1200" height="1500">
           <img src="assets/img/catalogo/vida/02.jpg" alt="" width="960" height="1200">
           <img src="assets/img/catalogo/estudio/05.jpg" alt="" width="1200" height="1500">
@@ -168,7 +174,7 @@
 
       <div class="agenda">
         <div class="agenda__head">
-          <h3 class="agenda__title" id="agenda-titulo">Agenda <em>una reunión</em></h3>
+          <h3 class="agenda__title rv" id="agenda-titulo">Agenda <em>una reunión</em></h3>
           <p class="agenda__text">Elige el día y la hora para tu experiencia creativa: un taller para crear tu propia joya o una reunión para diseñar tu pieza personalizada.</p>
         </div>
         <div id="agenda"></div>
@@ -197,7 +203,7 @@
     </div>
     <div class="foot__legal">
       <span>&copy; 2026 Morita. Todos los derechos reservados.</span>
-      <a href="#inicio">Volver arriba ↑</a>
+      <a href="#portada">Volver arriba ↑</a>
     </div>
   </div>
 </footer>
@@ -260,12 +266,58 @@
 
   /* Menú en celular */
   const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  const cerrarMenu = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menú'; };
   btn.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', open);
     btn.textContent = open ? 'Cerrar' : 'Menú';
   });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menú'; } });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); });
+
+  /* Encabezado: aparece solo después de pasar la portada a pantalla completa */
+  const cab = document.querySelector('.top'), portada = document.getElementById('portada');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting;
+      cab.classList.toggle('top--on', on);
+      if (!on) cerrarMenu();
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(portada);
+  } else {
+    cab.classList.add('top--on');
+  }
+
+  /* Movimiento: imágenes y titulares clave aparecen al entrar en pantalla */
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!quieto && 'IntersectionObserver' in window) {
+    // Divide los titulares marcados en palabras (respeta <em> y espacios)
+    document.querySelectorAll('[data-split]').forEach(el => {
+      let i = 0;
+      const partir = nodo => {
+        [...nodo.childNodes].forEach(n => {
+          if (n.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(t => {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { f.append(t); return; }
+              const w = document.createElement('span');
+              w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = t;
+              f.append(w);
+            });
+            n.replaceWith(f);
+          } else if (n.nodeType === 1 && !n.hasAttribute('aria-hidden')) partir(n);
+          else if (n.nodeType === 1) { n.classList.add('w'); n.style.setProperty('--i', i++); }
+        });
+      };
+      partir(el);
+      el.classList.add('split');
+    });
+    const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    document.querySelectorAll('.rv, .rv-img, .rv-sheet, [data-split]').forEach(el => io.observe(el));
+  } else {
+    document.documentElement.classList.add('sin-mov');
+  }
 }
 </script>
 </body>
