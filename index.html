@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-07-portada">
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-07-servicios">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -92,37 +92,28 @@
     </div>
   </section>
 
-  <!-- Materiales -->
-  <section id="materiales" class="sec sec--oliva" aria-label="Materiales">
-    <div class="wrap grid">
-      <article class="metal">
-        <figure class="fig rv-img">
-          <img src="assets/img/catalogo/vida/11.jpg" alt="Arete Listón de plata sobre una hoja de agave" width="960" height="1200" loading="lazy">
-          <figcaption><span>Plata 925</span></figcaption>
+  <!-- Materiales · Díptico (igual en las tres propuestas) -->
+  <section id="materiales" class="mat" aria-label="Materiales">
+    <article class="mat__panel mat__panel--plata" aria-labelledby="mat-plata">
+      <div class="mat__in">
+        <figure class="mat__arch rv-img">
+          <img src="assets/img/catalogo/vida/11.jpg" alt="Arete Listón de plata sobre una hoja de agave" width="960" height="1200" loading="lazy" style="object-position:60% 0%">
         </figure>
-        <div class="metal__body">
-          <h3 data-split>Plata 925</h3>
-          <div class="comp" role="img" aria-label="Composición: 92.5 % plata pura y 7.5 % de otros metales">
-            <div class="comp__bar"><span></span><span></span></div>
-            <div class="comp__legend" aria-hidden="true"><span>92.5&nbsp;% plata pura</span><span>7.5&nbsp;% otros metales</span></div>
-          </div>
-          <p class="metal__desc">Plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</p>
-          <p class="care"><span class="label">Cuidado</span><span>Guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</span></p>
-        </div>
-      </article>
-      <article class="metal">
-        <figure class="fig rv-img">
-          <img src="assets/img/catalogo/vida/10.jpg" alt="Anillo Junco de latón en un tallo verde" width="960" height="1200" loading="lazy">
-          <figcaption><span>Latón</span></figcaption>
+        <h3 id="mat-plata" data-split>Plata <em>925</em></h3>
+        <p class="mat__desc rv">Plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</p>
+        <div class="mat__care rv" style="--d:.1s"><span class="label">Cuidado</span><p>Guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</p></div>
+      </div>
+    </article>
+    <article class="mat__panel mat__panel--laton" aria-labelledby="mat-laton">
+      <div class="mat__in">
+        <figure class="mat__arch rv-img">
+          <img src="assets/img/catalogo/vida/10.jpg" alt="Anillo Junco de latón en un tallo verde" width="960" height="1200" loading="lazy" style="object-position:40% 40%">
         </figure>
-        <div class="metal__body">
-          <h3 data-split>Latón</h3>
-          <p class="comp comp--laton" aria-hidden="true">cobre <i></i> zinc</p>
-          <p class="metal__desc">Aleación de cobre y zinc de tono dorado cálido. Con el tiempo desarrolla una pátina natural que se puede pulir para recuperar su brillo.</p>
-          <p class="care"><span class="label">Cuidado</span><span>Evita el contacto con agua, perfumes y cremas, y guárdalo seco.</span></p>
-        </div>
-      </article>
-    </div>
+        <h3 id="mat-laton" data-split><em>Latón</em></h3>
+        <p class="mat__desc rv">Aleación de cobre y zinc de tono dorado cálido. Con el tiempo desarrolla una pátina natural que se puede pulir para recuperar su brillo.</p>
+        <div class="mat__care rv" style="--d:.1s"><span class="label">Cuidado</span><p>Evita el contacto con agua, perfumes y cremas, y guárdalo seco.</p></div>
+      </div>
+    </article>
   </section>
 
   <!-- Explorar -->
@@ -148,40 +139,45 @@
     </a>
   </section>
 
-  <!-- Servicios -->
-  <section id="servicios" class="sec sec--oliva" aria-label="Servicios">
+
+  <!-- Servicios · Propuesta 3: Índice de objetos -->
+  <section id="servicios" class="sv3" aria-label="Servicios">
     <div class="wrap grid">
-      <div class="offers">
-        <article class="offer">
-          <p class="offer__num"><span aria-hidden="true">i</span><span class="label">Piezas</span></p>
-          <h3>Venta de piezas</h3>
+      <ul class="sv3__list">
+        <li class="sv3__row rv" style="--d:0.00s">
+          <span class="sv3__num" aria-hidden="true">i</span>
+          <figure class="sv3__fig rv-img"><img src="assets/img/catalogo/estudio/05.jpg" alt="Dije de plata con piedra roja" width="1200" height="1500" loading="lazy" style="object-position:50% 48%"></figure>
+          <div class="sv3__head"><span class="label">Piezas</span><h3>Venta de piezas</h3></div>
           <p>Joyas hechas a mano en plata 925 y latón, listas para empezar una conversación.</p>
-          <a href="galeria.html" class="offer__link">Explorar piezas</a>
-        </article>
-        <article class="offer">
-          <p class="offer__num"><span aria-hidden="true">ii</span><span class="label">Talleres</span></p>
-          <h3>Crea tu propia joya</h3>
+          <a href="galeria.html" class="btn">Explorar piezas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="sv3__row rv" style="--d:0.10s">
+          <span class="sv3__num" aria-hidden="true">ii</span>
+          <figure class="sv3__fig rv-img"><img src="assets/img/catalogo/estudio/02.jpg" alt="Aretes de plata de formas onduladas" width="1200" height="1500" loading="lazy" style="object-position:50% 50%"></figure>
+          <div class="sv3__head"><span class="label">Talleres</span><h3>Crea tu propia joya</h3></div>
           <p>Ven a un taller y haz tu pieza con tus propias manos. Te acompaño en cada paso, desde el diseño hasta el pulido.</p>
-          <a href="#agenda-titulo" class="offer__link">Agendar</a>
-        </article>
-        <article class="offer">
-          <p class="offer__num"><span aria-hidden="true">iii</span><span class="label">A tu medida</span></p>
-          <h3>Pieza personalizada</h3>
+          <a href="#agenda-titulo" class="btn" data-abre-agenda>Agendar taller <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="sv3__row rv" style="--d:0.20s">
+          <span class="sv3__num" aria-hidden="true">iii</span>
+          <figure class="sv3__fig rv-img"><img src="assets/img/catalogo/estudio/08.jpg" alt="Collar con dije de estrella de mar" width="1200" height="1500" loading="lazy" style="object-position:52% 55%"></figure>
+          <div class="sv3__head"><span class="label">A tu medida</span><h3>Pieza personalizada</h3></div>
           <p>Diseño contigo una joya a partir de tu historia: una idea, un recuerdo o una piedra especial.</p>
-          <a href="#agenda-titulo" class="offer__link">Agendar</a>
-        </article>
-      </div>
-
-      <div class="agenda">
-        <div class="agenda__head">
-          <h3 class="agenda__title rv" id="agenda-titulo">Agenda <em>una reunión</em></h3>
-          <p class="agenda__text">Elige el día y la hora para tu experiencia creativa: un taller para crear tu propia joya o una reunión para diseñar tu pieza personalizada.</p>
+          <a href="#agenda-titulo" class="btn" data-abre-agenda>Agendar reunión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </li>
+      </ul>
+      <div class="ag ">
+        <div class="ag__head">
+          <h3 class="agenda__title" id="agenda-titulo" data-split>Agenda <em>una reunión</em></h3>
+          <p class="ag__text rv">Elige el día y la hora para tu experiencia creativa: un taller para crear tu propia joya o una reunión para diseñar tu pieza personalizada.</p>
         </div>
-        <div id="agenda"></div>
+        <details class="ag__cal" open>
+          <summary class="btn">Ver días y horarios <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div id="agenda"></div>
+        </details>
       </div>
-
-      <div class="taller">
-        <h3 class="taller__title">Hecho en taller</h3>
+      <div class="tl">
+        <h3 class="tl__title">Hecho en taller</h3>
         <div id="galeria"></div>
       </div>
     </div>
@@ -319,6 +315,44 @@
     document.documentElement.classList.add('sin-mov');
   }
 }
+</script>
+<script>
+{
+  /* Agenda: abierta en escritorio; plegada en celular. Los botones "Agendar"
+     la abren y llevan hasta ella. */
+  const cal = document.querySelector('.ag__cal');
+  const ancho = matchMedia('(min-width:901px)');
+  const ajusta = () => { cal.open = ancho.matches; };
+  ajusta(); ancho.addEventListener('change', ajusta);
+  document.querySelectorAll('[data-abre-agenda]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); cal.open = true;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('agenda-titulo').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#agenda-titulo');
+  }));
+}
+</script>
+<script>
+/* Fotos con movimiento: se desplazan suavemente al bajar (paralaje) */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const figs = [...document.querySelectorAll('.mat__arch, .sv3__fig, .about__fig')];
+  figs.forEach(f => f.classList.add('mueve'));
+  let pend = false;
+  const mover = () => {
+    pend = false;
+    const vh = innerHeight;
+    for (const f of figs) {
+      const r = f.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      const p = ((r.top + r.height / 2) - vh / 2) / vh;      // -1 … 1
+      f.style.setProperty('--py', (p * -r.height * 0.08).toFixed(1) + 'px');
+    }
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mover); } }, { passive: true });
+  addEventListener('resize', mover);
+  mover();
+})();
 </script>
 </body>
 </html>
