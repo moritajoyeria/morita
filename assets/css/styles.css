@@ -102,7 +102,7 @@ a{color:inherit}
 .about__name span{display:block;font-weight:500;color:var(--bosque)}
 .about__lead{font:400 clamp(3rem,6.6vw,6.4rem)/.98 var(--serif);font-style:italic;letter-spacing:-.02em;margin:clamp(20px,3vw,36px) 0 clamp(22px,3vw,40px)}
 .about__cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);border-top:1px solid rgba(42,42,42,.25);padding-top:20px}
-.about__mono{width:44px;margin-top:28px;opacity:.85}
+.about__mono{display:block;width:auto;height:66px;margin:32px 0 0 auto;opacity:.85}
 
 /* Materiales */
 .metal{grid-column:span 6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);align-content:start}
@@ -157,7 +157,7 @@ a{color:inherit}
 .taller__title{grid-column:1/6;font:400 clamp(1.8rem,2.8vw,2.6rem)/1.1 var(--serif)}
 #galeria{grid-column:7/13}
 .gallery__empty{border:1px dashed rgba(42,42,42,.45);padding:clamp(28px,4vw,48px);display:flex;align-items:center;gap:22px;font-style:italic;font-size:1.15rem}
-.gallery__empty img{width:40px;flex:none;opacity:.7}
+.gallery__empty img{width:auto;height:44px;flex:none;opacity:.7}
 .gallery__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery__item{border:0;padding:0;background:none;cursor:zoom-in}
 .gallery__item img{aspect-ratio:1;object-fit:cover;width:100%}
@@ -299,13 +299,13 @@ html.js:not(.sin-mov) .rv-img.mat__arch img{transform-origin:50% 40%}
 .ag__cal{grid-column:5/13}
 .ag__cal summary{display:none}
 .ag #agenda{margin:0}
-.ag .agenda__frame{height:680px;border:1px solid rgba(42,42,42,.25);background:#F6F5F0 url("../img/monograma.svg") center/56px no-repeat}
+.ag .agenda__frame{height:680px;border:1px solid rgba(42,42,42,.25);background:#F6F5F0 url("../img/cadena.svg") center/auto 64px no-repeat}
 .ag .agenda__alt{margin-top:6px;font:500 .8rem/1.4 var(--sans);letter-spacing:.06em;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
 .ag .agenda__alt a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 .tl{grid-column:1/-1;margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid rgba(42,42,42,.18);display:flex;align-items:center;gap:20px}
 .tl__title{font:400 1.3rem/1.1 var(--serif);font-style:italic;white-space:nowrap}
 .tl .gallery__empty{border:0;padding:0;font-size:1rem;gap:14px;color:#4a4a4a}
-.tl .gallery__empty img{width:28px}
+.tl .gallery__empty img{width:auto;height:36px}
 @media (max-width:900px){
 .ag__head,.ag__cal{grid-column:1/-1}
 .ag__cal{margin-top:24px}

@@ -24,7 +24,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 - Agenda: constante `AGENDA_URL` en `index.html`, con la URL larga de la agenda de citas "experiencia creativa" de Google Calendar (enlace corto: https://calendar.app.google/5h8nJ4DSRCCmVwcq9). Se inserta con `?gv=true`. Vacía = botones de correo/Instagram.
 - Galería de talleres: arreglo `taller` en `index.html`; fotos en `assets/img/talleres/`. Vacío = mensaje "muy pronto".
 - `assets/css/styles.css`: estilos; colores y tipografías como variables en `:root`.
-- `assets/img/`: logo y monograma en SVG (versiones oscura y `-claro`).
+- `assets/img/`: logo y monograma en SVG (versiones oscura y `-claro`). **Isotipo: una sola cadena** (`cadena.svg`, `cadena-claro.svg`, `cadena-icono.svg` para el favicon). Andrea pidió usar solo una cadena como isotipo, no el monograma de dos cadenas; en "¿Quién es Morita?" va alineada a la derecha.
 - `assets/img/catalogo/estudio/NN.jpg`: fotos de producto sobre fondo de estudio (1200×1500).
 - `assets/img/catalogo/vida/NN.jpg`: fotos originales / en uso (960×1200).
 - `docs/`: brand book en PDF y resumen de marca (`docs/marca.md`).
