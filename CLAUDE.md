@@ -16,6 +16,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 
 ## Agentes
 - `.claude/agents/director-creativo.md`: Director Creativo Senior. Úsalo para propuestas visuales, rediseños, mockups y dirección de arte; entrega tres propuestas en `propuestas/` con capturas.
+- `.claude/agents/ux-designer.md`: UX Designer Senior. Úsalo para revisar la página y recibir comentarios priorizados de usabilidad, navegación, accesibilidad y conversión. Solo comenta, no cambia el sitio; sus informes van en `revisiones/` en la rama `revisiones`.
 
 ## Estructura
 - `index.html`: página de inicio con diseño "Lámina" (propuesta 1 del director creativo, elegida por Andrea): portada con logo, misión, "¿Quién es Morita?" (retrato en plano medio `assets/img/sobre-mi-medio.jpg`), materiales, banda "Explora la colección" en gris claro #E2E2DE (poco saturado para que no robe protagonismo), servicios con agenda y galería de talleres, contacto. Menú desplegable en celular. Sin títulos de sección ni numeración, salvo "¿Quién es Morita?"; las fotos no llevan "Fig. N".
