@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morita · Propuesta 1 · Escena</title>
+<meta name="description" content="Morita: una marca de joyería actual sin importar el año. Joyería en plata 925 y latón.">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/monograma.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===== styles.css del sitio (copia) ===== */
+/*
+  MORITA · LÁMINA (propuesta 1 del director creativo, elegida por Andrea)
+  IDEA    La landing como una lámina de catálogo de museo: cada pieza y cada idea
+          se presentan como un espécimen numerado, con figura, pie y ficha técnica.
+  RETÍCULA 12 columnas, composición asimétrica, filetes finos y numeración de sección.
+  COLOR   Marfil dominante, oliva claro en bandas, gris claro poco saturado en la banda
+          "Explorar" para que no robe protagonismo. Tinta #2A2A2A.
+  TIPO    Playfair Display (texto y titulares), Inter espaciada para etiquetas y fichas.
+*/
+:root{
+  --marfil:#EFEEE7; --oliva:#D6D8C4; --piedra:#B8B8AA; --salvia:#7F9183; --bosque:#586F6B;
+  --tinta:#2A2A2A; --lienzo:#2E3836; --gris:#E2E2DE; --bosque-osc:#445850;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,4.4vw,72px); --gap:clamp(14px,2vw,28px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--marfil);color:var(--tinta);font:400 1.0625rem/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--tinta);color:var(--marfil);padding:12px 18px;font:600 .75rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:12px}
+
+.label{font:600 .72rem/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+
+/* ---------- Portada a pantalla completa ----------
+   Solo el logo, en marfil sobre verde bosque con un grano finísimo: como la tapa
+   de un estuche de joyería. Sin encabezado, menú ni pie. Contraste marfil/bosque 5.3:1. */
+.portada{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:var(--bosque) url("../../assets/img/grano.svg") repeat;background-size:240px 240px}
+.portada::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 75% 65% at 50% 45%,rgba(127,145,131,.32),rgba(127,145,131,0) 72%),
+             linear-gradient(180deg,rgba(68,88,80,0) 60%,rgba(68,88,80,.45))}
+.portada__logo{position:relative;z-index:1;width:min(68vw,118vh,980px);margin-top:-2vh}
+@media (max-width:600px){.portada__logo{width:86vw}}
+.portada__logo img{width:100%}
+.portada__bajar:focus-visible{outline-color:var(--marfil)}
+.portada__bajar{position:absolute;z-index:1;left:50%;bottom:clamp(22px,4.5vh,44px);width:44px;height:64px;margin-left:-22px;display:flex;justify-content:center}
+.portada__bajar span{position:relative;width:1px;height:100%;background:rgba(239,238,231,.28);overflow:hidden}
+.portada__bajar span::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--marfil);animation:bajar 2.4s cubic-bezier(.65,0,.35,1) 1.6s infinite both}
+@keyframes bajar{0%{transform:translateY(-100%)}60%,100%{transform:translateY(260%)}}
+
+/* ---------- Cabecera ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(239,238,231,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(42,42,42,.14)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top__mono{display:flex;align-items:center;gap:12px;text-decoration:none}
+.top__mono img{width:112px;height:auto}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
+.nav a{font:600 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:10px 0;position:relative}
+.nav a:not(.nav__cta)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.nav__cta):hover::after{transform:scaleX(1)}
+.nav__cta{border:1px solid var(--tinta);padding:13px 18px!important;transition:background .2s,color .2s}
+.nav__cta:hover{background:var(--tinta);color:var(--marfil)}
+/* Con JS: fija, oculta sobre la portada y aparece al pasarla */
+.js .top{position:fixed;left:0;right:0;transform:translateY(-100%);opacity:0;visibility:hidden;
+  transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .5s ease,visibility 0s linear .7s}
+.js .top.top--on{transform:none;opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .5s ease,visibility 0s}
+.js .hero{padding-top:calc(64px + clamp(28px,4vw,56px))}
+.js .hero{scroll-margin-top:-88px} /* compensa scroll-padding-top: el ancla llega justo al final de la portada */
+.menu-btn{display:none;height:44px;padding:0 16px;border:1px solid var(--tinta);background:transparent;font:600 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--tinta)}
+
+/* ---------- Portada ---------- */
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(48px,6vw,88px)}
+/* Sin logo (ya está en la portada): lámina con dos especímenes y la frase */
+.fig img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9e8e3}
+.fig figcaption{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;font:500 .72rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hero{background:var(--gris)}
+.hero__text{grid-column:1/6;grid-row:1;align-self:center;margin-top:0;display:grid;grid-template-columns:auto 1fr;gap:var(--gap);align-items:start}
+.hero__rule{width:clamp(40px,6vw,96px);height:1px;background:var(--tinta);margin-top:.95em}
+.hero__lead{font:400 clamp(2rem,3.9vw,3.7rem)/1.08 var(--serif);letter-spacing:-.01em;max-width:16ch;text-wrap:balance}
+.hero__lead em{font-style:italic;color:var(--bosque)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.6vw,34px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border:1px solid var(--tinta);text-decoration:none;font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s}
+.btn--dark{background:var(--tinta);color:var(--marfil)}
+.btn--dark:hover{background:var(--lienzo);border-color:var(--lienzo)}
+.btn:not(.btn--dark):not(.btn--light):hover{background:var(--tinta);color:var(--marfil)}
+.btn--light{border-color:var(--marfil);color:var(--marfil)}
+.btn--light:hover{background:var(--marfil);color:var(--tinta)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Secciones ---------- */
+.sec{padding:clamp(64px,9vw,140px) 0}
+.sec--oliva{background:var(--oliva)}
+.sec__head{grid-column:1/-1;margin-bottom:clamp(36px,5vw,72px)}
+.sec__title{font:400 clamp(2.4rem,4.4vw,4rem)/1.05 var(--serif);letter-spacing:-.015em}
+
+/* Misión */
+.mision__lead{grid-column:1/4;font:500 .72rem/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bosque-osc)}
+.mision__text{grid-column:4/12;font:400 clamp(2rem,4.3vw,4.1rem)/1.08 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.mision__text em{font-style:italic;color:var(--bosque-osc)}
+.mision__q{font-style:normal;color:var(--salvia)}
+
+/* Sobre mí */
+.about__fig{grid-column:1/6}
+.about__fig img{aspect-ratio:4/5;object-fit:cover}
+.about__body{grid-column:7/13;align-self:center}
+.about__name{font:600 .74rem/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.about__name span{display:block;font-weight:500;color:var(--bosque)}
+.about__lead{font:400 clamp(3rem,6.6vw,6.4rem)/.98 var(--serif);font-style:italic;letter-spacing:-.02em;margin:clamp(20px,3vw,36px) 0 clamp(22px,3vw,40px)}
+.about__cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);border-top:1px solid rgba(42,42,42,.25);padding-top:20px}
+.about__mono{width:44px;margin-top:28px;opacity:.85}
+
+/* Materiales */
+.metal{grid-column:span 6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);align-content:start}
+.metal + .metal{margin-top:clamp(0px,10vw,160px)}
+.metal .fig{grid-column:1/5}
+.metal + .metal .fig{grid-column:3/7}
+.metal__body{grid-column:1/-1;margin-top:28px}
+.metal h3{font:400 clamp(2.6rem,5vw,4.6rem)/1 var(--serif);letter-spacing:-.015em}
+.comp{margin:22px 0 20px}
+.comp__bar{display:flex;height:12px;border:1px solid var(--tinta)}
+.comp__bar span:first-child{background:var(--piedra);flex:0 0 92.5%}
+.comp__bar span:last-child{background:var(--bosque);flex:1}
+.comp__legend{display:flex;justify-content:space-between;margin-top:8px;font:500 .72rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.comp--laton{display:flex;align-items:center;gap:14px;font:400 1.5rem/1 var(--serif);font-style:italic}
+.comp--laton i{display:inline-block;width:48px;height:1px;background:var(--tinta)}
+.metal__desc{max-width:44ch}
+.care{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-top:22px;padding:16px 0;border-top:1px solid rgba(42,42,42,.25);border-bottom:1px solid rgba(42,42,42,.25);max-width:52ch}
+.care .label{font-size:.66rem;color:var(--bosque);padding-top:.35em}
+
+/* Explorar */
+.sheet{grid-column:6/13;grid-row:1;text-decoration:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;transform:rotate(-2deg)}
+.sheet img{border-radius:14px;box-shadow:0 10px 28px rgba(42,42,42,.09);aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sheet img:nth-child(even){transform:translateY(28px)}
+
+/* Servicios */
+.offers{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
+.offer{padding:clamp(24px,3vw,40px) clamp(18px,2.4vw,36px) clamp(28px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.offer + .offer{border-left:1px solid var(--tinta)}
+.offer:first-child{padding-left:0}
+.offer__num{display:flex;justify-content:space-between;align-items:baseline}
+.offer__num span:first-child{font:400 3.2rem/1 var(--serif);font-style:italic;color:var(--bosque-osc)}
+.offer__num .label{font-size:.66rem;color:var(--bosque-osc)}
+.offer h3{font:400 clamp(1.7rem,2.4vw,2.3rem)/1.1 var(--serif)}
+.offer p{max-width:36ch}
+.offer__link{margin-top:auto;align-self:flex-start;font:600 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:12px 0;border-bottom:1px solid currentColor}
+.offer__link:hover{color:var(--bosque-osc)}
+
+.agenda{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(56px,7vw,100px)}
+.agenda__head{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+.agenda__head .agenda__title{grid-column:1/6}
+.agenda__head .agenda__text{grid-column:7/13}
+.agenda__title{font:400 clamp(2.2rem,3.4vw,3.1rem)/1.04 var(--serif)}
+.agenda__title em{font-style:italic}
+#agenda{grid-column:1/-1;margin-top:clamp(28px,3vw,44px)}
+.agenda__text{font-size:1.25rem;line-height:1.5;max-width:36ch}
+.agenda__btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 16px}
+.agenda__mail{font:500 .8rem/1 var(--sans);letter-spacing:.08em}
+.agenda__frame{display:block;width:100%;height:760px;border:1px solid var(--tinta);background:var(--marfil)}
+.agenda__alt{margin-top:14px;font:500 .8rem/1.5 var(--sans);letter-spacing:.06em}
+
+.taller{grid-column:1/-1;margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.taller__title{grid-column:1/6;font:400 clamp(1.8rem,2.8vw,2.6rem)/1.1 var(--serif)}
+#galeria{grid-column:7/13}
+.gallery__empty{border:1px dashed rgba(42,42,42,.45);padding:clamp(28px,4vw,48px);display:flex;align-items:center;gap:22px;font-style:italic;font-size:1.15rem}
+.gallery__empty img{width:40px;flex:none;opacity:.7}
+.gallery__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery__item{border:0;padding:0;background:none;cursor:zoom-in}
+.gallery__item img{aspect-ratio:1;object-fit:cover;width:100%}
+
+/* Pie */
+.foot{background:var(--marfil);padding:clamp(64px,8vw,120px) 0 28px;border-top:1px solid var(--tinta)}
+.foot__logo{grid-column:1/8}
+.foot__logo img{width:100%}
+.foot__info{grid-column:9/13;align-self:end;display:flex;flex-direction:column;gap:18px}
+.foot__text{font:400 1.4rem/1.3 var(--serif);font-style:italic}
+.foot__line{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(42,42,42,.3);font:500 .85rem/1.2 var(--sans);letter-spacing:.06em}
+.foot__line:hover{color:var(--bosque-osc)}
+.foot__line svg{width:20px;height:20px;flex:none}
+.foot__legal{grid-column:1/-1;margin-top:clamp(40px,6vw,80px);display:flex;justify-content:space-between;gap:16px;font:500 .7rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#555}
+.foot__legal a{text-decoration:none}
+
+dialog.lightbox{border:0;padding:0;max-width:min(900px,92vw);background:var(--marfil)}
+dialog.lightbox::backdrop{background:rgba(46,56,54,.8)}
+.lightbox img{max-height:80vh;width:auto;margin:0 auto}
+.lightbox p{padding:14px 18px;font-style:italic}
+.lightbox__close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:var(--marfil);font-size:1.6rem;cursor:pointer}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--marfil);border-bottom:1px solid var(--tinta);padding:8px var(--pad) 20px}
+  .nav.open{display:flex}
+  .nav a{padding:16px 0;border-bottom:1px solid rgba(42,42,42,.15);font-size:.78rem}
+  .nav__cta{margin-top:14px;text-align:center}
+  .hero__text{grid-column:1/-1;grid-row:1;grid-template-columns:1fr;margin-top:0}
+  .hero__rule{display:none}
+  .mision__lead{grid-column:1/-1;margin-bottom:20px}
+  .mision__text{grid-column:1/-1}
+  .about__fig,.about__body{grid-column:1/-1}
+  .about__body{margin-top:32px}
+  .metal{grid-column:1/-1}
+  .metal + .metal{margin-top:72px}
+  .sheet{grid-column:1/-1;margin-top:44px;grid-template-columns:repeat(3,1fr)}
+  .sheet img:nth-child(n+7){display:none}
+  .sheet img:nth-child(3n+2){transform:translateY(22px)}
+  .sheet img:nth-child(even):not(:nth-child(3n+2)){transform:none}
+  .sheet{margin-bottom:22px}
+  .offers{grid-template-columns:1fr}
+  .offer{padding-left:0!important;padding-right:0}
+  .offer + .offer{border-left:0;border-top:1px solid var(--tinta)}
+  .agenda__head .agenda__title,.agenda__head .agenda__text,.taller__title,#galeria{grid-column:1/-1}
+  .agenda__head .agenda__text{margin-top:16px}
+  #galeria{margin-top:22px}
+  .agenda__frame{height:900px}
+  .foot__logo,.foot__info{grid-column:1/-1}
+  .foot__info{margin-top:40px}
+}
+@media (max-width:560px){
+  body{font-size:1.0625rem}
+  .hero{padding-top:20px}
+  .btns .btn{flex:1 1 100%}
+  .about__cols{grid-template-columns:1fr}
+  .metal .fig,.metal + .metal .fig{grid-column:1/-1}
+  .comp__legend{font-size:.66rem}
+  .foot__legal{flex-direction:column}
+  .agenda__btns .btn{flex:1 1 100%}
+}
+/* ---------- Movimiento ----------
+   Solo con JS y sin preferencia de movimiento reducido. Curvas suaves, 0.8–1.4 s. */
+@media (prefers-reduced-motion:no-preference){
+  :root{--ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+  /* Logo de la portada: se revela de izquierda a derecha con borde difuminado */
+  .js .portada__logo img{-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);
+    -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    animation:firma 1.4s var(--ease) .15s both}
+  .js .portada__bajar{animation:aparece 1s var(--ease) 1.2s both}
+  @keyframes firma{
+    from{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:.2;transform:translateY(6px)}
+    to{-webkit-mask-position:0 0;mask-position:0 0;opacity:1;transform:none}}
+  @keyframes aparece{from{opacity:0}to{opacity:1}}
+
+  /* Textos: aparición con desplazamiento leve */
+  html.js:not(.sin-mov) .rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.2s var(--ease-out) var(--d,0s)}
+  html.js:not(.sin-mov) .rv.is-in{opacity:1;transform:none}
+  /* Titulares clave: palabra por palabra, con un ligero desenfoque que se aclara */
+  .split .w{display:inline-block;opacity:0;transform:translateY(.32em);filter:blur(6px);
+    transition:opacity 1s var(--ease) calc(var(--i)*70ms),transform 1.2s var(--ease-out) calc(var(--i)*70ms),filter 1s var(--ease) calc(var(--i)*70ms)}
+  .split.is-in .w{opacity:1;transform:none;filter:none}
+
+  /* Imágenes: la lámina se abre de abajo hacia arriba y la foto se asienta (zoom-out) */
+  html.js:not(.sin-mov) .rv-img{overflow:hidden}
+  html.js:not(.sin-mov) .rv-img img{clip-path:inset(100% 0 0 0);transform:scale(1.14);transform-origin:50% 60%;
+    transition:clip-path 1.3s cubic-bezier(.77,0,.18,1),transform 1.9s var(--ease-out)}
+  html.js:not(.sin-mov) .rv-img.is-in img{clip-path:inset(0 0 0 0);transform:none}
+  html.js:not(.sin-mov) .rv-img figcaption{opacity:0;transition:opacity 1s var(--ease) .7s}
+  html.js:not(.sin-mov) .rv-img.is-in figcaption{opacity:1}
+  /* Hoja de piezas de "Explora": cada foto sube en escalón */
+  html.js:not(.sin-mov) .rv-sheet img{opacity:0;translate:0 48px;transition:opacity 1s var(--ease),translate 1.3s var(--ease-out),transform .6s cubic-bezier(.2,.7,.2,1)}
+  html.js:not(.sin-mov) .rv-sheet.is-in img{opacity:1;translate:0 0}
+  .rv-sheet img:nth-child(2){transition-delay:.08s,.08s,0s}.rv-sheet img:nth-child(3){transition-delay:.16s,.16s,0s}
+  .rv-sheet img:nth-child(4){transition-delay:.24s,.24s,0s}.rv-sheet img:nth-child(5){transition-delay:.12s,.12s,0s}
+  .rv-sheet img:nth-child(6){transition-delay:.2s,.2s,0s}.rv-sheet img:nth-child(7){transition-delay:.28s,.28s,0s}
+  .rv-sheet img:nth-child(8){transition-delay:.36s,.36s,0s}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* ===== Agenda y "Hecho en taller" (común) ===== */
+.ag{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.ag__head{grid-column:1/5}
+.ag .agenda__title{font:400 clamp(2.2rem,3.4vw,3.1rem)/1.04 var(--serif)}
+.ag .agenda__title em{font-style:italic;color:var(--bosque-osc)}
+.ag__text{margin-top:18px;font-size:1.0625rem;line-height:1.6;max-width:34ch}
+.ag__cal{grid-column:5/13}
+.ag__cal summary{display:none}
+.ag #agenda{margin:0}
+.ag .agenda__frame{height:680px;border:1px solid rgba(42,42,42,.25);background:#F6F5F0 url("../../assets/img/monograma.svg") center/56px no-repeat}
+.ag .agenda__alt{margin-top:6px;font:500 .8rem/1.4 var(--sans);letter-spacing:.06em;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+.ag .agenda__alt a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.tl{grid-column:1/-1;margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid rgba(42,42,42,.18);display:flex;align-items:center;gap:20px}
+.tl__title{font:400 1.3rem/1.1 var(--serif);font-style:italic;white-space:nowrap}
+.tl .gallery__empty{border:0;padding:0;font-size:1rem;gap:14px;color:#4a4a4a}
+.tl .gallery__empty img{width:28px}
+@media (max-width:900px){
+.ag__head,.ag__cal{grid-column:1/-1}
+.ag__cal{margin-top:24px}
+.ag__cal summary{display:flex;list-style:none;cursor:pointer;width:100%;justify-content:space-between}
+.ag__cal summary::-webkit-details-marker{display:none}
+.ag__cal summary .ico{transition:transform .4s}
+.ag__cal[open] summary .ico{transform:rotate(180deg)}
+.ag__cal[open] #agenda{margin-top:16px}
+.ag .agenda__frame{height:820px}
+.tl{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:no-preference){
+.ag__cal[open] #agenda{animation:abre .7s var(--ease) both}
+@keyframes abre{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- Fotos con movimiento al desplazarse ---------- */
+.mueve{overflow:hidden}
+.mueve img{scale:1.12;translate:0 var(--py,0px);will-change:translate}
+@media (prefers-reduced-motion:reduce){.mueve img{scale:1;translate:none}}
+
+/* Colección en la portada */
+.hero__sheet:hover img{transform:translateY(-6px)}
+.hero__sheet:hover img:nth-child(even){transform:translateY(20px)}
+.hero__sheet:focus-visible{outline:2px solid var(--tinta);outline-offset:8px}
+@media (max-width:900px){.hero__sheet{grid-row:2}}
+
+
+/* ===== PROPUESTA 1 · ESCENA =====
+   IDEA    Materiales y Servicios como escenas de cine: fotos grandes a sangre que
+           ocupan la pantalla, palabras enormes encima y tarjetas de texto translúcidas.
+           Al bajar, la escena del latón se desliza sobre la de la plata (como cartas que
+           se apilan) y la plata se encoge y se oscurece un poco: profundidad sin colores
+           nuevos. En Servicios, un arco alto (las fotos en arco que le gustan a Andrea)
+           se queda fijo y cambia de foto según el servicio que estás leyendo.
+   COLOR   Piedra y oliva solo como base del panel de texto en escritorio; la foto
+           manda. Marfil translúcido en las tarjetas (tinta sobre marfil 13:1).
+   MOVIMIENTO  position:sticky (funciona sin JS) + variables --cover / --e que pone
+           un único listener de scroll con requestAnimationFrame. Sin movimiento
+           reducido: todo queda quieto y legible. */
+.esc{position:relative;background:var(--marfil)}
+.esc__panel{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:620px;
+  overflow:hidden;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:0 var(--pad);
+  background:var(--piedra) url("../../assets/img/lino.svg") repeat;background-size:320px 320px;
+  transform-origin:50% 0;transform:scale(calc(1 - var(--cover,0) * .06));border-radius:calc(var(--cover,0) * 28px)}
+.esc__panel--laton{background-color:var(--oliva);box-shadow:0 -30px 60px rgba(42,42,42,.18)}
+.esc__panel::after{content:"";position:absolute;inset:0;background:var(--tinta);opacity:calc(var(--cover,0) * .45);pointer-events:none;z-index:3}
+.esc__foto{position:absolute;top:0;bottom:0;right:0;width:56%;margin:0;overflow:hidden}
+.esc__panel--laton .esc__foto{right:auto;left:0}
+.esc__foto img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.16 - var(--e,1) * .16));transform-origin:50% 60%;will-change:transform}
+.esc__txt{position:relative;z-index:2;grid-column:1/7;align-self:center;padding:40px 0}
+.esc__panel--laton .esc__txt{grid-column:7/13}
+.esc__word{font:400 clamp(5rem,12.5vw,12rem)/.86 var(--serif);letter-spacing:-.035em;white-space:nowrap;margin-bottom:clamp(24px,3vw,44px);
+  transform:translateX(calc((1 - var(--e,1)) * -10%))}
+.esc__panel--laton .esc__word{transform:translateX(calc((1 - var(--e,1)) * 10%));margin-left:-16vw}
+.esc__word em{font-style:italic}
+.esc__card{max-width:30rem;background:rgba(239,238,231,.9);padding:clamp(22px,2.4vw,34px);box-shadow:0 24px 60px rgba(42,42,42,.14);text-align:left}
+.esc__desc{font-size:1.0625rem;line-height:1.6}
+.esc__care{margin-top:18px;padding-top:14px;border-top:1px solid rgba(42,42,42,.25)}
+.esc__care .label{display:block;font-size:.75rem;margin-bottom:6px}
+.esc__care p{font-style:italic;font-size:1rem;line-height:1.55}
+
+@media (max-width:900px){
+  .esc__panel{display:block;padding:0;min-height:560px}
+  .esc__foto,.esc__panel--laton .esc__foto{inset:0;width:auto}
+  .esc__foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,42,42,0) 30%,rgba(42,42,42,.55) 62%,rgba(42,42,42,.7))}
+  .esc__txt,.esc__panel--laton .esc__txt{position:absolute;left:0;right:0;bottom:0;padding:0 16px 16px;text-align:left;align-items:stretch}
+  .esc__word{font-size:clamp(3.6rem,19vw,5.6rem);color:var(--marfil);margin:0 4px 18px;text-shadow:0 2px 24px rgba(42,42,42,.35)}
+  .esc__panel--laton .esc__word{margin-left:4px}
+  .esc__card{max-width:none;padding:20px 20px 18px;background:rgba(239,238,231,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+
+/* ---------- Servicios ---------- */
+.esv{padding:clamp(72px,9vw,140px) 0 clamp(40px,5vw,72px);background:var(--marfil) url("../../assets/img/lino.svg") repeat;background-size:320px 320px}
+.esv__stage{grid-column:1/6;grid-row:1;position:sticky;top:104px;height:calc(100vh - 160px);max-height:820px;min-height:480px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.esv__arch{position:relative;flex:1;width:100%;max-width:520px;border-radius:999px 999px 0 0;overflow:hidden;background:var(--gris);box-shadow:0 30px 70px rgba(42,42,42,.16)}
+.esv__arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);
+  transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1.6s cubic-bezier(.16,1,.3,1)}
+.esv__arch img.is-on{opacity:1;transform:none}
+.esv__dots{list-style:none;display:flex;gap:8px;margin-left:4px}
+.esv__dots li{width:28px;height:2px;background:rgba(42,42,42,.22);transition:background .6s,width .6s}
+.esv__dots li.is-on{background:var(--bosque);width:56px}
+.esv__list{grid-column:7/13;grid-row:1;list-style:none}
+.esv__item{min-height:min(64vh,600px);display:flex;align-items:center;border-top:1px solid rgba(42,42,42,.22)}
+.esv__item:first-child{border-top:0;min-height:min(60vh,560px);align-items:flex-start;padding-top:8vh}
+.esv__foto{display:none}
+.esv__body .label{display:block;color:var(--bosque-osc);margin-bottom:16px}
+.esv__body h3{font:400 clamp(2.8rem,4.6vw,4.6rem)/1 var(--serif);letter-spacing:-.02em;margin-bottom:22px}
+.esv__body p{max-width:36ch;font-size:1.125rem;margin-bottom:28px}
+.esv__body .btn{min-width:260px;justify-content:space-between}
+.esv .ag{margin-top:clamp(56px,7vw,110px)}
+@media (min-width:901px){
+  .esv__item .esv__body{transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
+  .js .esv__item:not(.is-on) .esv__body{opacity:.72;transform:translateX(12px)}
+}
+@media (max-width:900px){
+  .esv{padding-top:0}
+  .esv__stage{display:none}
+  .esv__list{grid-column:1/-1}
+  .esv__item,.esv__item:first-child{min-height:0;display:block;border-top:0;padding:0 0 44px}
+  .esv__foto{display:block;position:relative;margin:0 calc(-1 * var(--pad)) 0;height:min(78vw,340px);overflow:hidden}
+  .esv__foto img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.16 - var(--e,1) * .16))}
+  .esv__body{position:relative;margin-top:-64px;background:var(--marfil);padding:22px 20px 24px;margin-right:12px;box-shadow:0 18px 40px rgba(42,42,42,.1)}
+  .esv__body .label{margin-bottom:10px}
+  .esv__body h3{font-size:2.35rem;margin-bottom:12px}
+  .esv__body p{margin-bottom:20px;font-size:1.0625rem}
+  .esv__body .btn{width:100%;min-width:0}
+  .esv .ag{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .esc__panel{transform:none;border-radius:0}.esc__panel::after{opacity:0}
+  .esc__foto img,.esv__foto img{transform:none}.esc__word{transform:none!important}
+}
+
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- Portada a pantalla completa: solo el logo -->
+<section id="portada" class="portada" aria-label="Morita">
+  <h1 class="portada__logo"><img src="../../assets/img/logo-claro.svg" alt="Morita" width="660" height="280"></h1>
+  <a href="#inicio" class="portada__bajar" aria-label="Bajar al contenido"><span></span></a>
+</section>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#inicio" class="top__mono" aria-label="Morita, inicio">
+      <img src="../../assets/img/logo.svg" alt="Morita" width="132" height="56">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#mision">Misión</a>
+      <a href="#sobre-mi">Quién es Morita</a>
+      <a href="#materiales">Materiales</a>
+      <a href="#servicios">Servicios</a>
+      <a href="../../galeria.html" class="nav__cta">Explorar piezas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- Portada -->
+  <section id="inicio" class="hero">
+    <div class="wrap grid">
+      <div class="hero__text">
+        <span class="hero__rule" aria-hidden="true"></span>
+        <div>
+          <p class="hero__lead rv">Una marca de joyería actual <em>sin importar el año.</em></p>
+          <div class="btns rv" style="--d:.25s">
+            <a href="../../galeria.html" class="btn btn--dark">Explora la colección
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a href="#servicios" class="btn">Talleres y piezas personalizadas</a>
+          </div>
+        </div>
+      </div>
+      <a href="../../galeria.html" class="hero__sheet sheet rv-sheet" aria-label="Explorar la colección">
+          <img src="../../assets/img/catalogo/estudio/01.jpg" alt="" width="1200" height="1500">
+          <img src="../../assets/img/catalogo/vida/02.jpg" alt="" width="960" height="1200">
+          <img src="../../assets/img/catalogo/estudio/05.jpg" alt="" width="1200" height="1500">
+          <img src="../../assets/img/catalogo/vida/08.jpg" alt="" width="960" height="1200">
+          <img src="../../assets/img/catalogo/vida/01.jpg" alt="" width="960" height="1200">
+          <img src="../../assets/img/catalogo/estudio/04.jpg" alt="" width="1200" height="1500">
+          <img src="../../assets/img/catalogo/vida/07.jpg" alt="" width="960" height="1200">
+          <img src="../../assets/img/catalogo/estudio/06.jpg" alt="" width="1200" height="1500">
+      </a>
+    </div>
+  </section>
+
+  <!-- Misión -->
+  <section id="mision" class="sec sec--oliva" aria-label="Misión">
+    <div class="wrap grid">
+      <p class="mision__lead rv">Una marca de joyería actual sin importar el año.</p>
+      <p class="mision__text" data-split><span class="mision__q" aria-hidden="true">“</span>Busca ser un <em>iniciador de conversaciones</em> contando historias compartidas como personales.<span class="mision__q" aria-hidden="true">”</span></p>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi" class="sec" aria-labelledby="t-sobre">
+    <div class="wrap grid">
+      <header class="sec__head"><h2 class="sec__title" id="t-sobre" data-split>¿Quién es Morita?</h2></header>
+      <figure class="fig about__fig rv-img">
+        <img src="../../assets/img/sobre-mi-medio.jpg" alt="Andrea de la Peña, fundadora de Morita, junto a un nopal, con vestido amarillo y collar de piedra verde" width="864" height="1080" loading="lazy">
+      </figure>
+      <div class="about__body">
+        <p class="about__name rv">Andrea de la Peña <span>Fundadora de Morita</span></p>
+        <p class="about__lead" data-split>Me gusta observar.</p>
+        <div class="about__cols rv" style="--d:.2s">
+          <p>Detenerme en los detalles y mirar las cosas desde otro ángulo: ahí encuentro formas que otros pasan de largo. Esa visión diferente es el punto de partida de cada pieza de Morita.</p>
+          <p>Me gusta probar hasta dónde puedo llegar con el metal, y siempre estoy aprendiendo algo nuevo en el taller. Cada joya es también una prueba, una pregunta y una historia por contar.</p>
+        </div>
+        <img src="../../assets/img/monograma.svg" alt="" class="about__mono" width="44" height="44">
+      </div>
+    </div>
+  </section>
+
+  <!-- Materiales · Propuesta 1 «Escena»: dos escenas a sangre que se apilan al bajar -->
+  <section id="materiales" class="esc" aria-label="Materiales">
+    <article class="esc__panel esc__panel--plata" aria-labelledby="mat-plata">
+      <figure class="esc__foto"><img src="../../assets/img/catalogo/vida/11.jpg" alt="Arete Listón de plata sobre una hoja de agave" width="960" height="1200" loading="lazy" style="object-position:58% 40%"></figure>
+      <div class="esc__txt">
+        <h3 class="esc__word" id="mat-plata"><span data-split>Plata <em>925</em></span></h3>
+        <div class="esc__card rv">
+          <p class="esc__desc">Plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</p>
+          <div class="esc__care"><span class="label">Cuidado</span><p>Guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="esc__panel esc__panel--laton" aria-labelledby="mat-laton">
+      <figure class="esc__foto"><img src="../../assets/img/catalogo/vida/10.jpg" alt="Anillo Junco de latón en un tallo verde" width="960" height="1200" loading="lazy" style="object-position:40% 30%"></figure>
+      <div class="esc__txt">
+        <h3 class="esc__word" id="mat-laton"><span data-split><em>Latón</em></span></h3>
+        <div class="esc__card rv">
+          <p class="esc__desc">Aleación de cobre y zinc de tono dorado cálido. Con el tiempo desarrolla una pátina natural que se puede pulir para recuperar su brillo.</p>
+          <div class="esc__care"><span class="label">Cuidado</span><p>Evita el contacto con agua, perfumes y cremas, y guárdalo seco.</p></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Servicios · Propuesta 1 «Escena»: un arco fijo cuya foto cambia con cada servicio -->
+  <section id="servicios" class="esv" aria-label="Servicios">
+    <div class="wrap grid">
+      <div class="esv__stage" aria-hidden="true">
+        <div class="esv__arch">
+          <img src="../../assets/img/catalogo/vida/05.jpg" alt="" width="960" height="1200" loading="lazy" class="is-on" style="object-position:50% 45%">
+          <img src="../../assets/img/catalogo/vida/09.jpg" alt="" width="960" height="1200" loading="lazy" style="object-position:55% 50%">
+          <img src="../../assets/img/catalogo/vida/08.jpg" alt="" width="960" height="1200" loading="lazy" style="object-position:50% 60%">
+        </div>
+        <ol class="esv__dots"><li class="is-on"></li><li></li><li></li></ol>
+      </div>
+      <ul class="esv__list">
+        <li class="esv__item" data-i="0">
+          <figure class="esv__foto"><img src="../../assets/img/catalogo/vida/05.jpg" alt="Dije de plata con piedra roja en un busto de exhibición" width="960" height="1200" loading="lazy" style="object-position:50% 52%"></figure>
+          <div class="esv__body">
+            <span class="label">Piezas</span>
+            <h3>Venta de piezas</h3>
+            <p>Joyas hechas a mano en plata 925 y latón, listas para empezar una conversación.</p>
+            <a href="../../galeria.html" class="btn btn--dark">Explorar piezas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          </div>
+        </li>
+        <li class="esv__item" data-i="1">
+          <figure class="esv__foto"><img src="../../assets/img/catalogo/vida/09.jpg" alt="Mano con un anillo de plata frente a un jardín" width="960" height="1200" loading="lazy" style="object-position:55% 46%"></figure>
+          <div class="esv__body">
+            <span class="label">Talleres</span>
+            <h3>Crea tu propia joya</h3>
+            <p>Ven a un taller y haz tu pieza con tus propias manos. Te acompaño en cada paso, desde el diseño hasta el pulido.</p>
+            <a href="#agenda-titulo" class="btn btn--dark" data-abre-agenda>Agendar taller <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          </div>
+        </li>
+        <li class="esv__item" data-i="2">
+          <figure class="esv__foto"><img src="../../assets/img/catalogo/vida/08.jpg" alt="Collar con dije de estrella de mar puesto" width="960" height="1200" loading="lazy" style="object-position:50% 62%"></figure>
+          <div class="esv__body">
+            <span class="label">A tu medida</span>
+            <h3>Pieza personalizada</h3>
+            <p>Diseño contigo una joya a partir de tu historia: una idea, un recuerdo o una piedra especial.</p>
+            <a href="#agenda-titulo" class="btn btn--dark" data-abre-agenda>Agendar reunión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+          </div>
+        </li>
+      </ul>
+      <div class="ag ">
+        <div class="ag__head">
+          <h3 class="agenda__title" id="agenda-titulo" data-split>Agenda <em>una reunión</em></h3>
+          <p class="ag__text rv">Elige el día y la hora para tu experiencia creativa: un taller para crear tu propia joya o una reunión para diseñar tu pieza personalizada.</p>
+        </div>
+        <details class="ag__cal" open>
+          <summary class="btn">Ver días y horarios <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div id="agenda"></div>
+        </details>
+      </div>
+      <div class="tl">
+        <h3 class="tl__title">Hecho en taller</h3>
+        <div id="galeria"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto" class="foot">
+  <div class="wrap grid">
+    <div class="foot__logo"><img src="../../assets/img/logo.svg" alt="Morita" width="660" height="280" loading="lazy"></div>
+    <div class="foot__info">
+      <h2 class="label">Contacto</h2>
+      <p class="foot__text">Cuéntanos tu historia. Escríbenos y sé parte de la conversación.</p>
+      <a class="foot__line" href="mailto:morita.joyeria@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+        morita.joyeria@gmail.com</a>
+      <a class="foot__line" href="https://www.instagram.com/morita.joyeria/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+        @morita.joyeria</a>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; 2026 Morita. Todos los derechos reservados.</span>
+      <a href="#portada">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lightbox__close" aria-label="Cerrar">×</button></form>
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-cap"></p>
+</dialog>
+
+<script>
+{
+  /* ===== Agenda =====
+     Agenda de citas "experiencia creativa" de Google Calendar (enlace corto:
+     https://calendar.app.google/5h8nJ4DSRCCmVwcq9). Se muestra siempre la versión
+     actual de la agenda. Vacía = botones para escribir por correo o Instagram. */
+  const AGENDA_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0lBbnM9NJbNcm096LVGG4EZ6emuX4UbN_-v_WnDzetuEgHZoRRbk6o0SeyddknS_7udLvsd6Wo';
+
+  /* ===== Galería de talleres =====
+     Sube las fotos a assets/img/talleres/ y agrega una línea por foto, por ejemplo:
+     { src: '../../assets/img/talleres/01.jpg', texto: 'Anillo hecho en el taller' }, */
+  const taller = [
+  ];
+
+  const MAIL = 'morita.joyeria@gmail.com';
+  const IG = 'https://www.instagram.com/morita.joyeria/';
+
+  const agenda = document.getElementById('agenda');
+  if (AGENDA_URL) {
+    const url = AGENDA_URL + (AGENDA_URL.includes('?') ? '&' : '?') + 'gv=true';
+    agenda.innerHTML = `<iframe class="agenda__frame" src="${url}" title="Agenda una reunión con Morita" loading="lazy"></iframe>
+      <p class="agenda__alt"><a href="${AGENDA_URL}" target="_blank" rel="noopener">Abrir la agenda en otra pestaña</a> · ${MAIL}</p>`;
+  } else {
+    const asunto = encodeURIComponent('Quiero agendar una reunión');
+    agenda.innerHTML = `<div class="agenda__btns">
+        <a class="btn btn--dark" href="mailto:${MAIL}?subject=${asunto}">Escribir por correo</a>
+        <a class="btn" href="${IG}" target="_blank" rel="noopener">Mensaje por Instagram</a>
+      </div>
+      <p class="agenda__mail">${MAIL}</p>`;
+  }
+
+  const gal = document.getElementById('galeria');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (taller.length) {
+    gal.innerHTML = '<div class="gallery__grid">' + taller.map((f, i) => `<button type="button" class="gallery__item" data-i="${i}">
+      <img src="${esc(f.src)}" alt="${esc(f.texto || 'Pieza hecha en taller')}" loading="lazy"></button>`).join('') + '</div>';
+    const lb = document.getElementById('lightbox');
+    gal.addEventListener('click', e => {
+      const b = e.target.closest('.gallery__item'); if (!b) return;
+      const f = taller[b.dataset.i];
+      document.getElementById('lightbox-img').src = f.src;
+      document.getElementById('lightbox-img').alt = f.texto || '';
+      document.getElementById('lightbox-cap').textContent = f.texto || '';
+      lb.showModal();
+    });
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  } else {
+    gal.innerHTML = '<p class="gallery__empty"><img src="../../assets/img/monograma.svg" alt=""><span>Muy pronto compartiremos aquí las piezas creadas en nuestros talleres.</span></p>';
+  }
+
+  /* Menú en celular */
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  const cerrarMenu = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menú'; };
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Cerrar' : 'Menú';
+  });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) cerrarMenu(); });
+
+  /* Encabezado: aparece solo después de pasar la portada a pantalla completa */
+  const cab = document.querySelector('.top'), portada = document.getElementById('portada');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting;
+      cab.classList.toggle('top--on', on);
+      if (!on) cerrarMenu();
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(portada);
+  } else {
+    cab.classList.add('top--on');
+  }
+
+  /* Movimiento: imágenes y titulares clave aparecen al entrar en pantalla */
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!quieto && 'IntersectionObserver' in window) {
+    // Divide los titulares marcados en palabras (respeta <em> y espacios)
+    document.querySelectorAll('[data-split]').forEach(el => {
+      let i = 0;
+      const partir = nodo => {
+        [...nodo.childNodes].forEach(n => {
+          if (n.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(t => {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { f.append(t); return; }
+              const w = document.createElement('span');
+              w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = t;
+              f.append(w);
+            });
+            n.replaceWith(f);
+          } else if (n.nodeType === 1 && !n.hasAttribute('aria-hidden')) partir(n);
+          else if (n.nodeType === 1) { n.classList.add('w'); n.style.setProperty('--i', i++); }
+        });
+      };
+      partir(el);
+      el.classList.add('split');
+    });
+    const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    document.querySelectorAll('.rv, .rv-img, .rv-sheet, [data-split]').forEach(el => io.observe(el));
+  } else {
+    document.documentElement.classList.add('sin-mov');
+  }
+}
+</script>
+<script>
+{
+  /* Agenda: abierta en escritorio; plegada en celular. Los botones "Agendar"
+     la abren y llevan hasta ella. */
+  const cal = document.querySelector('.ag__cal');
+  const ancho = matchMedia('(min-width:901px)');
+  const ajusta = () => { cal.open = ancho.matches; };
+  ajusta(); ancho.addEventListener('change', ajusta);
+  document.querySelectorAll('[data-abre-agenda]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); cal.open = true;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('agenda-titulo').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#agenda-titulo');
+  }));
+}
+</script>
+<script>
+/* Propuesta 1 · Escena: escenas apiladas, fotos que se asientan y arco que cambia de foto */
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paneles = [...document.querySelectorAll('.esc__panel')];
+  const fotos = [...document.querySelectorAll('.esc__panel, .esv__foto')];
+  const items = [...document.querySelectorAll('.esv__item')];
+  const arco = [...document.querySelectorAll('.esv__arch img')];
+  const puntos = [...document.querySelectorAll('.esv__dots li')];
+  const cl = v => Math.max(0, Math.min(1, v));
+
+  // Servicio activo: cambia la foto del arco (escritorio)
+  const activa = i => {
+    arco.forEach((im, k) => im.classList.toggle('is-on', k === i));
+    puntos.forEach((p, k) => p.classList.toggle('is-on', k === i));
+    items.forEach((it, k) => it.classList.toggle('is-on', k === i));
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activa(+e.target.dataset.i); }),
+      { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach(it => io.observe(it));
+  }
+  activa(0);
+  if (quieto) return;
+
+  let pend = false;
+  const mover = () => {
+    pend = false;
+    const vh = innerHeight;
+    // El panel siguiente tapa al anterior: el anterior se encoge y se oscurece
+    paneles.forEach((p, i) => {
+      const sig = paneles[i + 1];
+      const c = sig ? cl((vh - sig.getBoundingClientRect().top) / (vh - 64)) : 0;
+      p.style.setProperty('--cover', c.toFixed(3));
+    });
+    // Cada foto se asienta (zoom-out) y la palabra se desliza al entrar
+    fotos.forEach(f => {
+      const r = f.getBoundingClientRect();
+      if (r.top > vh + 50 || r.bottom < -50) return;
+      f.style.setProperty('--e', cl((vh - r.top) / (vh * .9)).toFixed(3));
+    });
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mover); } }, { passive: true });
+  addEventListener('resize', mover);
+  mover();
+})();
+</script>
+</body>
+</html>
