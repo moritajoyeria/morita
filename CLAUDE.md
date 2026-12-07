@@ -18,7 +18,7 @@ Sitio de la marca de joyería **Morita**. Este repositorio es la única fuente d
 - `.claude/agents/director-creativo.md`: Director Creativo Senior. Úsalo para propuestas visuales, rediseños, mockups y dirección de arte; entrega tres propuestas en `propuestas/` con capturas.
 
 ## Estructura
-- `index.html`: página de inicio con diseño "Lámina" (propuesta 1 del director creativo, elegida por Andrea): portada con logo, misión, sobre mí, materiales, banda "Explora la colección" en gris claro #E2E2DE (poco saturado para que no robe protagonismo), servicios con agenda y galería de talleres, contacto. Menú desplegable en celular.
+- `index.html`: página de inicio con diseño "Lámina" (propuesta 1 del director creativo, elegida por Andrea): portada con logo, misión, "¿Quién es Morita?" (retrato en plano medio `assets/img/sobre-mi-medio.jpg`), materiales, banda "Explora la colección" en gris claro #E2E2DE (poco saturado para que no robe protagonismo), servicios con agenda y galería de talleres, contacto. Menú desplegable en celular. Sin títulos de sección ni numeración, salvo "¿Quién es Morita?"; las fotos no llevan "Fig. N".
 - `galeria.html`: galería infinita para explorar las piezas (arrastrable, filtros, ficha por pieza). Las piezas se editan en su arreglo `piezas`.
 - Agenda: constante `AGENDA_URL` en `index.html`, con la URL larga de la agenda de citas "experiencia creativa" de Google Calendar (enlace corto: https://calendar.app.google/5h8nJ4DSRCCmVwcq9). Se inserta con `?gv=true`. Vacía = botones de correo/Instagram.
 - Galería de talleres: arreglo `taller` en `index.html`; fotos en `assets/img/talleres/`. Vacío = mensaje "muy pronto".
