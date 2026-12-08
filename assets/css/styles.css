@@ -410,3 +410,24 @@ html.js:not(.sin-mov) .rv-img.mat__arch img{transform-origin:50% 40%}
   .origen__title,.origen__body{grid-column:1/-1}
   .origen__body{margin-top:28px;padding-top:0}
 }
+
+/* ---------- Servicios: tarjetas verde bosque (como la primera pantalla) ---------- */
+.sv3__list{border:0;gap:clamp(12px,1.4vw,20px)}
+.sv3 .sv3__row,.sv3 .sv3__row:first-child,.sv3 .sv3__row:last-child{padding:clamp(26px,2.6vw,38px)!important;border:0!important;
+  background:var(--bosque) url("../img/grano.svg") repeat;background-size:240px 240px;color:var(--marfil);gap:14px}
+.sv3 .sv3__row::before{display:none}
+.sv3 .sv3__head .label{color:var(--oliva)}
+.sv3 .sv3__head h3{color:var(--marfil)}
+.sv3 .sv3__row > p{color:rgba(239,238,231,.9)}
+.sv3 .sv3__row .btn{border-color:var(--marfil);color:var(--marfil)}
+.sv3 .sv3__row .btn:hover,.sv3 .sv3__row .btn:focus-visible{background:var(--marfil);color:var(--tinta)}
+.sv3 .sv3__row:focus-within{outline:none}
+@media (max-width:900px){
+  .sv3{padding-top:28px;padding-bottom:28px}
+  .sv3__list{display:flex;flex-direction:column;overflow:visible;margin:0;padding:0;gap:8px;scroll-snap-type:none}
+  .sv3 .sv3__row,.sv3 .sv3__row:first-child,.sv3 .sv3__row:last-child{flex:none;padding:14px 18px 16px!important;gap:6px}
+  .sv3 .sv3__head .label{margin-bottom:2px;font-size:.68rem}
+  .sv3 .sv3__head h3{font-size:1.35rem;line-height:1.1}
+  .sv3 .sv3__row > p{font-size:.95rem;line-height:1.4}
+  .sv3 .sv3__row .btn{min-height:44px;margin-top:6px}
+}
