@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morita · Brandbook v1.0</title>
+<meta name="description" content="Brandbook de Morita, joyería hecha a mano en plata 925 y latón. Versión 1.0, 8 de diciembre de 2026.">
+<link rel="icon" type="image/svg+xml" href="assets/img/cadena-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/*
+  MORITA · BRANDBOOK v1.0
+  IDEA    El manual como un "estuche de láminas": continúa el diseño "Lámina" del sitio.
+          Cada capítulo es una lámina numerada con filete, etiqueta en Inter y titular en Playfair.
+  COLOR   Marfil dominante; oliva y gris en bandas; verde bosque con grano para portadas de capítulo.
+  TIPO    Playfair Display (texto y titulares) · Inter espaciada en mayúsculas (etiquetas).
+*/
+:root{
+  --marfil:#EFEEE7; --oliva:#D6D8C4; --piedra:#B8B8AA; --salvia:#7F9183; --bosque:#586F6B;
+  --tinta:#2A2A2A; --gris:#E2E2DE; --rosa:#DDD5D0; --bosque-osc:#445850; --lienzo:#2E3836;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,4.4vw,72px); --gap:clamp(14px,2vw,28px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --filete:1px solid rgba(42,42,42,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--marfil);color:var(--tinta);font:400 1.0625rem/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+em{font-style:italic}
+.label{font:600 .72rem/1.35 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.grano{background:var(--bosque) url("assets/img/grano.svg") repeat;background-size:240px 240px;color:var(--marfil)}
+.lino{background-image:url("assets/img/lino.svg");background-size:320px 320px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--tinta);color:var(--marfil);padding:12px 18px;font:600 .75rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- Portada ---------- */
+.cover{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,3vw,40px) var(--pad);overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 75% 65% at 50% 45%,rgba(127,145,131,.32),rgba(127,145,131,0) 72%),linear-gradient(180deg,rgba(68,88,80,0) 60%,rgba(68,88,80,.45))}
+.cover > *{position:relative;z-index:1}
+.cover__top,.cover__bottom{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.cover__top{border-bottom:1px solid rgba(239,238,231,.35);padding-bottom:16px}
+.cover__logo{align-self:center;justify-self:center;width:min(64vw,110vh,900px);margin:6vh 0}
+.cover__bottom{border-top:1px solid rgba(239,238,231,.35);padding-top:16px}
+.cover__title{font:400 clamp(1.6rem,2.6vw,2.4rem)/1.1 var(--serif)}
+.cover__title em{color:var(--oliva)}
+.cover .label{color:rgba(239,238,231,.9)}
+
+/* ---------- Barra superior e índice flotante ---------- */
+.barra{position:fixed;top:0;left:0;right:0;z-index:60;height:60px;background:rgba(239,238,231,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(42,42,42,.14);
+  transform:translateY(-100%);transition:transform .6s var(--ease)}
+.barra.on{transform:none}
+.barra .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.barra__logo img{width:96px}
+.barra__sec{flex:1;text-align:center;color:var(--bosque-osc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra button,.indice__cerrar{height:42px;padding:0 16px;border:1px solid var(--tinta);background:transparent;color:inherit;font:600 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.barra button:hover{background:var(--tinta);color:var(--marfil)}
+.indice-flot{position:fixed;inset:0;z-index:80;overflow:auto;padding:28px var(--pad) 40px;display:none}
+.indice-flot.open{display:block}
+.indice-flot .wrap{padding:0}
+.indice__cab{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(239,238,231,.35);padding-bottom:18px;margin-bottom:24px}
+.indice__cab img{width:110px}
+.indice__cerrar{border-color:var(--marfil)}
+.indice__cerrar:hover{background:var(--marfil);color:var(--tinta)}
+
+/* ---------- Índice (contenido) ---------- */
+.toc{padding:clamp(64px,8vw,120px) 0}
+.toc__intro{grid-column:1/5}
+.toc__intro h2{font:400 clamp(2.6rem,5vw,4.6rem)/1 var(--serif);letter-spacing:-.02em;margin:18px 0 22px}
+.toc__intro h2 em{color:var(--bosque)}
+.toc__intro p{max-width:34ch}
+.toc__cols{grid-column:6/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.toc__grupo h3{padding-bottom:12px;border-bottom:1px solid var(--tinta);margin-bottom:6px;color:var(--bosque-osc)}
+.toc__grupo h3 span{display:block;font:400 2.2rem/1 var(--serif);font-style:italic;letter-spacing:0;text-transform:none;color:var(--tinta);margin-bottom:10px}
+.toc ol,.indice-flot ol{list-style:none}
+.toc li a,.indice-flot li a{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:var(--filete);text-decoration:none;font-size:1.06rem;line-height:1.25;transition:color .25s,padding .35s var(--ease)}
+.toc li a:hover{color:var(--bosque-osc);padding-left:6px}
+.toc li a span,.indice-flot li a span{font:500 .7rem/1 var(--sans);letter-spacing:.14em;color:var(--bosque-osc);min-width:22px}
+.indice-flot .toc__cols{grid-column:1/-1}
+.indice-flot .toc__grupo h3{border-color:var(--marfil);color:var(--oliva)}
+.indice-flot .toc__grupo h3 span{color:var(--marfil)}
+.indice-flot li a{border-color:rgba(239,238,231,.25);font-size:1.25rem}
+.indice-flot li a span{color:var(--oliva)}
+.indice-flot li a:hover{padding-left:6px;color:#fff}
+.toc__meta{grid-column:1/5;margin-top:36px;display:grid;gap:8px;font:500 .78rem/1.5 var(--sans);letter-spacing:.06em}
+.toc__meta b{font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;color:var(--bosque-osc);display:inline-block;min-width:118px}
+
+/* ---------- Portadillas de parte ---------- */
+.parte{min-height:70vh;display:flex;align-items:flex-end;padding:clamp(48px,7vw,110px) 0}
+.parte .wrap{width:100%}
+.parte__num{font:400 clamp(5rem,14vw,13rem)/.8 var(--serif);font-style:italic;color:var(--oliva);opacity:.9}
+.parte h2{font:400 clamp(2.6rem,6vw,5.6rem)/1 var(--serif);letter-spacing:-.02em;margin-top:18px;max-width:14ch}
+.parte p{margin-top:24px;max-width:52ch;color:rgba(239,238,231,.9);font-size:1.15rem}
+.parte .label{color:var(--oliva)}
+.parte__fila{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(239,238,231,.35);padding-top:22px;margin-top:40px}
+.parte__fila img{height:84px;width:auto;opacity:.9}
+
+/* ---------- Láminas (capítulos) ---------- */
+.lam{padding:clamp(64px,8vw,128px) 0;position:relative}
+.lam--oliva{background-color:var(--oliva)}
+.lam--gris{background-color:var(--gris)}
+.lam--piedra{background-color:var(--piedra)}
+.lam__head{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;padding-bottom:clamp(22px,2.6vw,34px);border-bottom:1px solid var(--tinta);margin-bottom:clamp(40px,5vw,72px)}
+.lam__num{grid-column:1/3;font:400 clamp(3.2rem,6vw,5.4rem)/.85 var(--serif);font-style:italic;color:var(--bosque-osc)}
+.lam__titles{grid-column:3/9}
+.lam__titles .label{color:var(--bosque-osc);display:block;margin-bottom:12px}
+.lam__titles h2{font:400 clamp(2.4rem,4.6vw,4.4rem)/1 var(--serif);letter-spacing:-.02em}
+.lam__titles h2 em{color:var(--bosque)}
+.lam__intro{grid-column:9/13;font-size:1.02rem;max-width:40ch}
+
+.blq{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:clamp(30px,3.4vw,48px) 0;border-top:var(--filete)}
+.blq:first-of-type,.lam__head + .blq{border-top:0;padding-top:0}
+.blq__side{grid-column:1/4}
+.blq__side h3{font:400 clamp(1.6rem,2.2vw,2.1rem)/1.1 var(--serif);margin-top:10px}
+.blq__side h3 em{color:var(--bosque-osc)}
+.blq__side .label{color:var(--bosque-osc)}
+.blq__side p{margin-top:12px;font-size:.98rem;max-width:30ch}
+.blq__main{grid-column:4/13;min-width:0}
+.blq__main > p{max-width:62ch}
+.blq__main > p + p{margin-top:14px}
+.big{font:400 clamp(1.7rem,3vw,2.7rem)/1.18 var(--serif);letter-spacing:-.01em;max-width:28ch;text-wrap:balance}
+.big em{color:var(--bosque-osc)}
+.nota{font:500 .78rem/1.55 var(--sans);letter-spacing:.03em;color:#4b4b4b;max-width:80ch}
+.nota b{font-weight:600}
+.mt{margin-top:clamp(22px,2.4vw,34px)}
+.mts{margin-top:14px}
+
+/* Sello de propuesta */
+.prop{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px dashed var(--bosque-osc);color:var(--bosque-osc);font:600 .62rem/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:rgba(239,238,231,.55);vertical-align:middle}
+.prop::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bosque)}
+.lit{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid rgba(42,42,42,.35);font:600 .62rem/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+
+/* Tarjetas genéricas */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--gap)}
+.card{border-top:1px solid var(--tinta);padding-top:16px;break-inside:avoid}
+.card h4{font:400 1.45rem/1.15 var(--serif);margin:8px 0 8px}
+.card h4 em{color:var(--bosque-osc)}
+.card p{font-size:.98rem}
+.card .label{color:var(--bosque-osc);font-size:.66rem}
+
+/* Historia */
+.historia{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.historia h3{grid-column:1/6;font:400 clamp(2.8rem,5.4vw,5.2rem)/1 var(--serif);letter-spacing:-.02em}
+.historia h3 em{color:var(--bosque)}
+.historia__body{grid-column:7/13;display:flex;flex-direction:column;gap:20px}
+.historia__body .historia__lead{font:400 clamp(1.3rem,1.7vw,1.6rem)/1.45 var(--serif)}
+.historia__body > p{max-width:46ch;font-size:1.12rem}
+.historia__body .historia__quote{padding-top:24px;border-top:var(--filete);font:400 clamp(1.8rem,2.8vw,2.6rem)/1.18 var(--serif);font-style:italic;color:var(--bosque-osc);max-width:24ch!important}
+.firma{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.firma p{font:600 .74rem/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.firma p span{display:block;font-weight:500;color:var(--bosque)}
+.firma img{height:66px;width:auto;opacity:.85}
+
+.mision{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:clamp(40px,5vw,72px) 0 0}
+.mision .label{grid-column:1/4;color:var(--bosque-osc);padding-top:.8em}
+.mision p.m{grid-column:4/13;font:400 clamp(1.9rem,3.8vw,3.6rem)/1.1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.mision p.m em{color:var(--bosque-osc)}
+.mision .q{color:var(--salvia)}
+.mision__fuente{grid-column:4/13;margin-top:18px}
+
+.valores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
+.valor{padding:22px 18px 24px;break-inside:avoid}
+.valor + .valor{border-left:var(--filete)}
+.valor:first-child{padding-left:0}
+.valor b{display:block;font:400 2rem/1 var(--serif);font-style:italic;color:var(--bosque-osc);margin-bottom:14px}
+.valor h4{font:400 1.35rem/1.15 var(--serif);margin-bottom:8px}
+.valor p{font-size:.95rem;line-height:1.55}
+
+/* Tablas */
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{font:600 .66rem/1.35 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:left;color:var(--bosque-osc);padding:12px 14px 12px 0;border-bottom:1px solid var(--tinta);vertical-align:bottom}
+td{padding:13px 14px 13px 0;border-bottom:var(--filete);vertical-align:top;line-height:1.5}
+tr{break-inside:avoid}
+td:first-child{font-style:italic}
+.t-morita{background:rgba(88,111,107,.1)}
+th.t-morita{color:var(--tinta)}
+td.t-morita,th.t-morita{padding-left:14px}
+
+/* Arquitectura */
+.arq{display:grid;justify-items:center;text-align:center;padding:8px 0 0}
+.arq__master{width:min(320px,70%);padding:28px 36px;border:1px solid var(--tinta);background:var(--marfil)}
+.arq__master .label{display:block;margin-top:12px;color:var(--bosque-osc);font-size:.62rem}
+.arq__tronco{width:1px;height:36px;background:var(--tinta)}
+.arq__ramas{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);position:relative;padding-top:36px}
+.arq__ramas::before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:1px;background:var(--tinta)}
+.arq__rama{position:relative;padding:24px 22px 26px;text-align:left;break-inside:avoid}
+.arq__rama::before{content:"";position:absolute;top:-36px;left:50%;width:1px;height:36px;background:var(--tinta)}
+.arq__rama .label{color:var(--oliva);font-size:.66rem}
+.arq__rama h4{font:400 1.7rem/1.1 var(--serif);margin:8px 0 10px}
+.arq__rama p{font-size:.95rem;color:rgba(239,238,231,.92)}
+.arq__rama small{display:block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(239,238,231,.3);font:500 .7rem/1.5 var(--sans);letter-spacing:.08em;color:rgba(239,238,231,.85)}
+.cobrand{display:flex;align-items:center;justify-content:center;gap:28px;padding:34px 20px;border:var(--filete);background:var(--marfil)}
+.cobrand img{width:150px}
+.cobrand i{width:1px;height:56px;background:var(--tinta)}
+.cobrand span{font:600 .7rem/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;border:1px dashed rgba(42,42,42,.5);padding:18px 22px;color:#4b4b4b}
+
+/* Voz */
+.pares{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:1px solid var(--tinta)}
+.par{padding:18px 16px 20px 0;border-bottom:var(--filete);break-inside:avoid}
+.par h4{font:400 1.6rem/1.1 var(--serif)}
+.par p{font-size:.92rem;margin-top:6px}
+.par p span{font:600 .62rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--bosque-osc);display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border:1px solid rgba(42,42,42,.4);border-radius:999px;font-size:.98rem;font-style:italic}
+.chips--no span{text-decoration:line-through;text-decoration-color:rgba(42,42,42,.5);color:#555;border-style:dashed}
+.sino{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinta)}
+.sino > div{padding:16px 18px 18px 0;border-bottom:var(--filete);break-inside:avoid}
+.sino > div:nth-child(even){padding-left:18px;border-left:var(--filete)}
+.sino .label{display:block;margin-bottom:6px;font-size:.62rem}
+.sino .si .label{color:var(--bosque-osc)}
+.sino .no .label{color:#6a5f5a}
+.sino .si p{font-size:1.12rem}
+.sino .no p{font-size:1rem;color:#5a5a5a;text-decoration:line-through;text-decoration-color:rgba(42,42,42,.35)}
+
+/* Logotipo */
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.logos--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lg{break-inside:avoid}
+.lg__box{aspect-ratio:16/10;display:grid;place-items:center;padding:12%;border:1px solid rgba(42,42,42,.12)}
+.lg__box img{width:100%}
+.lg__box--iso{position:relative}
+.lg__box--iso img{position:absolute;top:0;bottom:0;left:0;right:0;margin:auto;height:72%;width:auto}
+.abs-c{position:absolute!important;top:0;bottom:0;left:0;right:0;margin:auto;width:auto!important}
+.lg figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font:500 .72rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.lg figcaption span:last-child{color:#555;letter-spacing:.06em;text-transform:none;font-weight:400;text-align:right}
+.bg-marfil{background:var(--marfil)}.bg-gris{background:var(--gris)}.bg-oliva{background:var(--oliva)}.bg-piedra{background:var(--piedra)}.bg-tinta{background:var(--tinta)}
+.mono{display:block;width:100%;aspect-ratio:660/280;-webkit-mask:url("assets/img/logo.svg") center/contain no-repeat;mask:url("assets/img/logo.svg") center/contain no-repeat}
+.mono--iso{width:auto;height:72%;aspect-ratio:118/262;-webkit-mask-image:url("assets/img/cadena.svg");mask-image:url("assets/img/cadena.svg")}
+.c-bosque{background-color:var(--bosque)}.c-tinta{background-color:var(--tinta)}.c-marfil{background-color:var(--marfil)}.c-bosque-osc{background-color:var(--bosque-osc)}
+.proteccion{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--gap);align-items:stretch}
+.prot{position:relative;background:var(--marfil);border:1px solid rgba(42,42,42,.12);display:grid;place-items:center;padding:clamp(28px,4vw,56px)}
+.prot__zona{position:relative;padding:var(--x);outline:1px dashed var(--bosque);background:repeating-linear-gradient(45deg,rgba(88,111,107,.09) 0 6px,transparent 6px 12px)}
+.prot__zona::after{content:"";position:absolute;inset:var(--x);background:var(--marfil);outline:1px solid rgba(88,111,107,.4)}
+.prot__zona img{position:relative;z-index:1}
+.prot__x{position:absolute;z-index:2;left:0;top:50%;width:var(--x);height:1px;background:var(--bosque-osc)}
+.prot__x::after{content:"X";position:absolute;left:50%;top:-1.5em;transform:translateX(-50%);font:600 .7rem/1 var(--sans);color:var(--bosque-osc)}
+.minimos{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.minimo{border-top:1px solid var(--tinta);padding-top:14px;break-inside:avoid}
+.minimo__demo{height:90px;display:flex;align-items:center;gap:18px}
+.minimo b{display:block;font:400 1.6rem/1.1 var(--serif)}
+.minimo p{font-size:.92rem}
+.incorrectos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.inc{break-inside:avoid}
+.inc__box{position:relative;aspect-ratio:4/3;display:grid;place-items:center;padding:14%;overflow:hidden;border:1px solid rgba(42,42,42,.12)}
+.inc__box::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),rgba(42,42,42,.55) 50%,transparent calc(50% + .5px))}
+.inc__box img{width:100%}
+.inc p{margin-top:10px;font-size:.92rem;line-height:1.4}
+.inc p b{font:600 .62rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:5px;color:#6a5f5a}
+
+/* Color */
+.paleta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.sw{grid-column:span 4;break-inside:avoid;display:flex;flex-direction:column}
+.sw--s{grid-column:span 3}
+.sw__chip{aspect-ratio:4/3;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(42,42,42,.1)}
+.sw--p .sw__chip{aspect-ratio:4/3.4}
+.sw__chip b{font:400 1.7rem/1 var(--serif)}
+.sw__chip .label{font-size:.62rem}
+.sw dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:12px;font:500 .76rem/1.45 var(--sans);letter-spacing:.04em}
+.sw dt{font-weight:600;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bosque-osc);padding-top:.15em}
+.sw dd{font-variant-numeric:tabular-nums}
+.sw p{margin-top:10px;font-size:.92rem;line-height:1.45}
+.sw--rosa .sw__chip{background:var(--marfil)!important;position:relative}
+.sw--rosa .sw__chip::before{content:"";position:absolute;left:16px;right:16px;bottom:16px;height:28%;background:var(--rosa)}
+.proporcion{display:flex;height:120px;border:1px solid rgba(42,42,42,.15)}
+.proporcion div{display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font:600 .62rem/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;min-width:0;overflow:hidden}
+.proporcion div span{font:400 1.2rem/1 var(--serif);letter-spacing:0;text-transform:none;display:block;margin-bottom:4px}
+.contraste{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cr{break-inside:avoid;border:1px solid rgba(42,42,42,.12)}
+.cr__demo{padding:16px 16px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between}
+.cr__demo b{font:400 2.2rem/1 var(--serif)}
+.cr__demo small{font:600 .6rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.cr__dat{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--marfil);font:500 .72rem/1.3 var(--sans);border-top:1px solid rgba(42,42,42,.12)}
+.cr__dat strong{font:400 1.3rem/1 var(--serif)}
+.nivel{font:600 .58rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor}
+.nivel--aaa{background:var(--tinta);color:var(--marfil);border-color:var(--tinta)}
+.nivel--aa{color:var(--bosque-osc)}
+.nivel--g{color:#6b6b6b;border-style:dashed}
+.nivel--no{color:#7a6660;border-style:dotted}
+
+/* Tipografía */
+.especimen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.esp{border-top:1px solid var(--tinta);padding-top:16px;break-inside:avoid;display:flex;flex-direction:column}
+.esp__aa{font:400 7rem/1 var(--serif);margin:16px 0 8px;letter-spacing:-.02em}
+.esp__aa em{color:var(--bosque)}
+.esp__aa--sans{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+.esp__abc{font-size:1.05rem;line-height:1.5;word-break:break-all}
+.esp__abc--sans{font:500 .9rem/1.6 var(--sans);letter-spacing:.06em}
+.esp__logo{height:7rem;display:flex;align-items:center;margin:16px 0 8px}
+.esp__logo img{width:85%}
+.esp h4{font:400 1.6rem/1.1 var(--serif)}
+.esp p{font-size:.92rem;margin-top:auto;padding-top:14px}
+.jer{border-top:1px solid var(--tinta)}
+.jer__row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gap);padding:18px 0;border-bottom:var(--filete);align-items:baseline;break-inside:avoid}
+.jer__row dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font:500 .72rem/1.5 var(--sans);letter-spacing:.04em}
+.jer__row dt{font-weight:600;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bosque-osc);padding-top:.2em}
+.jer__row .muestra{min-width:0;overflow-wrap:break-word}
+.t-display{font:400 clamp(2rem,3.9vw,3.7rem)/1.08 var(--serif);letter-spacing:-.01em}
+.t-h2{font:400 clamp(2.8rem,5.4vw,5.2rem)/1 var(--serif);letter-spacing:-.02em}
+.t-h3{font:400 clamp(2.7rem,4.6vw,4.2rem)/1 var(--serif);letter-spacing:-.015em}
+.t-cita{font:400 clamp(1.9rem,2.9vw,2.7rem)/1.18 var(--serif);font-style:italic;color:var(--bosque-osc);letter-spacing:-.01em}
+.t-lead{font:400 clamp(1.3rem,1.7vw,1.6rem)/1.45 var(--serif)}
+.t-body{font:400 1.0625rem/1.65 var(--serif);max-width:52ch}
+.t-label{font:600 .72rem/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.t-btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;border:1px solid var(--tinta);font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.t-btn svg{width:18px;height:18px}
+
+/* Recursos gráficos */
+.fotos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.fotos figure{break-inside:avoid}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.f-estudio figure{grid-column:span 3;aspect-ratio:4/5;background:#e9e8e3}
+.f-vida figure{aspect-ratio:4/5}
+.f-vida figure:nth-child(1){grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+.f-vida figure:nth-child(n+2){grid-column:span 2}
+.f-vida figure:nth-child(n+2):nth-child(-n+5){grid-column:span 4}
+.reglas{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.reglas ul{list-style:none;border-top:1px solid var(--tinta)}
+.reglas li{padding:10px 0 10px 26px;border-bottom:var(--filete);position:relative;font-size:.98rem;line-height:1.45}
+.reglas li::before{content:"";position:absolute;left:2px;top:1.05em;width:12px;height:1px;background:var(--tinta)}
+.reglas .no li{color:#555}
+.reglas .no li::before{width:10px;height:10px;top:.8em;background:linear-gradient(45deg,transparent 45%,#6a5f5a 45%,#6a5f5a 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#6a5f5a 45%,#6a5f5a 55%,transparent 55%)}
+.reglas h4{margin-bottom:10px;color:var(--bosque-osc)}
+.texturas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tx{break-inside:avoid}
+.tx__m{aspect-ratio:1;border:1px solid rgba(42,42,42,.1);background-size:cover;background-position:center}
+.tx p{margin-top:8px;font-size:.88rem;line-height:1.4}
+.tx p b{display:block;font:600 .62rem/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--bosque-osc);margin-bottom:3px}
+.arcos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:end}
+.arco{break-inside:avoid}
+.arco__f{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:3/4}
+.arco__f img{width:100%;height:100%;object-fit:cover}
+.arco__esq{aspect-ratio:3/4;border:1px dashed var(--bosque);border-radius:999px 999px 0 0;display:grid;place-items:center;font:600 .62rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bosque-osc);text-align:center;padding:20px}
+.arco p{margin-top:10px;font-size:.92rem}
+.iconos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ico{border:1px solid rgba(42,42,42,.14);aspect-ratio:1;display:grid;place-items:center;position:relative;background:var(--marfil);background-image:linear-gradient(rgba(88,111,107,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(88,111,107,.12) 1px,transparent 1px);background-size:calc(100%/6) calc(100%/6)}
+.ico svg{width:46%;height:46%}
+.ico span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:600 .55rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--bosque-osc)}
+.filetes{display:grid;gap:18px}
+.filetes div{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:20px;font:500 .72rem/1.4 var(--sans);letter-spacing:.06em}
+.filetes i{display:block;height:1px;background:var(--tinta)}
+.mov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.mov__demo.grano{background:var(--bosque) url("assets/img/grano.svg") repeat;background-size:240px 240px}
+.mov__demo{height:150px;border:1px solid rgba(42,42,42,.14);background:var(--gris);display:grid;place-items:center;overflow:hidden;position:relative}
+.mov .card p{font-size:.92rem}
+.mov code,.nota code{font:500 .76rem/1.4 ui-monospace,Menlo,monospace;background:rgba(42,42,42,.06);padding:1px 5px}
+.d-firma img{width:70%;-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 58%);mask-image:linear-gradient(90deg,#000 42%,transparent 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}
+.d-sube span{font:400 1.8rem/1 var(--serif);font-style:italic}
+.d-lamina{width:42%;aspect-ratio:3/4;overflow:hidden}
+.d-lamina img{width:100%;height:100%;object-fit:cover}
+.d-palabras span{display:inline-block;font:400 1.5rem/1 var(--serif);margin:0 .12em}
+@media (prefers-reduced-motion:no-preference){
+  .anim .d-firma img{animation:firma 3.2s var(--ease) infinite}
+  .anim .d-sube span{animation:sube 3.2s var(--ease) infinite}
+  .anim .d-lamina img{animation:lamina 3.6s cubic-bezier(.77,0,.18,1) infinite}
+  .anim .d-palabras span{animation:palabra 3.6s var(--ease) infinite;animation-delay:calc(var(--i)*70ms)}
+  @keyframes firma{0%{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:.2;transform:translateY(6px)}45%,100%{-webkit-mask-position:0 0;mask-position:0 0;opacity:1;transform:none}}
+  @keyframes sube{0%{opacity:0;transform:translateY(22px)}35%,100%{opacity:1;transform:none}}
+  @keyframes lamina{0%{clip-path:inset(100% 0 0 0);transform:scale(1.14)}40%{clip-path:inset(0 0 0 0)}60%,100%{clip-path:inset(0 0 0 0);transform:none}}
+  @keyframes palabra{0%{opacity:0;transform:translateY(.32em);filter:blur(6px)}30%,100%{opacity:1;transform:none;filter:none}}
+}
+
+/* ---------- Mockups ---------- */
+.mock-esc{padding:clamp(28px,4vw,56px);background:var(--gris);display:grid;place-items:center;break-inside:avoid;position:relative}
+.mock-esc--oliva{background:var(--oliva)}
+.mock-esc--piedra{background:var(--piedra)}
+.mock-esc--bosque{background-color:var(--bosque)}
+.mock-pie{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:500 .72rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.mock-pie span:last-child{color:#555;text-transform:none;letter-spacing:.04em;font-weight:400;text-align:right}
+.sombra{box-shadow:0 1px 1px rgba(42,42,42,.06),0 12px 30px -8px rgba(42,42,42,.28)}
+.cq{container-type:inline-size;width:100%;min-width:0}
+.cq > *{width:100%}
+
+/* Instagram */
+.ig-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);align-items:center;width:100%}
+.ig{background:#fff;border-radius:10px;overflow:hidden;font-family:var(--sans);color:#222}
+.ig__top{display:flex;align-items:center;gap:8px;padding:10px 12px;font:600 .74rem/1 var(--sans)}
+.ig__av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ig__av img{height:62%;width:auto}
+.ig__bot{padding:10px 12px 14px;font:400 .72rem/1.45 var(--sans)}
+.ig__bot b{font-weight:600}
+.ig__iconos{display:flex;gap:12px;margin-bottom:8px}
+.ig__iconos svg{width:20px;height:20px}
+.post{aspect-ratio:4/5;position:relative;overflow:hidden}
+.post-a{background-color:var(--marfil);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8cqw 9cqw}
+.post-a .arco__f{width:46cqw;aspect-ratio:3/4}
+.post-a p{font:400 7.2cqw/1.12 var(--serif);font-style:italic;margin-top:6cqw;color:var(--tinta)}
+.post-a small{font:600 2.5cqw/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-top:4cqw;color:var(--bosque-osc)}
+.post-b{display:flex;flex-direction:column;justify-content:space-between;padding:9cqw}
+.post-b small{font:600 2.5cqw/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--oliva)}
+.post-b p{font:400 7.6cqw/1.12 var(--serif)}
+.post-b p em{color:var(--oliva)}
+.post-b .pie{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(239,238,231,.35);padding-top:4cqw}
+.post-b .pie img{height:12cqw;width:auto}
+.post-b .pie span{font:600 2.3cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.telefono{width:100%;max-width:280px;margin:0 auto;border-radius:34px;padding:8px;background:var(--tinta)}
+.story{aspect-ratio:9/16;border-radius:27px;overflow:hidden;position:relative}
+.story > img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,42,42,.35),transparent 22%,transparent 50%,rgba(42,42,42,.15))}
+.story__barra{position:absolute;z-index:2;top:4cqw;left:5cqw;right:5cqw;height:2px;background:rgba(239,238,231,.45)}
+.story__barra::after{content:"";position:absolute;inset:0 55% 0 0;background:var(--marfil)}
+.story__logo{position:absolute;z-index:2;top:9cqw;left:6cqw;width:30cqw}
+.story__card{position:absolute;z-index:2;left:6cqw;right:6cqw;bottom:7cqw;background-color:var(--marfil);padding:7cqw 7cqw 6cqw}
+.story__card small{font:600 3.2cqw/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bosque-osc)}
+.story__card h4{font:400 9cqw/1.02 var(--serif);margin:3cqw 0}
+.story__card h4 em{color:var(--bosque)}
+.story__card p{font:400 4.2cqw/1.4 var(--serif)}
+.story__card a{display:flex;justify-content:space-between;align-items:center;margin-top:5cqw;padding:4cqw 5cqw;background:var(--tinta);color:var(--marfil);text-decoration:none;font:600 2.9cqw/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+
+/* Presentación */
+.slides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);width:100%}
+.slide{aspect-ratio:16/9;position:relative;overflow:hidden}
+.slide-1{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:6cqw}
+.slide-1 img.l{width:88%}
+.slide-1 div{border-left:1px solid rgba(239,238,231,.4);padding-left:4cqw}
+.slide-1 small{font:600 1.5cqw/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--oliva)}
+.slide-1 p{font:400 3.6cqw/1.1 var(--serif);margin-top:2cqw}
+.slide-1 p em{color:var(--oliva)}
+.slide-1 .pie{position:absolute;left:6cqw;right:6cqw;bottom:4cqw;display:flex;justify-content:space-between;font:600 1.2cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(239,238,231,.75)}
+.slide-2{background-color:var(--marfil);display:grid;grid-template-columns:1.25fr 1fr;gap:5cqw;padding:6cqw 6cqw 8cqw}
+.slide-2 small{font:600 1.5cqw/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bosque-osc)}
+.slide-2 h4{font:400 6.4cqw/1 var(--serif);margin:2.4cqw 0;letter-spacing:-.015em}
+.slide-2 h4 em{font-style:italic}
+.slide-2 p{font:400 1.8cqw/1.5 var(--serif);max-width:40ch}
+.slide-2 .cuid{margin-top:2.4cqw;padding-top:1.6cqw;border-top:1px solid rgba(42,42,42,.28);font-style:italic}
+.slide-2 .arco__f{align-self:center;width:78%;justify-self:center}
+.slide-2 .pie{position:absolute;left:6cqw;right:6cqw;bottom:3cqw;display:flex;justify-content:space-between;align-items:center;font:600 1.2cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;border-top:1px solid rgba(42,42,42,.25);padding-top:1.6cqw}
+.slide-2 .pie img{height:2.4cqw;width:auto}
+
+/* Correo */
+.correo{width:100%;max-width:720px;background:#fff;border-radius:8px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#2A2A2A}
+.correo__cab{padding:12px 18px;background:#F6F5F0;border-bottom:1px solid #e3e2dc;display:flex;gap:6px}
+.correo__cab i{width:10px;height:10px;border-radius:50%;background:#d6d5cf}
+.correo__campos{padding:12px 22px;border-bottom:1px solid #eee;font-size:13px;line-height:1.9;color:#666}
+.correo__campos b{color:#2A2A2A;font-weight:600}
+.correo__cuerpo{padding:22px 22px 26px;font:15px/1.6 Georgia,serif}
+.firma-mail{margin-top:26px;display:flex;gap:16px;align-items:stretch}
+.firma-mail img{height:56px;width:auto;align-self:center}
+.firma-mail .rule{width:1px;background:#B8B8AA}
+.firma-mail .nm{font:16px/1.2 Georgia,serif;color:#2A2A2A}
+.firma-mail .rol{font:600 10px/1.4 Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#445850;margin:4px 0 8px}
+.firma-mail .dat{font:12px/1.7 Arial,sans-serif;color:#2A2A2A}
+.firma-mail .dat a{color:#445850;text-decoration:none}
+
+/* Papelería */
+.papel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);width:100%;max-width:980px;align-items:center}
+.tarjeta{aspect-ratio:90/50;position:relative;overflow:hidden}
+.tarjeta--f{display:grid;place-items:center}
+.tarjeta--f img{width:52%}
+.tarjeta--r{background-color:var(--marfil);display:grid;grid-template-columns:1fr 1fr;padding:7cqw 7cqw 6cqw;gap:4cqw}
+.tarjeta--r .nm{font:400 5.4cqw/1.05 var(--serif)}
+.tarjeta--r .rol{font:600 1.9cqw/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bosque-osc);margin-top:2cqw}
+.tarjeta--r .dat{align-self:end;font:500 2.15cqw/1.7 var(--sans);letter-spacing:.02em;border-left:1px solid rgba(42,42,42,.3);padding-left:4cqw}
+.tarjeta--r .iso{position:absolute;left:7cqw;bottom:6cqw;height:10cqw;width:auto}
+.rot-a{transform:rotate(-3deg)}.rot-b{transform:rotate(2deg)}
+.tags{display:flex;gap:clamp(18px,3vw,40px);justify-content:center;align-items:flex-start;width:100%}
+.tags > .cq{width:min(170px,30%)}
+.tag{aspect-ratio:35/70;position:relative;clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);display:flex;flex-direction:column;align-items:center;padding:42% 10% 12%;text-align:center}
+.tag::before{content:"";position:absolute;top:8%;left:50%;width:10%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--fondo,#E2E2DE);box-shadow:inset 0 0 0 1px rgba(42,42,42,.2)}
+.tag-f{background-color:var(--marfil)}
+.tag-f img{width:28%;margin-top:6%}
+.tag-f small{margin-top:auto;font:600 6.5cqw/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.tag-r{background-color:var(--bosque)}
+.tag-r small{font:600 6.2cqw/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--oliva)}
+.tag-r b{font:400 13cqw/1 var(--serif);margin:5cqw 0;display:block}
+.tag-r p{font:400 7.5cqw/1.35 var(--serif);font-style:italic}
+.tag-r .lin{margin-top:auto;width:100%;text-align:left;font:600 5.2cqw/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(239,238,231,.85);border-bottom:1px solid rgba(239,238,231,.5);padding-bottom:3cqw}
+.tag-r .lin + .lin{margin-top:7cqw}
+.hilo{width:60px;align-self:stretch}
+
+/* Empaque */
+.empaque{display:grid;grid-template-columns:1.1fr 1fr .7fr;gap:clamp(16px,3vw,40px);align-items:end;width:100%}
+.empaque svg{width:100%;height:auto;display:block}
+.sello{width:min(150px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;justify-self:center;margin-bottom:24px}
+.sello{position:relative}
+
+/* Certificado y cuidados */
+.cert{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);width:100%;max-width:860px}
+.a6{aspect-ratio:105/148;padding:9cqw 9cqw 8cqw;display:flex;flex-direction:column;position:relative}
+.a6--f{background-color:var(--marfil)}
+.a6--r{background-color:var(--oliva)}
+.a6 .iso{height:13cqw;width:auto;align-self:center}
+.a6 small{font:600 2.6cqw/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--bosque-osc)}
+.a6--f small.c{text-align:center;margin-top:5cqw}
+.a6--f h4{font:400 12cqw/1 var(--serif);text-align:center;margin:3cqw 0 5cqw;letter-spacing:-.015em}
+.a6--f h4 em{font-style:italic;color:var(--bosque)}
+.a6--f p{font:400 3.6cqw/1.55 var(--serif);text-align:center}
+.a6 .campos{margin-top:auto;display:grid;gap:5cqw}
+.a6 .campo{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;border-bottom:1px solid rgba(42,42,42,.4);padding-bottom:1.5cqw;font:600 2.4cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.a6 .campo span:last-child{font:400 3.2cqw/1 var(--serif);font-style:italic;letter-spacing:0;text-transform:none}
+.a6--r h4{font:400 9cqw/1 var(--serif);margin:3cqw 0 5cqw}
+.a6--r h4 em{color:var(--bosque-osc)}
+.a6--r .mat{padding:4cqw 0;border-top:1px solid rgba(42,42,42,.3)}
+.a6--r .mat b{display:block;font:400 5cqw/1.1 var(--serif);margin:1.5cqw 0}
+.a6--r .mat p{font:400 3.5cqw/1.5 var(--serif);font-style:italic}
+.a6--r .pie{margin-top:auto;padding-top:4cqw;border-top:1px solid rgba(42,42,42,.3);font:500 2.6cqw/1.7 var(--sans);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:flex-end}
+.a6--r .pie img{height:9cqw;width:auto}
+
+/* Sitio web */
+.web{display:grid;grid-template-columns:3.2fr 1fr;gap:clamp(18px,3vw,44px);align-items:end;width:100%}
+.nav-web{background:#fff;border-radius:10px;overflow:hidden}
+.nav-web__barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F6F5F0;border-bottom:1px solid #e3e2dc}
+.nav-web__barra i{width:10px;height:10px;border-radius:50%;background:#d6d5cf}
+.nav-web__barra span{margin-left:14px;flex:1;max-width:360px;padding:6px 12px;border-radius:6px;background:#fff;font:500 .72rem/1 var(--sans);color:#555}
+.cel{border-radius:30px;padding:7px;background:var(--tinta)}
+.cel img{border-radius:24px;width:100%}
+
+/* Materiales */
+.mats{display:grid;grid-template-columns:1fr 1fr}
+.mats__p{padding:clamp(40px,5vw,80px) var(--pad);display:flex;justify-content:center;break-inside:avoid}
+.mats__p > div{max-width:460px;width:100%}
+.mats__p .arco__f{width:min(60%,260px);margin-bottom:28px}
+.mats h3{font:400 clamp(2.6rem,4.4vw,4rem)/1 var(--serif);letter-spacing:-.015em;margin-bottom:14px}
+.mats .cuidado{margin-top:22px;padding-top:14px;border-top:1px solid rgba(42,42,42,.28)}
+.mats .cuidado .label{display:block;margin-bottom:6px;font-size:.7rem}
+.mats .cuidado p{font-style:italic}
+.mats ul{list-style:none;margin-top:18px;border-top:1px solid rgba(42,42,42,.28)}
+.mats li{padding:9px 0;border-bottom:1px solid rgba(42,42,42,.18);font-size:.95rem;line-height:1.45}
+
+/* Copy */
+.plantillas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.pl{border:1px solid rgba(42,42,42,.2);background:rgba(239,238,231,.7);padding:22px 24px 24px;break-inside:avoid}
+.pl header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:var(--filete);padding-bottom:10px;margin-bottom:14px}
+.pl header .label{color:var(--bosque-osc)}
+.pl header span:last-child{font:500 .68rem/1 var(--sans);color:#555;letter-spacing:.06em}
+.pl p{font-size:1.02rem;line-height:1.6;white-space:pre-line}
+.pl mark{background:none;color:var(--bosque-osc);font-family:var(--sans);font-size:.8em;font-weight:600;letter-spacing:.04em;border-bottom:1px dashed var(--bosque)}
+
+/* Checklist */
+.check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.check--2{grid-template-columns:1fr 1fr}
+.check section{border-top:1px solid var(--tinta);padding-top:14px;break-inside:avoid}
+.check h4{font:400 1.5rem/1.1 var(--serif);margin:6px 0 10px}
+.check ul{list-style:none}
+.check li{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:9px 0;border-bottom:var(--filete);font-size:.96rem;line-height:1.45}
+.check li::before{content:"";width:14px;height:14px;border:1px solid var(--tinta);margin-top:.25em}
+
+/* Versiones */
+.version{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
+.version div{padding:22px 20px 24px 0}
+.version div + div{padding-left:20px;border-left:var(--filete)}
+.version b{display:block;font:400 clamp(2rem,3vw,2.8rem)/1.05 var(--serif);margin-top:10px}
+.version .label{color:var(--bosque-osc);font-size:.64rem}
+
+/* Cierre */
+.cierre{padding:clamp(72px,10vw,150px) 0 32px}
+.cierre__logo{grid-column:1/8}
+.cierre__logo img{width:100%}
+.cierre__info{grid-column:9/13;align-self:end;display:flex;flex-direction:column;gap:14px}
+.cierre__info p{font:400 1.4rem/1.3 var(--serif);font-style:italic}
+.cierre__info a{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(239,238,231,.35);text-decoration:none;font:500 .85rem/1.2 var(--sans);letter-spacing:.06em}
+.cierre__info svg{width:20px;height:20px;flex:none}
+.cierre__legal{grid-column:1/-1;margin-top:clamp(40px,6vw,80px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 .68rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(239,238,231,.8)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1100px){
+  .toc__intro,.toc__meta{grid-column:1/-1}
+  .toc__cols{grid-column:1/-1;margin-top:40px}
+  .lam__num{grid-column:1/3}
+  .lam__titles{grid-column:3/-1}
+  .lam__intro{grid-column:3/-1;margin-top:18px}
+  .valores{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .valor:nth-child(4){border-left:0;padding-left:0}
+  .valor:nth-child(n+4){border-top:var(--filete)}
+  .incorrectos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sw--s{grid-column:span 4}
+  .ig-fila{grid-template-columns:1fr 1fr}
+  .ig-fila .telefono{grid-column:1/-1;grid-row:auto}
+  .empaque{grid-template-columns:1fr 1fr}
+  .empaque .sello{grid-column:1/-1}
+  .texturas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .blq__side,.blq__main{grid-column:1/-1}
+  .blq__main{margin-top:20px}
+  .historia h3,.historia__body{grid-column:1/-1}
+  .historia__body{margin-top:26px}
+  .mision .label,.mision p.m{grid-column:1/-1}
+  .mision p.m{margin-top:14px}
+  .toc__cols{grid-template-columns:1fr 1fr}
+  .arq__ramas{grid-template-columns:1fr;padding-top:0;gap:12px}
+  .arq__ramas::before,.arq__rama::before{display:none}
+  .arq__tronco{height:22px}
+  .logos--3{grid-template-columns:1fr 1fr}
+  .proteccion{grid-template-columns:1fr}
+  .paleta .sw,.paleta .sw--s{grid-column:span 6}
+  .especimen{grid-template-columns:1fr}
+  .jer__row{grid-template-columns:1fr;gap:10px}
+  .slides,.papel,.cert,.plantillas{grid-template-columns:1fr}
+  .web{grid-template-columns:1fr 1fr}
+  .web .nav-web{grid-column:1/-1}
+  .web .cel{max-width:220px}
+  .mats{grid-template-columns:1fr}
+  .check{grid-template-columns:1fr 1fr}
+  .cierre__logo,.cierre__info{grid-column:1/-1}
+  .cierre__info{margin-top:36px}
+  .f-estudio figure{grid-column:span 6}
+  .f-vida figure:nth-child(1){grid-column:span 12;aspect-ratio:4/3;grid-row:auto}
+  .f-vida figure:nth-child(n+2),.f-vida figure:nth-child(n+2):nth-child(-n+5){grid-column:span 6}
+  .iconos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mov{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  body{font-size:1rem}
+  .barra__sec{display:none}
+  .cover__logo{width:86vw}
+  .lam__head{display:block}
+  .lam__num{display:block;margin-bottom:14px}
+  .lam__intro{margin-top:16px}
+  .toc__cols,.check,.version,.logos,.minimos,.reglas,.sino,.ig-fila,.empaque{grid-template-columns:1fr}
+  .version div + div{padding-left:0;border-left:0;border-top:var(--filete)}
+  .sino > div:nth-child(even){padding-left:0;border-left:0}
+  .sino > div:nth-child(odd){border-bottom:0;padding-bottom:4px}
+  .valores{grid-template-columns:1fr}
+  .valor{border-left:0!important;padding:18px 0 20px!important}
+  .valor + .valor{border-top:var(--filete)}
+  .mision__fuente{grid-column:1/-1}
+  .check--2{grid-template-columns:1fr}
+  .tabla-wrap table{min-width:600px}
+  .contraste{grid-template-columns:1fr 1fr}
+  .cr__demo{min-height:90px;padding:12px}
+  .cr__demo b{font-size:1.7rem}
+  .cr__dat{padding:8px 10px;flex-wrap:wrap;gap:6px}
+  .cr__dat strong{font-size:1.1rem}
+  .incorrectos{grid-template-columns:1fr 1fr}
+  .paleta .sw,.paleta .sw--s{grid-column:1/-1}
+  .sw__chip,.sw--p .sw__chip{aspect-ratio:3/1.4}
+  .proporcion{height:auto;flex-direction:column}
+  .proporcion div{flex:none!important;min-height:38px;flex-direction:row;justify-content:space-between;align-items:center}
+  .proporcion div span{margin:0}
+  .especimen .esp__aa{font-size:5.4rem}
+  .texturas{grid-template-columns:1fr 1fr}
+  .arcos{grid-template-columns:1fr 1fr}
+  .arcos .arco:last-child{grid-column:1/-1;max-width:50%}
+  .tags{flex-wrap:wrap}
+  .tags > .cq{width:40%}
+  .hilo{display:none}
+  .web{grid-template-columns:1fr}
+  .web .cel{justify-self:center;width:60%}
+  .cobrand{flex-direction:column;gap:16px}
+  .cobrand i{width:56px;height:1px}
+  .telefono{max-width:250px}
+  .filetes div{grid-template-columns:1fr;gap:8px}
+  .mock-esc{padding:22px 16px}
+}
+
+/* ---------- Impresión / PDF (A4 horizontal) ---------- */
+@page{size:A4 landscape;margin:0}
+@media print{
+  html{font-size:14px;scroll-behavior:auto}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .barra,.indice-flot,.skip{display:none!important}
+  .wrap{max-width:none;padding:0 14mm}
+  .cover{height:279mm;min-height:0;padding:14mm 18mm;break-after:page}
+  .cover__logo{width:240mm;margin:0}
+  .toc{min-height:279mm;padding:16mm 0;break-after:page}
+  .parte{height:279mm;min-height:0;padding:16mm 0;break-before:page;break-after:page}
+  .lam{break-before:page;padding:14mm 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .lam > .wrap.grid{display:block}
+  .lam__head{margin-bottom:9mm;break-after:avoid}
+  .contraste{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cr__demo{min-height:84px}
+  .blq{padding:8mm 0;break-inside:avoid}
+  .reglas,.incorrectos,.contraste,.paleta,.especimen,.logos,.proteccion,.minimos,.fotos,.texturas,.arcos,.iconos,.mov,.cards,.valores,.mats{break-inside:avoid}
+  .mats__p .arco__f{width:34%;margin-bottom:5mm}
+  .mats ul{margin-top:3mm}
+  .blq__side{break-after:avoid}
+  .card,.valor,.lg,.inc,.sw,.cr,.esp,.jer__row,.arco,.tx,.pl,.check section,.mock-esc,figure,.minimo,.par,tr{break-inside:avoid}
+  .mock-esc{padding:9mm}
+  .mats__p{padding:12mm 14mm}
+  .cierre{break-before:page;height:279mm;padding:20mm 0 12mm;display:flex;align-items:flex-end}
+  .cierre .wrap{width:100%}
+  a{text-decoration:none}
+  .anim *{animation:none!important}
+  /* Texturas pre-renderizadas en PNG: el PDF pesa mucho menos que con los filtros SVG */
+  .grano,.mov__demo.grano{background-image:url("assets/img/grano.png")!important}
+  .lino{background-image:url("assets/img/lino.png")!important}
+  .tabla-wrap{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#indice">Saltar al índice</a>
+
+<!-- ================= PORTADA ================= -->
+<header class="cover grano" id="portada">
+  <div class="cover__top">
+    <span class="label">Brandbook · Manual de identidad</span>
+    <span class="label">Versión 1.0</span>
+  </div>
+  <img class="cover__logo" src="assets/img/logo-claro.svg" alt="Morita" width="660" height="280">
+  <div class="cover__bottom">
+    <p class="cover__title">Joyería hecha a mano en <em>plata 925 y latón</em></p>
+    <span class="label">Andrea de la Peña · 8 de diciembre de 2026</span>
+  </div>
+</header>
+
+<!-- Barra fija -->
+<div class="barra" id="barra" aria-hidden="true">
+  <div class="wrap">
+    <a href="#portada" class="barra__logo" tabindex="-1"><img src="assets/img/logo.svg" alt="Morita" width="96" height="41"></a>
+    <span class="barra__sec label" id="barra-sec">Brandbook v1.0</span>
+    <button type="button" id="abrir-indice" tabindex="-1" aria-controls="indice-flot" aria-expanded="false">Índice</button>
+  </div>
+</div>
+
+<div class="indice-flot grano" id="indice-flot" role="dialog" aria-modal="true" aria-label="Índice del brandbook">
+  <div class="indice__cab"><img src="assets/img/logo-claro.svg" alt="Morita"><button type="button" class="indice__cerrar" id="cerrar-indice">Cerrar</button></div>
+  <div class="wrap"><div class="toc__cols" id="toc-copia"></div></div>
+</div>
+
+<main id="contenido">
+
+<!-- ================= ÍNDICE ================= -->
+<section class="toc" id="indice" aria-labelledby="t-indice">
+  <div class="wrap grid">
+    <div class="toc__intro">
+      <span class="label" style="color:var(--bosque-osc)">Índice</span>
+      <h2 id="t-indice">Cómo se ve, cómo <em>suena</em> Morita</h2>
+      <p>Este manual reúne todo lo que hemos trabajado en la marca y en el sitio: de dónde viene Morita, qué quiere decir, cómo se escribe, cómo se ve y cómo se aplica. Es una herramienta de trabajo: cuando algo cambie, se actualiza aquí.</p>
+      <p class="mts"><span class="prop">Propuesta · por validar con Andrea</span></p>
+      <p class="nota mts">Así se marcan los contenidos que no existían en el material original y que propone la dirección creativa. Lo demás sale literal del sitio o del brand book original.</p>
+    </div>
+    <div class="toc__cols" id="toc">
+      <div class="toc__grupo">
+        <h3 class="label"><span>I</span>Estrategia e identidad verbal</h3>
+        <ol>
+          <li><a href="#esencia"><span>01</span>Esencia de marca</a></li>
+          <li><a href="#posicionamiento"><span>02</span>Posicionamiento y público</a></li>
+          <li><a href="#arquitectura"><span>03</span>Arquitectura de marca</a></li>
+          <li><a href="#voz"><span>04</span>Voz y tono</a></li>
+        </ol>
+      </div>
+      <div class="toc__grupo">
+        <h3 class="label"><span>II</span>Identidad visual</h3>
+        <ol>
+          <li><a href="#logotipo"><span>05</span>Logotipo e isotipo</a></li>
+          <li><a href="#color"><span>06</span>Color</a></li>
+          <li><a href="#tipografia"><span>07</span>Tipografía</a></li>
+          <li><a href="#recursos"><span>08</span>Recursos gráficos</a></li>
+        </ol>
+      </div>
+      <div class="toc__grupo">
+        <h3 class="label"><span>III</span>Aplicaciones y gestión</h3>
+        <ol>
+          <li><a href="#aplicaciones"><span>09</span>Aplicaciones</a></li>
+          <li><a href="#materiales"><span>10</span>Materiales y cuidado</a></li>
+          <li><a href="#copy"><span>11</span>Plantillas de copy</a></li>
+          <li><a href="#checklist"><span>12</span>Checklist rápido</a></li>
+          <li><a href="#versiones"><span>13</span>Control de versiones</a></li>
+        </ol>
+      </div>
+    </div>
+    <div class="toc__meta">
+      <span><b>Versión</b>1.0</span>
+      <span><b>Fecha</b>8 de diciembre de 2026</span>
+      <span><b>Responsable</b>Andrea de la Peña</span>
+      <span><b>Contacto</b>morita.joyeria@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE I ================= -->
+<section class="parte grano" aria-label="Parte I">
+  <div class="wrap">
+    <span class="label">Parte</span>
+    <div class="parte__num">I</div>
+    <h2>Estrategia e identidad verbal</h2>
+    <p>Quién es Morita, para quién existe y cómo habla. Todo lo visual parte de aquí.</p>
+    <div class="parte__fila"><span class="label">01 — 04</span><img src="assets/img/cadena-claro.svg" alt=""></div>
+  </div>
+</section>
+
+<!-- 01 ESENCIA -->
+<section class="lam" id="esencia" data-titulo="01 · Esencia de marca">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">01</span>
+      <div class="lam__titles"><span class="label">Estrategia</span><h2>Esencia <em>de marca</em></h2></div>
+      <p class="lam__intro">Historia, propósito, misión, visión y valores. La historia y la misión son textos de Andrea y se usan tal cual.</p>
+    </header>
+
+    <div class="blq" style="border-top:0;padding-top:0">
+      <div class="blq__main" style="grid-column:1/-1">
+        <div class="historia">
+          <h3>Donde todo <em>comienza</em></h3>
+          <div class="historia__body">
+            <p class="historia__lead">Morita nace en un salón de clases, durante una materia de joyería en la universidad. Lo que comenzó como una forma de expresar mis propias experiencias, se convirtió en una manera de contar también las historias de otros.</p>
+            <p>Así nace cada pieza: de observar, escuchar y transformar vivencias en joyas con significado.</p>
+            <p class="historia__quote">Porque cada pieza nace de una historia y encuentra un nuevo significado en quien la lleva.</p>
+            <div class="firma">
+              <p>Andrea de la Peña <span>Fundadora de Morita</span></p>
+              <img src="assets/img/cadena.svg" alt="" width="30" height="66">
+            </div>
+            <p><span class="lit">Texto literal · sitio web</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq lam--oliva" style="padding-left:var(--pad);padding-right:var(--pad);margin:0 calc(-1 * var(--pad));border-top:0">
+      <div class="mision" style="grid-column:1/-1;padding:0">
+        <span class="label">Misión</span>
+        <p class="m"><span class="q">“</span>Una marca de joyería actual sin importar el año. Busca ser un <em>iniciador de conversaciones</em> contando historias compartidas como personales.<span class="q">”</span></p>
+        <p class="mision__fuente"><span class="lit">Texto literal · brand book original</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Propósito</span><h3>Por qué <em>existe</em></h3></div>
+      <div class="blq__main">
+        <p class="big">Convertir historias, propias y de otros, en joyas que se llevan puestas y que invitan a <em>conversar</em>.</p>
+        <p class="mts"><span class="prop">Propuesta · por validar con Andrea</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Visión</span><h3>A dónde <em>va</em></h3></div>
+      <div class="blq__main">
+        <p class="big">Ser una joyería de autor reconocida por piezas con significado que no dependen de una temporada, y por abrir su taller para que cada vez más personas creen la suya.</p>
+        <p class="mts"><span class="prop">Propuesta · por validar con Andrea</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Valores</span><h3>Lo que <em>no se negocia</em></h3><p>Salen de cómo Andrea se describe: le gusta observar, tener una visión diferente de las cosas, probar hasta dónde puede llegar y seguir aprendiendo.</p><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="valores">
+          <div class="valor"><b>i</b><h4>Observar</h4><p>Mirar lo cotidiano con otros ojos. Cada pieza empieza por algo que se vio o se escuchó.</p></div>
+          <div class="valor"><b>ii</b><h4>Significado</h4><p>Ninguna joya es solo un accesorio: detrás hay una historia que se puede contar.</p></div>
+          <div class="valor"><b>iii</b><h4>Hecho a mano</h4><p>Plata 925 y latón trabajados pieza por pieza, con el tiempo que cada una pide.</p></div>
+          <div class="valor"><b>iv</b><h4>Cercanía</h4><p>Acompañar en cada paso, del diseño al pulido. La conversación es parte de la pieza.</p></div>
+          <div class="valor"><b>v</b><h4>Seguir aprendiendo</h4><p>Probar hasta dónde se puede llegar: nuevas formas, técnicas y materiales.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 POSICIONAMIENTO -->
+<section class="lam lam--gris" id="posicionamiento" data-titulo="02 · Posicionamiento y público">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">02</span>
+      <div class="lam__titles"><span class="label">Estrategia</span><h2>Posicionamiento <em>y público</em></h2></div>
+      <p class="lam__intro">Qué ofrece Morita, a quién y por qué es distinta. Todo este capítulo es una propuesta de la dirección creativa para validar.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Declaración</span><h3>Posicionamiento</h3><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <p class="big">Para quienes buscan una joya con significado y no solo un accesorio, Morita es la joyería hecha a mano en plata 925 y latón que <em>convierte historias en piezas</em>: puedes elegir una, crear la tuya en un taller o diseñarla con Andrea.</p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Propuesta de valor</span><h3>Tres razones</h3><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="cards">
+          <div class="card"><span class="label">Significado</span><h4>Cada pieza nace <em>de una historia</em></h4><p>Se diseña observando, escuchando y transformando vivencias. Quien la lleva le da un nuevo significado.</p></div>
+          <div class="card"><span class="label">Oficio</span><h4>Hecha a mano en <em>plata 925 y latón</em></h4><p>Materiales nobles y trabajo pieza por pieza. Piezas actuales sin importar el año.</p></div>
+          <div class="card"><span class="label">Participación</span><h4>Puedes <em>hacerla tú</em></h4><p>Talleres "Crea tu propia joya" y piezas personalizadas: la persona entra en la historia de su joya.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Cliente ideal</span><h3>Para quién <em>es</em></h3><p>Perfiles por intención, no por datos demográficos: aún no hay estudios de clientes, así que no se inventan edades ni cifras.</p><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="cards">
+          <div class="card"><span class="label">Perfil 1 · Venta de piezas</span><h4>Quien colecciona <em>historias</em></h4><p>Prefiere pocas piezas con sentido a muchas de temporada. Le importa quién la hizo y por qué. Compra para sí o para regalar con intención.</p></div>
+          <div class="card"><span class="label">Perfil 2 · Talleres</span><h4>Quien quiere <em>hacerlo con sus manos</em></h4><p>Busca una experiencia creativa, sola o acompañada. Valora aprender, el proceso y llevarse algo hecho por sí misma.</p></div>
+          <div class="card"><span class="label">Perfil 3 · Personalizadas</span><h4>Quien quiere <em>guardar un momento</em></h4><p>Tiene una idea, un recuerdo o una piedra especial y quiere convertirlo en joya. Necesita confianza y acompañamiento.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Diferenciación</span><h3>Frente a <em>la competencia</em></h3><p>Por categorías, sin nombrar marcas. Describe tendencias generales de cada categoría, no a cada negocio.</p><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="tabla-wrap">
+          <table>
+            <thead><tr><th></th><th>Joyería industrial / fast fashion</th><th>Joyería fina tradicional</th><th>Otros joyeros artesanales independientes</th><th class="t-morita">Morita</th></tr></thead>
+            <tbody>
+              <tr><td>Origen de la pieza</td><td>Producción en serie, siguiendo tendencias.</td><td>Diseños clásicos, catálogo establecido.</td><td>Hecha a mano, estilo propio de cada autor.</td><td class="t-morita">Hecha a mano a partir de una historia: propia, compartida o del cliente.</td></tr>
+              <tr><td>Tiempo</td><td>Cambia cada temporada.</td><td>Clásica, a veces formal.</td><td>Variable.</td><td class="t-morita">Actual sin importar el año.</td></tr>
+              <tr><td>Relación</td><td>Transacción rápida.</td><td>Mostrador y vitrina.</td><td>Cercana, en ferias y redes.</td><td class="t-morita">Conversación: la pieza se diseña escuchando.</td></tr>
+              <tr><td>Experiencia</td><td>Comprar.</td><td>Comprar o encargar.</td><td>Comprar; a veces encargar.</td><td class="t-morita">Comprar, crear la tuya en un taller o diseñarla con Andrea.</td></tr>
+              <tr><td>Lo que comunica</td><td>Precio y moda.</td><td>Valor y estatus.</td><td>Hecho a mano.</td><td class="t-morita">Significado: historias compartidas como personales.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ARQUITECTURA -->
+<section class="lam" id="arquitectura" data-titulo="03 · Arquitectura de marca">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">03</span>
+      <div class="lam__titles"><span class="label">Estrategia</span><h2>Arquitectura <em>de marca</em></h2></div>
+      <p class="lam__intro">Morita es una marca única (monolítica): una sola identidad que firma todo. Los servicios no son submarcas con logo propio; se nombran con una etiqueta y un nombre.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Estructura</span><h3>Una marca, <em>tres servicios</em></h3><p>Nombres y textos de los servicios tomados literal del sitio.</p></div>
+      <div class="blq__main">
+        <div class="arq">
+          <div class="arq__master"><img src="assets/img/logo.svg" alt="Morita" width="660" height="280"><span class="label">Marca principal</span></div>
+          <div class="arq__tronco"></div>
+          <div class="arq__ramas">
+            <div class="arq__rama grano"><span class="label">Piezas</span><h4>Venta de piezas</h4><p>Joyas hechas a mano en plata 925 y latón, listas para empezar una conversación.</p><small>Acción: Explorar piezas → galería</small></div>
+            <div class="arq__rama grano"><span class="label">Talleres</span><h4>Crea tu propia joya</h4><p>Ven a un taller y haz tu pieza con tus propias manos. Te acompaño en cada paso, desde el diseño hasta el pulido.</p><small>Acción: Agendar taller → agenda</small></div>
+            <div class="arq__rama grano"><span class="label">A tu medida</span><h4>Pieza personalizada</h4><p>Diseño contigo una joya a partir de tu historia: una idea, un recuerdo o una piedra especial.</p><small>Acción: Agendar reunión → agenda</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Reglas</span><h3>Cómo se <em>nombra</em></h3></div>
+      <div class="blq__main">
+        <div class="cards">
+          <div class="card"><span class="label">Servicios</span><h4>Etiqueta + nombre</h4><p>Etiqueta en Inter mayúsculas (PIEZAS, TALLERES, A TU MEDIDA) y nombre en Playfair. Nunca un logo aparte para un servicio.</p></div>
+          <div class="card"><span class="label">Experiencia</span><h4><em>Crea tu propia joya</em></h4><p>Es el nombre de la experiencia de taller. Se escribe siempre igual, en sentido de frase (solo la primera mayúscula). En redes: “Morita · Crea tu propia joya”.</p><p class="mts"><span class="prop">Propuesta</span></p></div>
+          <div class="card"><span class="label">Piezas</span><h4>Tipo + nombre</h4><p>Ej.: “Anillo Junco”, “Arete Listón”. Los nombres actuales de la galería son provisionales hasta que Andrea los confirme.</p></div>
+          <div class="card"><span class="label">Colecciones</span><h4>Si llegan</h4><p>Una colección es un nombre en Playfair cursiva dentro de la marca (“Morita · <em>Nombre</em>”), no una submarca.</p><p class="mts"><span class="prop">Propuesta</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Cobranding</span><h3>Con <em>aliados</em></h3><p>Hoy no aplica. Si llega una colaboración (un espacio que recibe un taller, otro creador):</p><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="cobrand"><img src="assets/img/logo.svg" alt="Morita"><i></i><span>Logo del aliado</span></div>
+        <div class="reglas mt">
+          <ul><li>Los dos logos a la misma altura óptica, separados por un filete vertical de 1 px y con el área de protección de cada uno.</li><li>Morita a la izquierda en piezas propias; a la derecha cuando el aliado es el anfitrión.</li></ul>
+          <ul><li>Fondo marfil o bosque; ambos logos en un solo color cuando sea posible.</li><li>En texto: “Morita × Nombre” o “Taller Crea tu propia joya en Nombre”.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 VOZ Y TONO -->
+<section class="lam lam--oliva lino" id="voz" data-titulo="04 · Voz y tono">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">04</span>
+      <div class="lam__titles"><span class="label">Identidad verbal</span><h2>Voz <em>y tono</em></h2></div>
+      <p class="lam__intro">La voz es siempre la misma; el tono se ajusta al canal. Se toma de cómo ya escribe el sitio: frases cortas, cálidas, en segunda persona.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Personalidad</span><h3>Una artesana <em>que observa</em></h3><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="pares">
+          <div class="par"><h4>Cercana</h4><p><span>pero no</span>confianzuda ni empalagosa</p></div>
+          <div class="par"><h4>Poética</h4><p><span>pero no</span>rebuscada ni cursi</p></div>
+          <div class="par"><h4>Serena</h4><p><span>pero no</span>apagada ni distante</p></div>
+          <div class="par"><h4>Precisa</h4><p><span>pero no</span>técnica ni fría</p></div>
+          <div class="par"><h4>Atemporal</h4><p><span>pero no</span>anticuada ni solemne</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Estilo de redacción</span><h3>Cómo se <em>escribe</em></h3></div>
+      <div class="blq__main">
+        <div class="cards">
+          <div class="card"><span class="label">Persona</span><h4>Tú, siempre</h4><p>Se tutea. Andrea habla en primera persona cuando acompaña (“Te acompaño en cada paso”, “Diseño contigo”); la marca usa “nosotros” para invitar (“Cuéntanos tu historia”).</p></div>
+          <div class="card"><span class="label">Ritmo</span><h4>Frases cortas</h4><p>Una idea por frase. Párrafos de dos o tres líneas. Una frase con peso por pieza de comunicación, en cursiva.</p></div>
+          <div class="card"><span class="label">Forma</span><h4>Mayúsculas solo en etiquetas</h4><p>Títulos en sentido de frase. MAYÚSCULAS solo en etiquetas de Inter. Sin signos de exclamación dobles. Emojis: como mucho uno, y nunca en textos de la web.</p><p class="mts"><span class="prop">Propuesta</span></p></div>
+          <div class="card"><span class="label">Datos</span><h4>Escribir igual</h4><p>“plata 925” (no “.925” ni “plata esterlina”), “latón”, “hecha a mano”, “Crea tu propia joya”, “@morita.joyeria”.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Vocabulario</span><h3>Palabras <em>clave</em></h3></div>
+      <div class="blq__main">
+        <p class="label" style="color:var(--bosque-osc);margin-bottom:10px">Usamos</p>
+        <div class="chips"><span>historia</span><span>conversación</span><span>pieza</span><span>significado</span><span>hecha a mano</span><span>observar</span><span>escuchar</span><span>transformar</span><span>taller</span><span>acompañar</span><span>plata 925</span><span>latón</span><span>recuerdo</span><span>actual sin importar el año</span></div>
+        <p class="label" style="color:#6a5f5a;margin:22px 0 10px">Evitamos <span class="prop" style="margin-left:8px">Propuesta</span></p>
+        <div class="chips chips--no"><span>barato</span><span>oferta imperdible</span><span>tendencia del momento</span><span>lujo exclusivo</span><span>premium</span><span>bisutería</span><span>must-have</span><span>outfit</span><span>¡¡corre!!</span></div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Ejemplos</span><h3>Sí decimos / <em>no decimos</em></h3><p>Los ejemplos de “sí” vienen del sitio; los de “no” son contraejemplos inventados para mostrar el límite.</p></div>
+      <div class="blq__main">
+        <div class="sino">
+          <div class="si"><span class="label">Sí</span><p>Cada pieza nace de una historia y encuentra un nuevo significado en quien la lleva.</p></div>
+          <div class="no"><span class="label">No</span><p>¡Las joyas más trendy de la temporada!</p></div>
+          <div class="si"><span class="label">Sí</span><p>Ven a un taller y haz tu pieza con tus propias manos.</p></div>
+          <div class="no"><span class="label">No</span><p>Inscríbete YA, cupo limitadísimo.</p></div>
+          <div class="si"><span class="label">Sí</span><p>Cuéntanos tu historia. Escríbenos y sé parte de la conversación.</p></div>
+          <div class="no"><span class="label">No</span><p>Contáctanos para cotizar tu pedido.</p></div>
+          <div class="si"><span class="label">Sí</span><p>Joyas hechas a mano en plata 925 y latón, listas para empezar una conversación.</p></div>
+          <div class="no"><span class="label">No</span><p>Joyería premium de lujo exclusivo.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Tono por canal</span><h3>La misma voz, <em>distinto volumen</em></h3><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>Canal</th><th>Tono</th><th>Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><td>Sitio web</td><td>Sereno, editorial, pocas palabras.</td><td>“Una marca de joyería actual sin importar el año.”</td></tr>
+            <tr><td>Instagram</td><td>Cercano, visual, una historia por publicación.</td><td>“Esta pieza nació de mirar el agua. ¿Qué historia contaría en ti?”</td></tr>
+            <tr><td>Mensajes y correo</td><td>Cálido y claro; resuelve primero, adorna después.</td><td>“¡Hola! Gracias por escribir. Te cuento cómo funciona el taller…”</td></tr>
+            <tr><td>Empaque y tarjetas</td><td>Íntimo, una sola frase.</td><td>“Esta pieza nació de una historia. Ahora empieza la tuya.”</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE II ================= -->
+<section class="parte grano" aria-label="Parte II">
+  <div class="wrap">
+    <span class="label">Parte</span>
+    <div class="parte__num">II</div>
+    <h2>Identidad visual</h2>
+    <p>Logotipo, color, tipografía y recursos gráficos. Los archivos de esta parte son los mismos que usa el sitio.</p>
+    <div class="parte__fila"><span class="label">05 — 08</span><img src="assets/img/cadena-claro.svg" alt=""></div>
+  </div>
+</section>
+
+<!-- 05 LOGOTIPO -->
+<section class="lam" id="logotipo" data-titulo="05 · Logotipo e isotipo">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">05</span>
+      <div class="lam__titles"><span class="label">Identidad visual</span><h2>Logotipo <em>e isotipo</em></h2></div>
+      <p class="lam__intro">El logotipo está dibujado en Dream Avenue: la “o” es una cadena de eslabones. El isotipo es esa cadena, sola. Úsalos siempre desde los archivos SVG, nunca reescritos.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Versión principal</span><h3>Positivo <em>y negativo</em></h3><p>Tinta #2A2A2A sobre fondos claros; marfil #EFEEE7 sobre bosque o fotos oscuras.</p></div>
+      <div class="blq__main">
+        <div class="logos">
+          <figure class="lg"><div class="lg__box bg-marfil"><img src="assets/img/logo.svg" alt="Logotipo Morita en positivo"></div><figcaption><span>Positivo</span><span>logo.svg · sobre marfil, gris u oliva</span></figcaption></figure>
+          <figure class="lg"><div class="lg__box grano"><img src="assets/img/logo-claro.svg" alt="Logotipo Morita en negativo"></div><figcaption><span>Negativo</span><span>logo-claro.svg · sobre bosque</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Versiones secundarias</span><h3>Monocromático</h3><p>Una sola tinta para grabado, sellos, papel de color o impresión a una tinta. Solo en colores de la paleta con contraste suficiente.</p></div>
+      <div class="blq__main">
+        <div class="logos logos--3">
+          <figure class="lg"><div class="lg__box bg-marfil"><span class="mono c-bosque"></span></div><figcaption><span>Bosque</span><span>#586F6B sobre marfil</span></figcaption></figure>
+          <figure class="lg"><div class="lg__box bg-oliva"><span class="mono c-bosque-osc"></span></div><figcaption><span>Bosque profundo</span><span>#445850 sobre oliva</span></figcaption></figure>
+          <figure class="lg"><div class="lg__box bg-tinta"><span class="mono c-marfil"></span></div><figcaption><span>Marfil</span><span>#EFEEE7 sobre tinta</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Isotipo</span><h3>Una sola <em>cadena</em></h3><p>Por decisión de Andrea, el isotipo oficial es una sola cadena. Se usa como favicon, avatar, sello, cierre de textos y firma.</p></div>
+      <div class="blq__main">
+        <div class="logos logos--3">
+          <figure class="lg"><div class="lg__box lg__box--iso bg-marfil"><img src="assets/img/cadena.svg" alt="Isotipo de una cadena en positivo"></div><figcaption><span>Positivo</span><span>cadena.svg</span></figcaption></figure>
+          <figure class="lg"><div class="lg__box lg__box--iso grano"><img src="assets/img/cadena-claro.svg" alt="Isotipo de una cadena en negativo"></div><figcaption><span>Negativo</span><span>cadena-claro.svg</span></figcaption></figure>
+          <figure class="lg"><div class="lg__box bg-gris" style="gap:14px;display:flex;align-items:center;justify-content:center"><span style="width:64px;height:64px;border-radius:50%;background:var(--bosque);display:grid;place-items:center"><img src="assets/img/cadena-claro.svg" alt="" style="height:40px;width:auto"></span><img src="assets/img/cadena-icono.svg" alt="" style="width:32px;height:32px"><img src="assets/img/cadena-icono.svg" alt="" style="width:16px;height:16px"></div><figcaption><span>Ícono</span><span>cadena-icono.svg · avatar y favicon</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Área de protección</span><h3>El aire <em>también es logo</em></h3><p><b>X</b> = ancho de la cadena del logotipo. Deja al menos X libre alrededor del logotipo y media X alrededor del isotipo. Nada (texto, bordes, otros logos) entra en esa zona.</p><p><span class="prop">Medida propuesta</span></p></div>
+      <div class="blq__main">
+        <div class="proteccion">
+          <div class="prot"><div class="prot__zona" style="--x:clamp(26px,4.2vw,56px)"><span class="prot__x"></span><img src="assets/img/logo.svg" alt="Logotipo con su área de protección" style="width:min(360px,52vw)"></div></div>
+          <div class="prot"><div class="prot__zona" style="--x:clamp(14px,1.6vw,22px)"><span class="prot__x"></span><img src="assets/img/cadena.svg" alt="Isotipo con su área de protección" style="height:150px;width:auto"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Tamaños mínimos</span><h3>Que se <em>lea</em></h3><p>Por debajo, la cadena pierde sus eslabones. <span class="prop">Medidas propuestas</span></p></div>
+      <div class="blq__main">
+        <div class="minimos">
+          <div class="minimo"><div class="minimo__demo"><img src="assets/img/logo.svg" alt="" style="width:100px"><img src="assets/img/logo.svg" alt="" style="width:160px"></div><b>Logotipo</b><p>Pantalla: 100 px de ancho · Impreso: 25 mm de ancho. Grabado en metal: usar el isotipo.</p></div>
+          <div class="minimo"><div class="minimo__demo"><img src="assets/img/cadena-icono.svg" alt="" style="width:16px;height:16px"><img src="assets/img/cadena.svg" alt="" style="height:44px;width:auto"><img src="assets/img/cadena.svg" alt="" style="height:72px;width:auto"></div><b>Isotipo</b><p>Pantalla: 16 px (favicon, versión ícono) · Impreso: 6 mm de alto.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Usos incorrectos</span><h3>Lo que <em>no</em> se hace</h3></div>
+      <div class="blq__main">
+        <div class="incorrectos">
+          <figure class="inc"><div class="inc__box bg-marfil"><img src="assets/img/logo.svg" alt="" style="transform:scaleX(1.45) scaleY(.8)"></div><p><b>No</b>Deformar ni estirar.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><img src="assets/img/logo.svg" alt="" style="transform:rotate(-14deg)"></div><p><b>No</b>Rotar ni inclinar.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><span class="mono" style="background:#B0533C"></span></div><p><b>No</b>Usar colores fuera de la paleta.</p></figure>
+          <figure class="inc"><div class="inc__box" style="background:var(--rosa)"><img src="assets/img/logo.svg" alt=""></div><p><b>No</b>Poner el rosa claro #DDD5D0 de fondo.</p></figure>
+          <figure class="inc"><div class="inc__box bg-piedra"><span class="mono" style="background:var(--salvia)"></span></div><p><b>No</b>Combinar tonos sin contraste (salvia sobre piedra, 1.7:1).</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><img src="assets/img/logo.svg" alt="" style="filter:drop-shadow(4px 5px 3px rgba(0,0,0,.45))"></div><p><b>No</b>Añadir sombras, brillos o efectos.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><span style="font:400 2.6rem/1 var(--serif);position:relative;z-index:1">morita.</span></div><p><b>No</b>Reescribir el nombre con otra tipografía.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><img class="abs-c" src="assets/img/monograma.svg" alt="" style="height:80%"></div><p><b>No</b>Usar el monograma de dos cadenas como isotipo: ya no se usa.</p></figure>
+          <figure class="inc"><div class="inc__box" style="padding:0"><img src="assets/fotos/vida-02.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><img src="assets/img/logo.svg" alt="" style="position:relative;width:72%"></div><p><b>No</b>Ponerlo sobre fotos con mucho detalle sin una zona limpia.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><img src="assets/img/logo.svg" alt="" style="width:100%;position:relative;z-index:1"><span style="position:absolute;inset:18% 6%;border:2px solid var(--tinta);border-radius:10px"></span></div><p><b>No</b>Encerrarlo en marcos o cajas.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil"><img src="assets/img/logo.svg" alt="" style="opacity:.3"></div><p><b>No</b>Bajar su opacidad como marca de agua.</p></figure>
+          <figure class="inc"><div class="inc__box bg-marfil" style="display:flex;gap:6%;align-items:center;justify-content:center"><img src="assets/img/cadena.svg" alt="" style="width:auto;height:62%"><img src="assets/img/logo.svg" alt="" style="width:58%"></div><p><b>No</b>Juntar el isotipo y el logotipo en un mismo bloque: la cadena ya está en la “o”.</p></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 COLOR -->
+<section class="lam lam--gris" id="color" data-titulo="06 · Color">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">06</span>
+      <div class="lam__titles"><span class="label">Identidad visual</span><h2>Color</h2></div>
+      <p class="lam__intro">Una paleta de verdes grisáceos y neutros cálidos, como el lino, la seda y las hojas del brand book original. El marfil manda; el bosque da carácter.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Primarios</span><h3>Marfil, bosque <em>y tinta</em></h3></div>
+      <div class="blq__main">
+        <div class="paleta">
+          <div class="sw sw--p"><div class="sw__chip" style="background:#EFEEE7"><span class="label">Fondo principal</span><b>Marfil</b></div>
+            <dl><dt>HEX</dt><dd>#EFEEE7</dd><dt>RGB</dt><dd>239 · 238 · 231</dd><dt>CMYK</dt><dd>0 · 0 · 3 · 6</dd><dt>Pantone</dt><dd>9224 C*</dd></dl></div>
+          <div class="sw sw--p"><div class="sw__chip grano" style="color:var(--marfil)"><span class="label">Color de marca</span><b>Bosque</b></div>
+            <dl><dt>HEX</dt><dd>#586F6B</dd><dt>RGB</dt><dd>88 · 111 · 107</dd><dt>CMYK</dt><dd>21 · 0 · 4 · 56</dd><dt>Pantone</dt><dd>5487 C*</dd></dl></div>
+          <div class="sw sw--p"><div class="sw__chip" style="background:#2A2A2A;color:var(--marfil)"><span class="label">Texto</span><b>Tinta</b></div>
+            <dl><dt>HEX</dt><dd>#2A2A2A</dd><dt>RGB</dt><dd>42 · 42 · 42</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 84</dd><dt>Pantone</dt><dd>426 C*</dd></dl></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Secundarios</span><h3>Neutros <em>y verdes</em></h3><p>Para fondos alternos de sección, paneles y detalles.</p></div>
+      <div class="blq__main">
+        <div class="paleta">
+          <div class="sw sw--s"><div class="sw__chip" style="background:#D6D8C4"><span class="label">Fondo alterno</span><b>Oliva claro</b></div>
+            <dl><dt>HEX</dt><dd>#D6D8C4</dd><dt>RGB</dt><dd>214 · 216 · 196</dd><dt>CMYK</dt><dd>1 · 0 · 9 · 15</dd><dt>Pantone</dt><dd>7534 C*</dd></dl></div>
+          <div class="sw sw--s"><div class="sw__chip" style="background:#E2E2DE"><span class="label">Portada web</span><b>Gris claro</b></div>
+            <dl><dt>HEX</dt><dd>#E2E2DE</dd><dt>RGB</dt><dd>226 · 226 · 222</dd><dt>CMYK</dt><dd>0 · 0 · 2 · 11</dd><dt>Pantone</dt><dd>Cool Gray 1 C*</dd></dl></div>
+          <div class="sw sw--s"><div class="sw__chip" style="background:#B8B8AA"><span class="label">Panel plata</span><b>Piedra</b></div>
+            <dl><dt>HEX</dt><dd>#B8B8AA</dd><dt>RGB</dt><dd>184 · 184 · 170</dd><dt>CMYK</dt><dd>0 · 0 · 8 · 28</dd><dt>Pantone</dt><dd>413 C*</dd></dl></div>
+          <div class="sw sw--s"><div class="sw__chip" style="background:#7F9183"><span class="label">Acento</span><b>Salvia</b></div>
+            <dl><dt>HEX</dt><dd>#7F9183</dd><dt>RGB</dt><dd>127 · 145 · 131</dd><dt>CMYK</dt><dd>12 · 0 · 10 · 43</dd><dt>Pantone</dt><dd>5625 C*</dd></dl></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Uso restringido</span><h3>Rosa claro, <em>nunca de fondo</em></h3><p>Está en el brand book original, pero a Andrea no le gusta como fondo. Solo en detalles pequeños: un filete, un papel de seda, el interior de un empaque.</p></div>
+      <div class="blq__main">
+        <div class="paleta">
+          <div class="sw sw--s sw--rosa"><div class="sw__chip"><span class="label">Solo detalles</span><b>Rosa claro</b></div>
+            <dl><dt>HEX</dt><dd>#DDD5D0</dd><dt>RGB</dt><dd>221 · 213 · 208</dd><dt>CMYK</dt><dd>0 · 4 · 6 · 13</dd><dt>Pantone</dt><dd>7604 C*</dd></dl></div>
+          <div class="sw sw--s"><div class="sw__chip" style="background:#445850;color:var(--marfil)"><span class="label">Digital · etiquetas</span><b>Bosque profundo</b></div>
+            <dl><dt>HEX</dt><dd>#445850</dd><dt>RGB</dt><dd>68 · 88 · 80</dd><dt>CMYK</dt><dd>23 · 0 · 9 · 65</dd><dt>Uso</dt><dd>Texto pequeño en verde</dd></dl></div>
+          <div class="sw sw--s"><div class="sw__chip" style="background:#2E3836;color:var(--marfil)"><span class="label">Digital · galería</span><b>Lienzo</b></div>
+            <dl><dt>HEX</dt><dd>#2E3836</dd><dt>RGB</dt><dd>46 · 56 · 54</dd><dt>CMYK</dt><dd>18 · 0 · 4 · 78</dd><dt>Uso</dt><dd>Fondo de la galería web</dd></dl></div>
+        </div>
+        <p class="nota mt">Bosque profundo y lienzo son tonos derivados del bosque que ya usa el sitio (variables <code>--bosque-osc</code> y <code>--lienzo</code>); no son colores nuevos de marca.</p>
+        <p class="nota mts"><b>* Pantone aproximado, validar con guía Pantone física antes de imprimir.</b> Las equivalencias Pantone se eligieron a ojo a partir del HEX. Los valores CMYK son una conversión matemática directa desde RGB: para imprenta, pedir prueba de color con el perfil del impresor (p. ej. FOGRA39 o GRACoL).</p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Proporción</span><h3>Cuánto de <em>cada uno</em></h3><p>Proporción recomendada en una pieza de comunicación o en una página. <span class="prop">Propuesta</span></p></div>
+      <div class="blq__main">
+        <div class="proporcion">
+          <div style="flex:45;background:#EFEEE7"><span>45 %</span>Marfil</div>
+          <div style="flex:18;background-color:#586F6B;color:#EFEEE7"><span>18 %</span>Bosque</div>
+          <div style="flex:12;background:#D6D8C4"><span>12 %</span>Oliva</div>
+          <div style="flex:10;background:#E2E2DE"><span>10 %</span>Gris</div>
+          <div style="flex:7;background:#B8B8AA"><span>7 %</span>Piedra</div>
+          <div style="flex:5;background:#2A2A2A;color:#EFEEE7"><span>5 %</span>Tinta</div>
+          <div style="flex:3;background:#7F9183"><span>3 %</span></div>
+        </div>
+        <p class="nota mts">Tinta = texto. Salvia (3 %) solo en acentos: comillas, detalles, iconos. Rosa claro: menos de 1 %, nunca en fondos.</p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Accesibilidad</span><h3>Contraste <em>WCAG 2.1</em></h3><p>Ratios calculados con la fórmula de luminancia relativa de WCAG. AA texto normal ≥ 4.5 · AA texto grande (≥ 24 px, o 19 px en negrita) ≥ 3 · AAA ≥ 7.</p></div>
+      <div class="blq__main">
+        <div class="contraste">
+          <div class="cr"><div class="cr__demo" style="background:#EFEEE7;color:#2A2A2A"><b>Aa</b><small>Tinta sobre marfil</small></div><div class="cr__dat"><strong>12.34 : 1</strong><span class="nivel nivel--aaa">AAA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#E2E2DE;color:#2A2A2A"><b>Aa</b><small>Tinta sobre gris</small></div><div class="cr__dat"><strong>11.05 : 1</strong><span class="nivel nivel--aaa">AAA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#D6D8C4;color:#2A2A2A"><b>Aa</b><small>Tinta sobre oliva</small></div><div class="cr__dat"><strong>9.90 : 1</strong><span class="nivel nivel--aaa">AAA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#B8B8AA;color:#2A2A2A"><b>Aa</b><small>Tinta sobre piedra</small></div><div class="cr__dat"><strong>7.16 : 1</strong><span class="nivel nivel--aaa">AAA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#2E3836;color:#EFEEE7"><b>Aa</b><small>Marfil sobre lienzo</small></div><div class="cr__dat"><strong>10.41 : 1</strong><span class="nivel nivel--aaa">AAA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#EFEEE7;color:#445850"><b>Aa</b><small>Bosque profundo sobre marfil</small></div><div class="cr__dat"><strong>6.55 : 1</strong><span class="nivel nivel--aa">AA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#D6D8C4;color:#445850"><b>Aa</b><small>Bosque profundo sobre oliva</small></div><div class="cr__dat"><strong>5.25 : 1</strong><span class="nivel nivel--aa">AA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#586F6B;color:#EFEEE7"><b>Aa</b><small>Marfil sobre bosque</small></div><div class="cr__dat"><strong>4.63 : 1</strong><span class="nivel nivel--aa">AA</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#D6D8C4;color:#586F6B"><b>Aa</b><small>Bosque sobre oliva</small></div><div class="cr__dat"><strong>3.71 : 1</strong><span class="nivel nivel--g">AA grande</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#7F9183;color:#2A2A2A"><b>Aa</b><small>Tinta sobre salvia</small></div><div class="cr__dat"><strong>4.29 : 1</strong><span class="nivel nivel--g">AA grande</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#EFEEE7;color:#7F9183"><b>Aa</b><small>Salvia sobre marfil</small></div><div class="cr__dat"><strong>2.87 : 1</strong><span class="nivel nivel--no">Decorativo</span></div></div>
+          <div class="cr"><div class="cr__demo" style="background:#B8B8AA;color:#586F6B"><b>Aa</b><small>Bosque sobre piedra</small></div><div class="cr__dat"><strong>2.69 : 1</strong><span class="nivel nivel--no">No usar</span></div></div>
+        </div>
+        <p class="nota mt">Regla práctica: texto pequeño en verde → bosque profundo #445850. El bosque #586F6B se usa como fondo con texto marfil (4.63:1, AA) o en titulares grandes. La salvia nunca para texto: solo comillas, iconos y detalles. El grano de las superficies bosque es muy sutil y no cambia el ratio de forma apreciable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TIPOGRAFÍA -->
+<section class="lam" id="tipografia" data-titulo="07 · Tipografía">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">07</span>
+      <div class="lam__titles"><span class="label">Identidad visual</span><h2>Tipo<em>grafía</em></h2></div>
+      <p class="lam__intro">Tres voces: Dream Avenue para el nombre, Playfair Display para contar, Inter para señalar. Los valores de este capítulo son los del CSS del sitio.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Familias</span><h3>Tres <em>papeles</em></h3></div>
+      <div class="blq__main">
+        <div class="especimen">
+          <div class="esp"><span class="label" style="color:var(--bosque-osc)">Logotipo</span><div class="esp__logo"><img src="assets/img/logo.svg" alt="Muestra de Dream Avenue en el logotipo"></div><h4>Dream Avenue</h4><p>Solo en el logotipo, y siempre como archivo SVG. No se usa para escribir títulos ni textos.</p></div>
+          <div class="esp"><span class="label" style="color:var(--bosque-osc)">Texto y titulares</span><div class="esp__aa">A<em>a</em></div><h4>Playfair Display</h4><p class="esp__abc">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Ññ Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789 <em>cursiva para la palabra que importa</em></p><p>Regular 400 y Medium 500, con cursiva. Google Fonts, licencia libre (OFL).</p></div>
+          <div class="esp"><span class="label" style="color:var(--bosque-osc)">Etiquetas y botones</span><div class="esp__aa esp__aa--sans">Aa</div><h4>Inter</h4><p class="esp__abc esp__abc--sans">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789<br><span class="label">Etiqueta espaciada</span></p><p>Medium 500 y SemiBold 600, en mayúsculas con espaciado amplio. Google Fonts, licencia libre (OFL).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Jerarquía</span><h3>Escala <em>web</em></h3><p>Tamaños fluidos (<code style="font:500 .8rem ui-monospace,monospace">clamp</code>): crecen con la pantalla entre el mínimo y el máximo. 1 rem = 16 px.</p></div>
+      <div class="blq__main">
+        <div class="jer">
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Título de sección</dd><dt>Fuente</dt><dd>Playfair 400 · cursiva en bosque para el énfasis</dd><dt>Tamaño</dt><dd>45 → 83 px (2.8–5.2 rem)</dd><dt>Interlínea</dt><dd>1.0 · tracking −0.02 em</dd></dl><div class="muestra t-h2">Donde todo <em style="color:var(--bosque)">comienza</em></div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Frase de portada</dd><dt>Fuente</dt><dd>Playfair 400</dd><dt>Tamaño</dt><dd>32 → 59 px (2–3.7 rem)</dd><dt>Interlínea</dt><dd>1.08 · tracking −0.01 em</dd></dl><div class="muestra t-display">Una marca de joyería actual <em style="color:var(--bosque)">sin importar el año.</em></div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Título de bloque (H3)</dd><dt>Fuente</dt><dd>Playfair 400</dd><dt>Tamaño</dt><dd>43 → 67 px (2.7–4.2 rem)</dd><dt>Interlínea</dt><dd>1.0 · tracking −0.015 em</dd></dl><div class="muestra t-h3">Plata <em>925</em></div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Cita destacada</dd><dt>Fuente</dt><dd>Playfair 400 cursiva · bosque profundo</dd><dt>Tamaño</dt><dd>30 → 43 px (1.9–2.7 rem)</dd><dt>Interlínea</dt><dd>1.18</dd></dl><div class="muestra t-cita">Porque cada pieza nace de una historia.</div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Entradilla</dd><dt>Fuente</dt><dd>Playfair 400</dd><dt>Tamaño</dt><dd>21 → 26 px (1.3–1.6 rem)</dd><dt>Interlínea</dt><dd>1.45</dd></dl><div class="muestra t-lead">Morita nace en un salón de clases, durante una materia de joyería en la universidad.</div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Texto corrido</dd><dt>Fuente</dt><dd>Playfair 400</dd><dt>Tamaño</dt><dd>17 px (1.0625 rem)</dd><dt>Interlínea</dt><dd>1.65 · máx. 46–60 caracteres por línea</dd></dl><div class="muestra t-body">Plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Etiqueta</dd><dt>Fuente</dt><dd>Inter 600 · MAYÚSCULAS</dd><dt>Tamaño</dt><dd>11.5 px (0.72 rem)</dd><dt>Interlínea</dt><dd>1.3 · espaciado +0.24 em</dd></dl><div class="muestra t-label">Fundadora de Morita</div></div>
+          <div class="jer__row"><dl><dt>Uso</dt><dd>Botón</dd><dt>Fuente</dt><dd>Inter 600 · MAYÚSCULAS</dd><dt>Tamaño</dt><dd>11.5 px · alto mínimo 50 px</dd><dt>Interlínea</dt><dd>1 · espaciado +0.2 em · filete 1 px</dd></dl><div class="muestra"><span class="t-btn">Explorar piezas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Impresos</span><h3>Escala <em>en papel</em></h3><p><span class="prop">Propuesta · por validar con Andrea</span></p></div>
+      <div class="blq__main">
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>Nivel</th><th>Fuente</th><th>Tamaño</th><th>Interlínea</th><th>Espaciado</th></tr></thead>
+          <tbody>
+            <tr><td>Título</td><td>Playfair Regular</td><td>28–40 pt</td><td>100–110 %</td><td>−10 a −20</td></tr>
+            <tr><td>Subtítulo / cita</td><td>Playfair Italic</td><td>14–20 pt</td><td>120 %</td><td>0</td></tr>
+            <tr><td>Texto</td><td>Playfair Regular</td><td>9.5–11 pt</td><td>150–160 %</td><td>0</td></tr>
+            <tr><td>Etiqueta</td><td>Inter SemiBold, mayúsculas</td><td>6.5–8 pt</td><td>130 %</td><td>+200 a +240</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Sustitución</span><h3>Cuando no <em>están</em></h3><p>Las fuentes de respaldo de la web son las del CSS del sitio.</p></div>
+      <div class="blq__main">
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>Dónde</th><th>Playfair Display →</th><th>Inter →</th><th>Nota</th></tr></thead>
+          <tbody>
+            <tr><td>Sitio web</td><td>Georgia, serif</td><td>Helvetica Neue, Arial, sans-serif</td><td>Cargadas desde Google Fonts; los respaldos están en el CSS.</td></tr>
+            <tr><td>Canva</td><td>Playfair Display</td><td>Inter</td><td>Las dos están en Canva: no hace falta sustituir.</td></tr>
+            <tr><td>Google Docs / Slides</td><td>Playfair Display</td><td>Inter</td><td>Disponibles desde “Más fuentes”.</td></tr>
+            <tr><td>Word / PowerPoint</td><td>Georgia</td><td>Arial</td><td>Instalar Playfair Display e Inter (Google Fonts) si el documento se va a compartir editable; si no, exportar a PDF.</td></tr>
+            <tr><td>Firma de correo</td><td>Georgia</td><td>Arial</td><td>Los clientes de correo no cargan fuentes web.</td></tr>
+            <tr><td>Logotipo</td><td colspan="2">No se sustituye nunca</td><td>Usar siempre logo.svg / logo-claro.svg (o un PNG exportado de ellos).</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RECURSOS -->
+<section class="lam lam--oliva lino" id="recursos" data-titulo="08 · Recursos gráficos">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">08</span>
+      <div class="lam__titles"><span class="label">Identidad visual</span><h2>Recursos <em>gráficos</em></h2></div>
+      <p class="lam__intro">Fotografía, texturas, arcos, filetes, iconos y movimiento: los elementos que hacen que una pieza se vea Morita aunque no lleve el logo.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Fotografía · Estudio</span><h3>La pieza, <em>sola</em></h3><p>Fondo marfil cálido, luz suave y difusa, sombra leve, la pieza centrada con mucho aire. Para la galería, fichas y catálogo.</p></div>
+      <div class="blq__main">
+        <div class="fotos f-estudio">
+          <figure><img src="assets/fotos/estudio-01.jpg" alt="Collar con dije de pez y perla sobre fondo de estudio"></figure>
+          <figure><img src="assets/fotos/estudio-04.jpg" alt="Anillo con piedra oval sobre fondo de estudio"></figure>
+          <figure><img src="assets/fotos/estudio-05.jpg" alt="Dije en forma de hoja con piedra roja sobre fondo de estudio"></figure>
+          <figure><img src="assets/fotos/estudio-11.jpg" alt="Arete de lámina plegada sobre fondo de estudio"></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Fotografía · En uso</span><h3>La pieza <em>y su historia</em></h3><p>Luz natural, materia real: agua, piedra, agave, tallos, piel y tela. Encuadre cercano. El entorno cuenta de dónde viene la pieza.</p></div>
+      <div class="blq__main">
+        <div class="fotos f-vida">
+          <figure><img src="assets/fotos/vida-01.jpg" alt="Dije de pez reflejado sobre el agua"></figure>
+          <figure><img src="assets/fotos/vida-11.jpg" alt="Arete de plata sobre una hoja de agave"></figure>
+          <figure><img src="assets/fotos/vida-10.jpg" alt="Anillo de latón en un tallo verde"></figure>
+          <figure><img src="assets/fotos/vida-08.jpg" alt="Collar de estrella de mar puesto"></figure>
+          <figure><img src="assets/fotos/vida-02.jpg" alt="Aretes y anillo ondulados sobre piedra"></figure>
+        </div>
+        <div class="reglas mt">
+          <div><h4 class="label">Sí</h4><ul><li>Luz natural de día; sombras suaves.</li><li>Colores reales del metal: plata fría, latón cálido.</li><li>Fondos de la paleta o de la naturaleza (verdes, piedra, lino).</li><li>Vertical 4:5 para redes y web.</li></ul></div>
+          <div class="no"><h4 class="label" style="color:#6a5f5a">No</h4><ul><li>Filtros saturados o virados.</li><li>Flash directo y reflejos duros.</li><li>Blanco puro y frío de fondo.</li><li>Fondos rosas (regla del rosa claro).</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Texturas</span><h3>Grano <em>y lino</em></h3><p>Dos texturas SVG muy sutiles, generadas por código (pesan menos de 2 KB). Inspiradas en los materiales del brand book original: lino, seda y hojas tropicales.</p></div>
+      <div class="blq__main">
+        <div class="texturas">
+          <div class="tx"><div class="tx__m grano" style="background-size:240px"></div><p><b>grano.svg</b>Sobre bosque: portadas, tarjetas de servicio, empaques.</p></div>
+          <div class="tx"><div class="tx__m lino" style="background-color:var(--marfil);background-size:320px"></div><p><b>lino.svg</b>Sobre marfil u oliva: materiales, servicios.</p></div>
+          <div class="tx"><div class="tx__m" style="background-image:url('assets/inspiracion/lino.jpg')"></div><p><b>Inspiración</b>Lino</p></div>
+          <div class="tx"><div class="tx__m" style="background-image:url('assets/inspiracion/seda.jpg')"></div><p><b>Inspiración</b>Seda</p></div>
+          <div class="tx"><div class="tx__m" style="background-image:url('assets/inspiracion/hojas.jpg')"></div><p><b>Inspiración</b>Hojas tropicales</p></div>
+        </div>
+        <p class="nota mts">Las tres imágenes de inspiración vienen del brand book original (página “Materiales”). Son referencia de ambiente, no fotos de producto.</p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Arcos</span><h3>La ventana <em>de la pieza</em></h3><p>Fotos con la parte superior en medio punto (<code style="font:500 .8rem ui-monospace,monospace">border-radius: 999px 999px 0 0</code>), proporción 3:4. Una por composición, para materiales e historias.</p></div>
+      <div class="blq__main">
+        <div class="arcos">
+          <div class="arco"><div class="arco__f"><img src="assets/fotos/vida-11.jpg" alt="" style="object-position:60% 0%"></div><p>Plata 925 · sobre piedra</p></div>
+          <div class="arco"><div class="arco__f"><img src="assets/fotos/vida-10.jpg" alt="" style="object-position:40% 40%"></div><p>Latón · sobre oliva</p></div>
+          <div class="arco"><div class="arco__esq">Medio punto<br>3 : 4<br>sin borde ni sombra</div><p>Construcción</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Iconos y filetes</span><h3>Una línea <em>fina</em></h3><p>Iconos de línea en retícula de 24, trazo 1.4, sin relleno, color del texto. Filetes de 1 px organizan la página como una lámina de catálogo.</p></div>
+      <div class="blq__main">
+        <div class="iconos">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Flecha</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 9l6 6 6-6"/></svg><span>Desplegar</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span>Correo</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20V4M6 14l6 6 6-6"/></svg><span>Bajar</span></div>
+          <div class="ico"><img class="abs-c" src="assets/img/cadena.svg" alt="" style="height:50%"><span>Isotipo</span></div>
+        </div>
+        <div class="filetes mt">
+          <div><span>1 px · tinta 100 %</span><i></i></div>
+          <div><span>1 px · tinta 25–30 %</span><i style="opacity:.28"></i></div>
+          <div><span>1 px · marfil 35 % (sobre bosque)</span><i style="background:var(--bosque);height:14px;background-image:linear-gradient(rgba(239,238,231,.35),rgba(239,238,231,.35));background-size:100% 1px;background-repeat:no-repeat;background-position:0 50%"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Movimiento web</span><h3>Revelar, <em>no saltar</em></h3><p>Lento y suave: 0.8–1.4 s, curva <code style="font:500 .78rem ui-monospace,monospace">cubic-bezier(.22,.61,.36,1)</code>. Si la persona pidió reducir movimiento en su dispositivo, todo aparece quieto.</p></div>
+      <div class="blq__main">
+        <div class="mov anim">
+          <div class="card"><div class="mov__demo grano d-firma"><img src="assets/img/logo-claro.svg" alt=""></div><span class="label mts" style="display:block">Firma del logo</span><p>El logo de la portada se revela de izquierda a derecha con borde difuminado · 1.4 s.</p></div>
+          <div class="card"><div class="mov__demo d-palabras"><div><span style="--i:0">Donde</span><span style="--i:1">todo</span><span style="--i:2"><em style="color:var(--bosque)">comienza</em></span></div></div><span class="label mts" style="display:block">Palabra por palabra</span><p>Titulares clave: cada palabra sube y se enfoca (desenfoque de 6 px a 0), 70 ms entre palabras.</p></div>
+          <div class="card"><div class="mov__demo"><div class="d-lamina"><img src="assets/fotos/estudio-04.jpg" alt=""></div></div><span class="label mts" style="display:block">La lámina se abre</span><p>Las fotos se descubren de abajo hacia arriba y se asientan con un zoom de 1.14 a 1 · 1.3–1.9 s.</p></div>
+          <div class="card"><div class="mov__demo d-sube"><span>Así nace cada pieza</span></div><span class="label mts" style="display:block">Aparición</span><p>Textos: suben 22 px mientras aparecen · 1.1 s. Fotos en arco: paralaje suave al desplazarse (8 %).</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTE III ================= -->
+<section class="parte grano" aria-label="Parte III">
+  <div class="wrap">
+    <span class="label">Parte</span>
+    <div class="parte__num">III</div>
+    <h2>Aplicaciones y gestión</h2>
+    <p>La marca puesta en uso: redes, papelería, empaque, web y textos listos para copiar. Al final, cómo se mantiene al día este manual.</p>
+    <div class="parte__fila"><span class="label">09 — 13</span><img src="assets/img/cadena-claro.svg" alt=""></div>
+  </div>
+</section>
+
+<!-- 09 APLICACIONES -->
+<section class="lam" id="aplicaciones" data-titulo="09 · Aplicaciones">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">09</span>
+      <div class="lam__titles"><span class="label">Aplicaciones</span><h2>La marca <em>en uso</em></h2></div>
+      <p class="lam__intro">Maquetas dibujadas con los archivos reales de la marca. Son referencia de diseño: los textos son los del sitio y no se inventan precios, fechas ni teléfonos.</p>
+    </header>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Redes sociales</span><h3>Instagram: <em>post y story</em></h3><p>Post vertical 1080 × 1350 (4:5) y story 1080 × 1920 (9:16). Deja libres 250 px arriba y abajo en stories para la interfaz.</p></div>
+      <div class="blq__main">
+        <div class="mock-esc mock-esc--oliva">
+          <div class="ig-fila">
+            <div class="ig sombra">
+              <div class="ig__top"><span class="ig__av grano"><img src="assets/img/cadena-claro.svg" alt=""></span>morita.joyeria</div>
+              <div class="cq"><div class="post post-a lino"><div class="arco__f"><img src="assets/fotos/vida-11.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:60% 0%"></div><p>Cada pieza nace de una historia.</p><small>Plata 925 · Hecha a mano</small></div></div>
+              <div class="ig__bot"><div class="ig__iconos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 3L3 10l7 3 3 7z"/></svg></div><b>morita.joyeria</b> Así nace cada pieza: de observar, escuchar y transformar vivencias.</div>
+            </div>
+            <div class="ig sombra">
+              <div class="ig__top"><span class="ig__av grano"><img src="assets/img/cadena-claro.svg" alt=""></span>morita.joyeria</div>
+              <div class="cq"><div class="post post-b grano"><small>Misión</small><p>Busca ser un <em>iniciador de conversaciones</em> contando historias compartidas como personales.</p><div class="pie"><span>@morita.joyeria</span><img src="assets/img/cadena-claro.svg" alt=""></div></div></div>
+              <div class="ig__bot"><div class="ig__iconos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 3L3 10l7 3 3 7z"/></svg></div><b>morita.joyeria</b> Una marca de joyería actual sin importar el año.</div>
+            </div>
+            <div class="telefono sombra"><div class="cq"><div class="story"><img src="assets/fotos/vida-08.jpg" alt=""><span class="story__barra"></span><img class="story__logo" src="assets/img/logo-claro.svg" alt=""><div class="story__card lino"><small>Talleres</small><h4>Crea tu <em>propia joya</em></h4><p>Ven a un taller y haz tu pieza con tus propias manos.</p><a>Agenda tu lugar <span>→</span></a></div></div></div></div>
+          </div>
+        </div>
+        <p class="mock-pie"><span>Post de pieza · Post de frase · Story de taller</span><span>Avatar: isotipo marfil sobre bosque con grano</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Presentación</span><h3>Diapositivas <em>16:9</em></h3><p>Portada en bosque con grano; interiores en marfil con un arco de foto. Para propuestas a espacios, ferias o aliados.</p></div>
+      <div class="blq__main">
+        <div class="mock-esc">
+          <div class="slides">
+            <div class="cq"><div class="slide slide-1 grano sombra"><img class="l" src="assets/img/logo-claro.svg" alt=""><div><small>Talleres</small><p>Crea tu <em>propia joya</em></p></div><div class="pie"><span>Morita</span><span>morita.joyeria@gmail.com</span></div></div></div>
+            <div class="cq"><div class="slide slide-2 lino sombra"><div><small>Materiales</small><h4>Plata <em>925</em></h4><p>Plata de ley: 92.5 % plata pura y 7.5 % de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</p><p class="cuid">Guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</p></div><div class="arco__f"><img src="assets/fotos/vida-11.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:60% 0%"></div><div class="pie"><img src="assets/img/logo.svg" alt=""><span>02</span></div></div></div>
+          </div>
+        </div>
+        <p class="mock-pie"><span>Portada · Interior</span><span>Playfair + Inter; en PowerPoint sustituir por Georgia + Arial</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Correo</span><h3>Firma <em>de correo</em></h3><p>Georgia y Arial (seguras en cualquier cliente de correo). Isotipo como PNG a doble resolución, 56 px de alto. Sin frases extra ni banners.</p></div>
+      <div class="blq__main">
+        <div class="mock-esc mock-esc--piedra">
+          <div class="correo sombra">
+            <div class="correo__cab"><i></i><i></i><i></i></div>
+            <div class="correo__campos"><b>De:</b> Andrea de la Peña &lt;morita.joyeria@gmail.com&gt;<br><b>Asunto:</b> Tu pieza personalizada</div>
+            <div class="correo__cuerpo">
+              <p>Hola:</p>
+              <p style="margin-top:10px">Gracias por contarme tu historia. Te escribo para que agendemos una reunión y empecemos a diseñar tu pieza.</p>
+              <div class="firma-mail">
+                <img src="assets/img/cadena.svg" alt="Morita">
+                <span class="rule"></span>
+                <div><div class="nm">Andrea de la Peña</div><div class="rol">Fundadora de Morita</div><div class="dat"><a href="mailto:morita.joyeria@gmail.com">morita.joyeria@gmail.com</a><br><a href="https://www.instagram.com/morita.joyeria/">@morita.joyeria</a> · <a href="https://moritajoyeria.github.io/morita/">moritajoyeria.github.io/morita</a></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Papelería</span><h3>Tarjeta <em>de presentación</em></h3><p>90 × 50 mm. Frente bosque con el logo en marfil; reverso marfil. Papel de algodón o con textura de lino, sin brillo. Teléfono solo si Andrea decide incluirlo.</p></div>
+      <div class="blq__main">
+        <div class="mock-esc mock-esc--oliva">
+          <div class="papel">
+            <div class="cq"><div class="tarjeta tarjeta--f grano sombra rot-a"><img src="assets/img/logo-claro.svg" alt=""></div></div>
+            <div class="cq"><div class="tarjeta tarjeta--r lino sombra rot-b"><div><div class="nm">Andrea de la Peña</div><div class="rol">Fundadora de Morita</div></div><div class="dat">morita.joyeria@gmail.com<br>@morita.joyeria<br>moritajoyeria.github.io/morita</div><img class="iso" src="assets/img/cadena.svg" alt=""></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Etiqueta de joya</span><h3>Tag <em>colgante</em></h3><p>35 × 70 mm, con hilo de algodón crudo. Frente: isotipo. Reverso: material y nombre de la pieza escrito a mano.</p></div>
+      <div class="blq__main">
+        <div class="mock-esc" style="--fondo:var(--gris)">
+          <div class="tags">
+            <div class="cq"><div class="tag tag-f lino sombra"><img src="assets/img/cadena.svg" alt=""><small>Morita</small></div></div>
+            <svg class="hilo" viewBox="0 0 60 200" fill="none" stroke="#B8B8AA" stroke-width="1.4" aria-hidden="true"><path d="M2 30 C 30 10, 40 70, 30 100 S 20 180, 58 170"/></svg>
+            <div class="cq"><div class="tag tag-r grano sombra"><small>Plata 925</small><b>Hecha a mano</b><p>Cada pieza nace de una historia.</p><span class="lin">Pieza</span><span class="lin">Material</span></div></div>
+          </div>
+        </div>
+        <p class="mock-pie"><span>Frente · Reverso</span><span>En latón: cambiar “Plata 925” por “Latón”</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Empaque</span><h3>Caja, bolsa <em>y sello</em></h3><p>Caja rígida en bosque con logo marfil (estampado o serigrafía a una tinta). Bolsa de papel marfil con asas de algodón. Sello del isotipo para cerrar el papel de seda (aquí sí cabe el rosa claro, como detalle interior).</p></div>
+      <div class="blq__main">
+        <div class="mock-esc">
+          <div class="empaque">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Caja de joyería verde bosque con el logo en marfil">
+              <defs><pattern id="gr" width="120" height="120" patternUnits="userSpaceOnUse"><image href="assets/img/grano.svg" width="120" height="120"/></pattern></defs>
+              <ellipse cx="200" cy="268" rx="170" ry="14" fill="rgba(42,42,42,.12)"/>
+              <path d="M30 120 L200 190 L200 268 L30 198 Z" fill="#4B605C"/>
+              <path d="M200 190 L370 120 L370 198 L200 268 Z" fill="#445850"/>
+              <path d="M30 120 L200 50 L370 120 L200 190 Z" fill="#586F6B"/>
+              <path d="M30 120 L200 50 L370 120 L200 190 Z" fill="url(#gr)"/>
+              <path d="M30 120 L200 190 L370 120" fill="none" stroke="rgba(239,238,231,.25)"/>
+              <path d="M30 120 L30 198 M200 190 L200 268 M370 120 L370 198" stroke="rgba(0,0,0,.1)"/>
+              <g transform="matrix(1.7,-.7,1.7,.7,30,120)"><image href="assets/img/logo-claro.svg" x="14" y="32" width="72" height="30.5"/></g>
+            </svg>
+            <svg viewBox="0 0 300 340" role="img" aria-label="Bolsa de papel marfil con el logo">
+              <ellipse cx="150" cy="322" rx="130" ry="10" fill="rgba(42,42,42,.12)"/>
+              <path d="M95 110 C 95 30, 175 30, 175 110" fill="none" stroke="#B8B8AA" stroke-width="5"/>
+              <path d="M125 110 C 125 45, 205 45, 205 110" fill="none" stroke="#a9a99b" stroke-width="5"/>
+              <path d="M240 100 L270 112 L270 318 L240 318 Z" fill="#DCDBD2"/>
+              <rect x="30" y="100" width="210" height="218" fill="#EFEEE7"/>
+              <rect x="30" y="100" width="210" height="218" fill="none" stroke="rgba(42,42,42,.08)"/>
+              <path d="M30 100 L240 100 L270 112" fill="none" stroke="rgba(42,42,42,.12)"/>
+              <circle cx="95" cy="112" r="3" fill="#2A2A2A" opacity=".5"/><circle cx="175" cy="112" r="3" fill="#2A2A2A" opacity=".5"/>
+              <image href="assets/img/logo.svg" x="65" y="185" width="140" height="59.4"/>
+              <image href="assets/img/cadena.svg" x="128" y="282" width="14" height="22" opacity=".7"/>
+            </svg>
+            <div><div class="sello grano"><img class="abs-c" src="assets/img/cadena-claro.svg" alt="Sello con el isotipo" style="height:56%"></div><div style="height:22px;background:var(--rosa);margin:0 10%;border-radius:2px" title="Papel de seda rosa claro (solo interior)"></div></div>
+          </div>
+        </div>
+        <p class="mock-pie"><span>Caja · Bolsa · Sello y papel de seda</span><span>Rosa claro solo en el interior, nunca como fondo de la caja</span></p>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Certificado y cuidados</span><h3>Tarjeta <em>que acompaña la pieza</em></h3><p>A6 (105 × 148 mm). Frente: certificado de material, firmado a mano. Reverso: cuidados de plata 925 y latón (textos del sitio).</p><p><span class="prop">Texto del certificado: propuesta</span></p></div>
+      <div class="blq__main">
+        <div class="mock-esc mock-esc--piedra">
+          <div class="cert">
+            <div class="cq"><div class="a6 a6--f lino sombra">
+              <img class="iso" src="assets/img/cadena.svg" alt="">
+              <small class="c">Certificado de material</small>
+              <h4>Plata <em>925</em></h4>
+              <p>Esta pieza fue hecha a mano por Morita en plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales.</p>
+              <div class="campos">
+                <div class="campo"><span>Pieza</span><span></span></div>
+                <div class="campo"><span>Fecha</span><span></span></div>
+                <div class="campo"><span>Firma</span><span>Andrea de la Peña</span></div>
+              </div>
+            </div></div>
+            <div class="cq"><div class="a6 a6--r lino sombra">
+              <small>Cuidados</small>
+              <h4>Para que <em>dure</em></h4>
+              <div class="mat"><small>Plata 925</small><b>Guárdala cerrada</b><p>Guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</p></div>
+              <div class="mat"><small>Latón</small><b>Guárdalo seco</b><p>Evita el contacto con agua, perfumes y cremas, y guárdalo seco.</p></div>
+              <div class="pie"><span>morita.joyeria@gmail.com<br>@morita.joyeria</span><img src="assets/img/logo.svg" alt=""></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blq">
+      <div class="blq__side"><span class="label">Sitio web</span><h3>Sitio <em>web</em></h3><p>Capturas reales del sitio publicado en moritajoyeria.github.io/morita (diseño “Lámina”): en escritorio, la portada gris con la colección y la misión en oliva; en celular, la primera pantalla con el logo marfil sobre bosque.</p></div>
+      <div class="blq__main">
+        <div class="mock-esc mock-esc--oliva">
+          <div class="web">
+            <div class="nav-web sombra"><div class="nav-web__barra"><i></i><i></i><i></i><span>moritajoyeria.github.io/morita</span></div><img src="assets/web/escritorio.jpg" alt="Captura del sitio de Morita en escritorio"></div>
+            <div class="cel sombra"><img src="assets/web/movil.jpg" alt="Captura del sitio de Morita en celular"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 MATERIALES -->
+<section class="lam" id="materiales" data-titulo="10 · Materiales y cuidado" style="padding-bottom:0">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">10</span>
+      <div class="lam__titles"><span class="label">Producto</span><h2>Materiales <em>y cuidado</em></h2></div>
+      <p class="lam__intro">Morita trabaja en dos metales. Cómo se explican y cómo se cuidan: textos literales del sitio, más recomendaciones generales para validar.</p>
+    </header>
+  </div>
+  <div class="mats">
+    <article class="mats__p lino" style="background-color:var(--piedra)"><div>
+      <div class="arco__f"><img src="assets/fotos/vida-11.jpg" alt="Arete de plata sobre una hoja de agave" style="object-position:60% 0%"></div>
+      <h3>Plata <em>925</em></h3>
+      <p>Plata de ley: 92.5&nbsp;% plata pura y 7.5&nbsp;% de otros metales, normalmente cobre, que le dan resistencia sin perder su brillo blanco.</p>
+      <div class="cuidado"><span class="label">Cuidado</span><p>Guárdala en una bolsita cerrada y límpiala con un paño suave para mantener su brillo.</p></div>
+      <ul><li>Con el aire se oscurece poco a poco: es natural y se limpia.</li><li>Quítatela para nadar, bañarte o hacer ejercicio.</li><li>Ponla al final: después de perfume y cremas.</li></ul>
+      <p class="mts"><span class="prop">Lista: propuesta</span></p>
+    </div></article>
+    <article class="mats__p lino" style="background-color:var(--oliva)"><div>
+      <div class="arco__f"><img src="assets/fotos/vida-10.jpg" alt="Anillo de latón en un tallo verde" style="object-position:40% 40%"></div>
+      <h3><em>Latón</em></h3>
+      <p>Aleación de cobre y zinc de tono dorado cálido. Con el tiempo desarrolla una pátina natural que se puede pulir para recuperar su brillo.</p>
+      <div class="cuidado"><span class="label">Cuidado</span><p>Evita el contacto con agua, perfumes y cremas, y guárdalo seco.</p></div>
+      <ul><li>La pátina es parte de su carácter: cuéntalo así, no como defecto.</li><li>Guárdalo separado de la plata para que no se rayen.</li><li>Para recuperar el brillo, pulir con un paño de pulido.</li></ul>
+      <p class="mts"><span class="prop">Lista: propuesta</span></p>
+    </div></article>
+  </div>
+</section>
+
+<!-- 11 COPY -->
+<section class="lam lam--gris" id="copy" data-titulo="11 · Plantillas de copy">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">11</span>
+      <div class="lam__titles"><span class="label">Identidad verbal</span><h2>Plantillas <em>de copy</em></h2></div>
+      <p class="lam__intro">Textos base listos para copiar y adaptar. Lo que va entre corchetes se cambia en cada caso. Todas son propuesta, construidas con frases del sitio.</p>
+    </header>
+    <div class="blq">
+      <div class="blq__main" style="grid-column:1/-1">
+        <p style="margin-bottom:18px"><span class="prop">Propuesta · por validar con Andrea</span></p>
+        <div class="plantillas">
+          <div class="pl"><header><span class="label">Bio de Instagram</span><span>≤ 150 caracteres</span></header><p>Joyería hecha a mano en plata 925 y latón.
+Cada pieza nace de una historia.
+Talleres · Piezas personalizadas ↓</p></div>
+          <div class="pl"><header><span class="label">Post de pieza</span><span>Instagram</span></header><p><mark>[Nombre de la pieza]</mark>. <mark>[Una frase sobre lo que la inspiró]</mark>.
+Hecha a mano en <mark>[plata 925 / latón]</mark>.
+¿Qué historia contaría en ti? Escríbenos.</p></div>
+          <div class="pl"><header><span class="label">Anuncio de taller</span><span>Post o story</span></header><p>Crea tu propia joya.
+Ven a un taller y haz tu pieza con tus propias manos. Te acompaño en cada paso, desde el diseño hasta el pulido.
+<mark>[Fecha]</mark> · <mark>[Lugar]</mark>
+Agenda tu lugar en el enlace de la bio.</p></div>
+          <div class="pl"><header><span class="label">Respuesta · pieza personalizada</span><span>Mensaje o correo</span></header><p>¡Hola, <mark>[nombre]</mark>! Gracias por escribir.
+Diseño contigo una joya a partir de tu historia: una idea, un recuerdo o una piedra especial. El primer paso es una reunión para escucharte.
+Puedes elegir día y hora aquí: <mark>[enlace de la agenda]</mark></p></div>
+          <div class="pl"><header><span class="label">Tarjeta en el empaque</span><span>Una frase</span></header><p>Esta pieza nació de una historia.
+Ahora empieza la tuya.</p></div>
+          <div class="pl"><header><span class="label">Descripción en galería</span><span>Web</span></header><p><mark>[Tipo] [Nombre]</mark>
+<mark>[Una línea: forma y gesto de la pieza]</mark>. <mark>[Material]</mark>, hecha a mano.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CHECKLIST -->
+<section class="lam" id="checklist" data-titulo="12 · Checklist rápido">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">12</span>
+      <div class="lam__titles"><span class="label">Gestión</span><h2>Checklist <em>rápido</em></h2></div>
+      <p class="lam__intro">Antes de publicar o mandar a imprimir cualquier cosa, un repaso de un minuto.</p>
+    </header>
+    <div class="blq">
+      <div class="blq__main" style="grid-column:1/-1">
+        <div class="check">
+          <section><span class="label" style="color:var(--bosque-osc)">Marca</span><h4>Logo e isotipo</h4><ul><li>Uso el archivo SVG/PNG, no lo reescribo.</li><li>Tiene su área de protección y supera el tamaño mínimo.</li><li>Isotipo = una sola cadena (no el monograma).</li><li>Sin sombras, marcos, giros ni deformaciones.</li></ul></section>
+          <section><span class="label" style="color:var(--bosque-osc)">Visual</span><h4>Color, tipo y foto</h4><ul><li>Fondo marfil, gris, oliva, piedra o bosque; nunca rosa claro.</li><li>Texto pequeño con contraste AA (tinta o bosque profundo).</li><li>Playfair para textos, Inter en mayúsculas solo para etiquetas.</li><li>Foto con luz natural, sin filtros, 4:5.</li></ul></section>
+          <section><span class="label" style="color:var(--bosque-osc)">Texto</span><h4>Voz y datos</h4><ul><li>Tuteo, frases cortas, una idea con peso.</li><li>“plata 925”, “latón”, “Crea tu propia joya” bien escritos.</li><li>Sin precios, piedras ni medidas sin confirmar con Andrea.</li><li>Contacto: morita.joyeria@gmail.com · @morita.joyeria.</li></ul></section>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 VERSIONES -->
+<section class="lam lam--oliva lino" id="versiones" data-titulo="13 · Control de versiones">
+  <div class="wrap grid">
+    <header class="lam__head">
+      <span class="lam__num">13</span>
+      <div class="lam__titles"><span class="label">Gestión</span><h2>Control <em>de versiones</em></h2></div>
+      <p class="lam__intro">Este manual vive en el repositorio del sitio, en <code style="font:500 .8rem ui-monospace,monospace">brandbook/</code>. Cada cambio sube la versión y se anota aquí.</p>
+    </header>
+    <div class="blq">
+      <div class="blq__main" style="grid-column:1/-1">
+        <div class="version">
+          <div><span class="label">Versión vigente</span><b>1.0</b></div>
+          <div><span class="label">Fecha</span><b>8 de diciembre de 2026</b></div>
+          <div><span class="label">Responsable de actualización</span><b>Andrea de la Peña</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="blq">
+      <div class="blq__side"><span class="label">Historial</span><h3>Cambios</h3></div>
+      <div class="blq__main">
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>Versión</th><th>Fecha</th><th>Responsable</th><th>Cambios</th></tr></thead>
+          <tbody>
+            <tr><td>1.0</td><td>8 dic 2026</td><td>Andrea de la Peña</td><td>Primera edición del brandbook profesional: esencia, posicionamiento, arquitectura, voz y tono; logotipo con isotipo de una sola cadena; color con CMYK, Pantone aproximado y contraste WCAG; tipografía; recursos gráficos; aplicaciones; materiales; plantillas; checklist.</td></tr>
+            <tr><td>Base</td><td>5 dic 2026</td><td>Andrea de la Peña</td><td>Brand book original (Canva): misión, fuentes, paleta de cinco colores, materiales de inspiración y logo.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="blq">
+      <div class="blq__side"><span class="label">Cómo se actualiza</span><h3>Reglas <em>de versión</em></h3></div>
+      <div class="blq__main">
+        <div class="cards">
+          <div class="card"><span class="label">1.0 → 1.1</span><h4>Ajuste</h4><p>Se valida una propuesta, se corrige un texto o se añade una aplicación.</p></div>
+          <div class="card"><span class="label">1.x → 2.0</span><h4>Cambio de identidad</h4><p>Cambia el logo, la paleta, las tipografías o la estrategia.</p></div>
+          <div class="card"><span class="label">Siempre</span><h4>Anotar y fechar</h4><p>Nueva fila en el historial, nueva fecha en la portada y PDF regenerado.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="blq">
+      <div class="blq__side"><span class="label">Pendientes</span><h3>Por validar <em>con Andrea</em></h3></div>
+      <div class="blq__main">
+        <div class="check check--2">
+          <section><ul><li>Propósito, visión y valores.</li><li>Posicionamiento, propuesta de valor, cliente ideal y tabla de competencia.</li><li>Reglas de nombres de colecciones y cobranding.</li><li>Personalidad, tono por canal y palabras a evitar.</li></ul></section>
+          <section><ul><li>Área de protección, tamaños mínimos y escala impresa.</li><li>Equivalencias Pantone (con guía física) y prueba de color CMYK.</li><li>Texto del certificado y lista ampliada de cuidados.</li><li>Plantillas de copy y nombres definitivos de las piezas.</li></ul></section>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="cierre grano">
+  <div class="wrap grid">
+    <div class="cierre__logo"><img src="assets/img/logo-claro.svg" alt="Morita" width="660" height="280"></div>
+    <div class="cierre__info">
+      <span class="label" style="color:var(--oliva)">Contacto</span>
+      <p>Cuéntanos tu historia. Escríbenos y sé parte de la conversación.</p>
+      <a href="mailto:morita.joyeria@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>morita.joyeria@gmail.com</a>
+      <a href="https://www.instagram.com/morita.joyeria/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>@morita.joyeria</a>
+      <a href="https://moritajoyeria.github.io/morita/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>moritajoyeria.github.io/morita</a>
+    </div>
+    <div class="cierre__legal"><span>Morita · Brandbook v1.0 · 8 de diciembre de 2026</span><span>Responsable: Andrea de la Peña</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Índice flotante: copia del índice principal
+  const copia = document.getElementById('toc-copia');
+  copia.innerHTML = document.getElementById('toc').innerHTML;
+  const panel = document.getElementById('indice-flot'), abrir = document.getElementById('abrir-indice'), cerrar = document.getElementById('cerrar-indice');
+  const set = on => { panel.classList.toggle('open', on); abrir.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) cerrar.focus(); };
+  abrir.addEventListener('click', () => set(true));
+  cerrar.addEventListener('click', () => { set(false); abrir.focus(); });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) { set(false); abrir.focus(); } });
+
+  // Barra: aparece al pasar la portada y muestra el capítulo actual
+  const barra = document.getElementById('barra'), sec = document.getElementById('barra-sec');
+  const foco = on => { barra.setAttribute('aria-hidden', !on); barra.querySelectorAll('a,button').forEach(el => el.tabIndex = on ? 0 : -1); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { const on = !e.isIntersecting; barra.classList.toggle('on', on); foco(on); }, { rootMargin: '-60px 0px 0px 0px' }).observe(document.getElementById('portada'));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) sec.textContent = e.target.dataset.titulo; }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('[data-titulo]').forEach(s => io.observe(s));
+  } else { barra.classList.add('on'); foco(true); }
+})();
+</script>
+</body>
+</html>
