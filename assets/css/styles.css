@@ -371,3 +371,27 @@ html.js:not(.sin-mov) .rv-img.mat__arch img{transform-origin:50% 40%}
 .hero__sheet:hover img:nth-child(even){transform:translateY(20px)}
 .hero__sheet:focus-visible{outline:2px solid var(--tinta);outline-offset:8px}
 @media (max-width:900px){.hero__sheet{grid-row:2}}
+
+/* ---------- Servicios en horizontal, sin fotos ---------- */
+.sv3__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0;border-bottom:1px solid rgba(42,42,42,.3)}
+.sv3 .sv3__row{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:clamp(26px,2.6vw,36px) clamp(20px,2.4vw,36px) clamp(28px,2.6vw,36px);border-bottom:0}
+.sv3 .sv3__row:first-child{padding-left:0}
+.sv3 .sv3__row:last-child{padding-right:0}
+.sv3 .sv3__row + .sv3__row{border-left:1px solid rgba(42,42,42,.3)}
+.sv3 .sv3__row::before{top:-1px}
+.sv3 .sv3__num{display:block;font:400 2.4rem/1 var(--serif);font-style:italic;color:var(--bosque-osc)}
+.sv3 .sv3__head{padding:0;align-self:stretch}
+.sv3 .sv3__head .label{margin-bottom:8px}
+.sv3 .sv3__head h3{font-size:clamp(1.7rem,2.2vw,2.2rem)}
+.sv3 .sv3__row > p{max-width:36ch;margin:0;flex:1}
+.sv3 .sv3__row .btn{align-self:stretch;margin-top:6px;justify-content:space-between;padding:0 20px}
+@media (max-width:900px){
+  .sv3__list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1 * var(--pad));padding:0 var(--pad);scroll-padding:0 var(--pad);border-top:0;border-bottom:0;gap:12px}
+  .sv3__list::-webkit-scrollbar{display:none}
+  .sv3 .sv3__row{flex:0 0 82%;scroll-snap-align:start;padding:24px 22px 24px!important;border:1px solid rgba(42,42,42,.3)!important;background:rgba(239,238,231,.65)}
+  .sv3 .sv3__row::before{display:none}
+  .sv3 .sv3__num{font-size:2rem}
+  .sv3 .sv3__head h3{font-size:1.7rem}
+}
+.sv3__hint{display:none}
+@media (max-width:900px){.sv3__hint{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;margin:0 0 14px;font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bosque-osc)}}
