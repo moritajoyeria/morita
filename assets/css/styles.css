@@ -395,3 +395,18 @@ html.js:not(.sin-mov) .rv-img.mat__arch img{transform-origin:50% 40%}
 }
 .sv3__hint{display:none}
 @media (max-width:900px){.sv3__hint{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;margin:0 0 14px;font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--bosque-osc)}}
+
+/* ---------- Donde todo comienza ---------- */
+.origen .wrap{align-items:start}
+.origen__title{grid-column:1/6;font:400 clamp(2.8rem,5.4vw,5.2rem)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.origen__title em{font-style:italic;color:var(--bosque)}
+.origen__body{grid-column:7/13;display:flex;flex-direction:column;gap:22px;padding-top:clamp(6px,1vw,14px)}
+.origen__lead{font:400 clamp(1.3rem,1.7vw,1.6rem)/1.45 var(--serif)}
+.origen__body > p{max-width:46ch;font-size:1.15rem}
+.origen__quote{margin-top:clamp(14px,2vw,26px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid rgba(42,42,42,.28);font:400 clamp(1.9rem,2.9vw,2.7rem)/1.18 var(--serif);font-style:italic;color:var(--bosque-osc);letter-spacing:-.01em;max-width:24ch!important}
+.origen__firma{display:flex;justify-content:space-between;align-items:flex-end;margin-top:clamp(10px,2vw,24px)}
+.origen__cadena{height:66px;width:auto;opacity:.85}
+@media (max-width:900px){
+  .origen__title,.origen__body{grid-column:1/-1}
+  .origen__body{margin-top:28px;padding-top:0}
+}

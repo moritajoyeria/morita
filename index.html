@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-08-servicios">
+<link rel="stylesheet" href="assets/css/styles.css?v=2026-12-08-origen">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#mision">Misión</a>
-      <a href="#sobre-mi">Quién es Morita</a>
+      <a href="#sobre-mi">Donde todo comienza</a>
       <a href="#materiales">Materiales</a>
       <a href="#servicios">Servicios</a>
       <a href="galeria.html" class="nav__cta">Explorar piezas</a>
@@ -74,20 +74,17 @@
   </section>
 
   <!-- Sobre mí -->
-  <section id="sobre-mi" class="sec" aria-labelledby="t-sobre">
+  <section id="sobre-mi" class="sec origen" aria-labelledby="t-sobre">
     <div class="wrap grid">
-      <header class="sec__head"><h2 class="sec__title" id="t-sobre" data-split>¿Quién es Morita?</h2></header>
-      <figure class="fig about__fig rv-img">
-        <img src="assets/img/sobre-mi-medio.jpg" alt="Andrea de la Peña, fundadora de Morita, junto a un nopal, con vestido amarillo y collar de piedra verde" width="864" height="1080" loading="lazy">
-      </figure>
-      <div class="about__body">
-        <p class="about__name rv">Andrea de la Peña <span>Fundadora de Morita</span></p>
-        <p class="about__lead" data-split>Me gusta observar.</p>
-        <div class="about__cols rv" style="--d:.2s">
-          <p>Detenerme en los detalles y mirar las cosas desde otro ángulo: ahí encuentro formas que otros pasan de largo. Esa visión diferente es el punto de partida de cada pieza de Morita.</p>
-          <p>Me gusta probar hasta dónde puedo llegar con el metal, y siempre estoy aprendiendo algo nuevo en el taller. Cada joya es también una prueba, una pregunta y una historia por contar.</p>
+      <h2 class="origen__title" id="t-sobre" data-split>Donde todo <em>comienza</em></h2>
+      <div class="origen__body">
+        <p class="origen__lead rv">Morita nace en un salón de clases, durante una materia de joyería en la universidad. Lo que comenzó como una forma de expresar mis propias experiencias, se convirtió en una manera de contar también las historias de otros.</p>
+        <p class="rv" style="--d:.12s">Así nace cada pieza: de observar, escuchar y transformar vivencias en joyas con significado.</p>
+        <p class="origen__quote" data-split>Porque cada pieza nace de una historia y encuentra un nuevo significado en quien la lleva.</p>
+        <div class="origen__firma rv" style="--d:.2s">
+          <p class="about__name">Andrea de la Peña <span>Fundadora de Morita</span></p>
+          <img src="assets/img/cadena.svg" alt="" class="origen__cadena" width="30" height="66">
         </div>
-        <img src="assets/img/cadena.svg" alt="" class="about__mono" width="30" height="66">
       </div>
     </div>
   </section>
@@ -313,7 +310,7 @@
 /* Fotos con movimiento: se desplazan suavemente al bajar (paralaje) */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const figs = [...document.querySelectorAll('.mat__arch, .about__fig')];
+  const figs = [...document.querySelectorAll('.mat__arch')];
   figs.forEach(f => f.classList.add('mueve'));
   let pend = false;
   const mover = () => {
